@@ -1,4 +1,5 @@
 using EscapeUNIFRANZ.Input;
+using EscapeUNIFRANZ.Narrative;
 using UnityEngine;
 
 namespace EscapeUNIFRANZ.Player
@@ -27,15 +28,25 @@ namespace EscapeUNIFRANZ.Player
         [SerializeField] private AudioSource optionalFootsteps;
         [SerializeField] private AudioClip footstepSound;
         [SerializeField] private float stepInterval=0.38f;
-        private float nextStepAt;
+        private float stepDistance, exertion, nextBreathAt;
         [SerializeField] private bool tiledSurface;
         private bool kitchenFloor;
+        private AudioCue stepCue = AudioCue.FootstepFloor;
         private Vector2 lastPosition;
 
         public void SetZoneSurface(string zoneId)
         {
             tiledSurface = zoneId == "entrada" || zoneId == "hall" || zoneId == "arca";
             kitchenFloor = zoneId == "piso2";
+            stepCue = zoneId switch
+            {
+                "practica" => AudioCue.FootstepExterior,
+                "aula2" or "piso3_aulas" => AudioCue.FootstepWood,
+                "piso4_aulas" or "piso5_aulas" => AudioCue.FootstepDust,
+                _ => AudioCue.FootstepFloor
+            };
+            stepDistance = exertion = 0f;
+            nextBreathAt = 0f;
         }
 
         public Vector2 MovementInput => movementInput;
@@ -46,6 +57,7 @@ namespace EscapeUNIFRANZ.Player
         private void Awake()
         {
             body = GetComponent<Rigidbody2D>();
+            lastPosition = body.position;
 
             if (inputReader == null)
             {
@@ -61,24 +73,33 @@ namespace EscapeUNIFRANZ.Player
                 ? NormalizeMovementInput(inputReader.MoveInput)
                 : Vector2.zero;
             if (IsMoving) cover = null;
-            Vector2 position = body.position;
-            bool displaced = (position - lastPosition).sqrMagnitude > 0.0001f;
-            lastPosition = position;
-            if (IsMoving && displaced && Time.time >= nextStepAt)
-            {
-                if (optionalFootsteps != null && footstepSound != null) optionalFootsteps.PlayOneShot(footstepSound);
-                bool tile = tiledSurface || (kitchenFloor && position.x < 10f);
-                EscapeUNIFRANZ.Narrative.ProjectAudioHooks.Emit(tile
-                    ? EscapeUNIFRANZ.Narrative.AudioCue.FootstepTile : EscapeUNIFRANZ.Narrative.AudioCue.FootstepFloor);
-                nextStepAt = Time.time + stepInterval;
-            }
         }
 
         private void FixedUpdate()
         {
-            body.linearVelocity = movementEnabled
-                ? movementInput * moveSpeed
-                : Vector2.zero;
+            Vector2 position = body.position;
+            float distance = Vector2.Distance(position, lastPosition);
+            lastPosition = position;
+            body.linearVelocity = movementEnabled ? movementInput * moveSpeed : Vector2.zero;
+
+            bool moved = IsMoving && distance >= .004f &&
+                distance <= moveSpeed * Time.fixedDeltaTime * 1.5f;
+            float pace = moved ? Mathf.Clamp01(distance / (moveSpeed * Time.fixedDeltaTime)) : 0f;
+            exertion = Mathf.MoveTowards(exertion, pace >= .78f ? 1f : 0f,
+                Time.fixedDeltaTime * (pace >= .78f ? .16f : .12f));
+            if (movementEnabled && exertion > .56f && Time.time >= nextBreathAt)
+            {
+                ProjectAudioHooks.Emit(AudioCue.Breathing);
+                nextBreathAt = Time.time + Mathf.Lerp(2.5f, 1.15f, exertion);
+            }
+
+            if (!moved) return;
+            stepDistance += distance;
+            float stride = Mathf.Max(.18f, moveSpeed * stepInterval * Mathf.Lerp(.64f, .95f, pace));
+            if (stepDistance < stride) return;
+            stepDistance = 0f;
+            bool tile = tiledSurface || (kitchenFloor && position.x < 10f);
+            ProjectAudioHooks.EmitStep(tile ? AudioCue.FootstepTile : stepCue, pace);
         }
 
         private void OnDisable()

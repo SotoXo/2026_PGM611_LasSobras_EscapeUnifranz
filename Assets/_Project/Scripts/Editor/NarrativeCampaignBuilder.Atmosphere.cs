@@ -80,11 +80,22 @@ namespace EscapeUNIFRANZ.EditorTools
                 placement.Add("Z00_Entrada / PC_Recepcion = "+pc.transform.position.ToString("F3")); placement.Add("Z00_Entrada / Clue_entrada_manual = "+root.Find("Clue_entrada_manual").position.ToString("F3"));
                 var status=Ensure<TerminalStatus2D>(pc.gameObject); status.powerFlag=GameFlagId.EntranceBatteryInstalled; status.repairedFlag=GameFlagId.PowerEntranceRestored; status.monitor=VisibleRenderer(pc.gameObject); status.diagnostic="El acceso necesita alimentación auxiliar.";
                 var glow=Eyes(pc.transform,pc.transform.position,"MonitorGlow"); glow.pointLightOuterRadius=1.0f; glow.intensity=0; status.monitorLight=glow;
-                root.GetComponent<NarrativeZoneObjectives>().steps=new[]{Step("entrada_inspeccionar","Acércate a la terminal junto a recepción.",GameFlagId.EntrancePanelInspected,"battery"),Step("entrada_bateria","Busca una fuente de energía para el panel.",GameFlagId.EntranceBatteryInstalled,"battery"),Step("entrada_regresar","Regresa al panel e instala la batería.",GameFlagId.EntranceBatteryInstalled),Step("entrada_conexiones","Lee la nota y repara las conexiones.",GameFlagId.PowerEntranceRestored),Step("entrada_suministro","Las luces responden. Mira alrededor.",GameFlagId.FirstThreatActivated),Step("entrada_cctv","Evita al robot y revisa la terminal CCTV.",GameFlagId.EntranceCodeObserved),Step("entrada_codigo","Introduce el código observado en el lector.",GameFlagId.EntranceCodeAccepted),Step("entrada_salir","Abre el acceso y continúa hacia el Hall.")};
+                ApplyEntrancePanelArt(status, new Vector3(.86f, .52f));
+                var reader = root.Find("Panel_entrance_code").GetComponent<TerminalStatus2D>();
+                ApplyEntrancePanelArt(reader, new Vector3(.53f, .52f));
+                root.GetComponent<NarrativeZoneObjectives>().steps=new[]{Step("entrada_inspeccionar","Acércate a la terminal junto a recepción.",GameFlagId.EntrancePanelInspected,"battery"),Step("entrada_bateria","Busca una fuente de energía para el panel.",GameFlagId.EntranceBatteryInstalled,"battery"),Step("entrada_regresar","Regresa al panel e instala la batería.",GameFlagId.EntranceBatteryInstalled),Step("entrada_conexiones","Lee la nota y repara las conexiones.",GameFlagId.PowerEntranceRestored),Step("entrada_suministro","Las luces responden. Mira alrededor.",GameFlagId.FirstThreatActivated),Step("entrada_cctv","Revisa la terminal CCTV.",GameFlagId.EntranceCodeObserved),Step("entrada_codigo","Introduce el código observado en el lector.",GameFlagId.EntranceCodeAccepted),Step("entrada_salir","Abre el acceso y continúa hacia el Hall.")};
             }
             foreach(var puzzle in puzzles.Values) if(puzzle.id!="power_entrada") { puzzle.inspectionText=puzzle.inspectionText.Replace("Registro de pistas: J; objetos: I.","Consulta la ficha del equipo y el objeto compatible."); EditorUtility.SetDirty(puzzle); }
             var objectives=root.GetComponent<NarrativeZoneObjectives>(); Set(zone,"objectiveText",objectives.steps[0].text); Set(zone,"objectiveId",objectives.steps[0].id);
         }
+        private static void ApplyEntrancePanelArt(TerminalStatus2D terminal, Vector3 offset)
+        {
+            terminal.monitor.sprite = Sprite(Art + "Environment/Access/placa_acceso.png");
+            terminal.monitor.transform.localScale = new Vector3(.3f, .3f, 1f);
+            terminal.monitor.transform.localPosition = offset;
+            terminal.monitorLight.transform.localPosition = offset;
+        }
+
         private static RoomLightingController BuildRoom(Transform parent,Geometry geometry,RoomDefinition d,int index)
         {
             var obj=new GameObject("Room_"+d.id); obj.transform.SetParent(parent,false); var room=obj.AddComponent<RoomLightingController>();

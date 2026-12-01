@@ -30,6 +30,7 @@ namespace EscapeUNIFRANZ.UI
         [Header("Layers")]
         [SerializeField] private GameObject gameplayHudRoot;
         [SerializeField] private GameObject introRoot;
+        [SerializeField] private StartRouteView startRoutePrefab;
         [SerializeField] private GameObject loadingRoot;
         [SerializeField] private GameObject pauseRoot;
         [SerializeField] private GameObject controlsRoot;
@@ -74,6 +75,7 @@ namespace EscapeUNIFRANZ.UI
 
         private GameFlowController controller;
         private Coroutine selectionRoutine;
+        private StartRouteView startRouteView;
         private GameObject pauseSelection;
         private Button pausePracticeExitButton;
         private static void StyleInterface(GameObject screen, string cardName)
@@ -88,8 +90,11 @@ namespace EscapeUNIFRANZ.UI
 
         private void Awake()
         {
+            TransitionBackdrop.StyleLoading(loadingRoot);
             StyleInterface(pauseRoot, "PauseCard");
             StyleInterface(controlsRoot, "ControlsCard");
+            if (pauseMapButton != null && pauseMapButton.image != null)
+                EvacuationStyle.Frame(pauseMapButton.image, EvacuationMapPalette.Frame);
             if (Application.isMobilePlatform && controlsRoot != null)
             {
                 string[] touch = { "PALANCA", "INTERACTUAR", "LINTERNA", "INVENTARIO", "DIARIO", "ESCÁNER", "MAPA", "PAUSA" };
@@ -211,6 +216,7 @@ namespace EscapeUNIFRANZ.UI
             Remove(victoryCreditsButton, controller.OpenCredits);
             Remove(victoryMenuButton, controller.ReturnToMainMenu);
             Remove(creditsMenuButton, controller.ReturnToMainMenu);
+            if (startRouteView != null) startRouteView.gameObject.SetActive(false);
             controller = null;
         }
 
@@ -218,10 +224,14 @@ namespace EscapeUNIFRANZ.UI
             PresentationScreen screen,
             int introPanelIndex,
             int introPanelCount,
-            string reason)
+            string reason,
+            bool cinematicPlaying = false)
         {
             bool choosingRoute = screen == PresentationScreen.StartChoice;
-            SetActive(introRoot, screen == PresentationScreen.Intro || choosingRoute);
+            bool showLegacyRoute = choosingRoute && !ShowStartRoute();
+            if (!choosingRoute && startRouteView != null) startRouteView.gameObject.SetActive(false);
+            bool showIntro = screen == PresentationScreen.Intro && !cinematicPlaying;
+            SetActive(introRoot, showIntro || showLegacyRoute);
             SetActive(loadingRoot, screen == PresentationScreen.Loading);
             SetActive(pauseRoot, screen == PresentationScreen.Pause);
             SetActive(controlsRoot, screen == PresentationScreen.Controls);
@@ -232,7 +242,7 @@ namespace EscapeUNIFRANZ.UI
             SetActive(gameplayHudRoot, screen == PresentationScreen.Gameplay);
             if (screen == PresentationScreen.Pause) RefreshPauseActions();
 
-            if (screen == PresentationScreen.Intro || choosingRoute)
+            if (showIntro || showLegacyRoute)
                 RenderIntro(introPanelIndex, introPanelCount, choosingRoute);
 
             if (defeatReason != null)
@@ -242,7 +252,23 @@ namespace EscapeUNIFRANZ.UI
                     : reason;
             }
 
-            SelectDefaultButton(screen);
+            if (!cinematicPlaying) SelectDefaultButton(screen);
+            else if (selectionRoutine != null)
+            {
+                StopCoroutine(selectionRoutine);
+                selectionRoutine = null;
+            }
+        }
+
+        private bool ShowStartRoute()
+        {
+            if (startRoutePrefab == null || controller == null) return false;
+
+            if (startRouteView == null)
+                startRouteView = Instantiate(startRoutePrefab, transform, false);
+
+            startRouteView.Show(controller);
+            return true;
         }
 
         private void RenderIntro(int panelIndex, int panelCount, bool choosingRoute)
@@ -308,7 +334,7 @@ namespace EscapeUNIFRANZ.UI
                 SetActive(pauseMapButton.gameObject, !practicing);
                 pauseMapButton.interactable = controller != null && controller.HasMapAccess;
                 TMP_Text label = pauseMapButton.GetComponentInChildren<TMP_Text>(true);
-                if (label != null) label.text = pauseMapButton.interactable ? "MAPA" : "MAPA NO DISPONIBLE";
+                if (label != null) label.text = pauseMapButton.interactable ? "CONTINUAR Y VER MAPA" : "MAPA NO DISPONIBLE";
             }
             if (pauseRestartButton != null)
             {
@@ -367,7 +393,9 @@ namespace EscapeUNIFRANZ.UI
                     target = introNextButton;
                     break;
                 case PresentationScreen.StartChoice:
-                    target = introNextButton != null && introNextButton.interactable ? introNextButton : introSkipButton;
+                    target = startRouteView != null && startRouteView.isActiveAndEnabled
+                        ? startRouteView.DefaultButton
+                        : (introNextButton != null && introNextButton.interactable ? introNextButton : introSkipButton);
                     break;
                 case PresentationScreen.Pause:
                     target = resumeButton;
@@ -418,12 +446,18 @@ namespace EscapeUNIFRANZ.UI
 
         private static void Add(Button button, UnityEngine.Events.UnityAction action)
         {
-            button?.onClick.AddListener(action);
+            if (button == null) return;
+            button.onClick.AddListener(PlayButton);
+            button.onClick.AddListener(action);
         }
+
+        private static void PlayButton() => EscapeUNIFRANZ.Narrative.ProjectAudioHooks.Emit(EscapeUNIFRANZ.Narrative.AudioCue.Button);
 
         private static void Remove(Button button, UnityEngine.Events.UnityAction action)
         {
-            button?.onClick.RemoveListener(action);
+            if (button == null) return;
+            button.onClick.RemoveListener(PlayButton);
+            button.onClick.RemoveListener(action);
         }
     }
 }

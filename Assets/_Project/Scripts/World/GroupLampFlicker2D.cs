@@ -44,7 +44,7 @@ namespace EscapeUNIFRANZ.World
             {
                 if(burst==0)
                 {
-                    if(random.NextDouble()<failureProbability) { burst=1; nextTransitionAt=Time.time+(failurePattern==RoomFailurePattern.Strong ? .4f : failurePattern==RoomFailurePattern.Mild ? .06f : .08f); EscapeUNIFRANZ.Narrative.ProjectAudioHooks.Emit(EscapeUNIFRANZ.Narrative.AudioCue.Flicker); if(optionalAudio!=null && failureSound!=null) optionalAudio.PlayOneShot(failureSound); }
+                    if(random.NextDouble()<failureProbability) { burst=1; nextTransitionAt=Time.time+(failurePattern==RoomFailurePattern.Strong ? .4f : failurePattern==RoomFailurePattern.Mild ? .06f : .08f); EscapeUNIFRANZ.Narrative.ProjectAudioHooks.EmitAt(EscapeUNIFRANZ.Narrative.AudioCue.Flicker, transform.position); }
                     else nextTransitionAt=Time.time+Duration();
                 }
                 else if(burst==1 && failurePattern==RoomFailurePattern.Mild) { burst=0; nextTransitionAt=Time.time+Duration(); }

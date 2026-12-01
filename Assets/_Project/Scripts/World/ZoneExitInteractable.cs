@@ -1,4 +1,4 @@
-using System.Collections;
+using System.Linq;
 using EscapeUNIFRANZ.Core;
 using EscapeUNIFRANZ.Interaction;
 using EscapeUNIFRANZ.Narrative;
@@ -35,12 +35,22 @@ namespace EscapeUNIFRANZ.World
         public Sprite[] elevatorTiles;
         public ItemData elevatorPiece;
         public ElevatorDoorAnimation elevatorAnimation;
-        private bool travelling;
-        public override bool CanInteract => !travelling && base.CanInteract;
+        private bool floorMenuOpen;
+        private bool suppressFloorMenu;
+        private bool boardingHintShown;
+        public static readonly string[] ElevatorZones = ElevatorAccess.Floors.Select(floor => floor.Zone).ToArray();
+        public static readonly string[] ElevatorLabels = ElevatorAccess.Floors.Select(floor => floor.Label).ToArray();
+        public static string ElevatorSpawn(int index) => ElevatorAccess.Floors[index].Spawn;
+        public int CurrentElevatorFloor => ElevatorAccess.FloorIndex(session?.ActiveZone?.ZoneId);
+        public bool CanSelectFloor(int index) => index != CurrentElevatorFloor && sceneFlow != null &&
+            ElevatorAccess.IsAuthorized(session?.State, index) && sceneFlow.CanLoadZone(ElevatorAccess.Floors[index].Zone);
+        public string NextFloorRequirement => ElevatorAccess.Floors.Select(floor => ElevatorAccess.ExplainBlock(session?.State, floor.Zone))
+            .FirstOrDefault(reason => reason != null) ?? "Accesos del ascensor autorizados.";
+        public override bool CanInteract => sceneFlow?.IsTransitioning != true && base.CanInteract;
         private ElevatorCircuit circuit;
         private GameState circuitState;
         private bool HasCircuit => elevatorPanel != null;
-        private bool CircuitSolved => session?.State.IsWorldItemDiscovered("puzzle", ElevatorCircuit.PuzzleId) == true;
+        private bool CircuitSolved => ElevatorAccess.CircuitSolved(session?.State);
         private bool previousUnlocked;
         private bool statusInitialized;
         private Color statusColor;
@@ -51,7 +61,7 @@ namespace EscapeUNIFRANZ.World
             if (elevatorAnimation != null)
             {
                 elevatorAnimation.SetAvailable(open);
-                if (open && !travelling && elevatorAnimation.ShouldBoard(sceneFlow)) Travel();
+                if (open) UpdateElevatorBoarding();
             }
             Color color = open ? HorrorPalette.Cyan : Time.time < alarmLockUntil ? HorrorPalette.CriticalRed : HorrorPalette.Amber;
             if (!statusInitialized || statusColor != color)
@@ -60,11 +70,31 @@ namespace EscapeUNIFRANZ.World
                 if (statusIndicator != null) statusIndicator.color = color;
                 if (statusLight != null) { statusLight.color = color; statusLight.intensity = .25f; }
             }
-            if(statusInitialized && open && !previousUnlocked) EscapeUNIFRANZ.Narrative.ProjectAudioHooks.Emit(EscapeUNIFRANZ.Narrative.AudioCue.DoorUnlock);
+            if (statusInitialized && open && !previousUnlocked && !HasCircuit)
+                ProjectAudioHooks.EmitAt(AudioCue.DoorUnlock, transform.position);
             previousUnlocked=open; statusInitialized=true;
         }
-        public override string Prompt => HasCircuit ? "[E] Interactuar con el ascensor" :
-            IsUnlocked && CanEscape ? "[E] Salir por la vía de emergencia" : IsUnlocked ? (!string.IsNullOrEmpty(RequiredItem) ? "[E] Usar "+EscapeUNIFRANZ.Narrative.ItemData.Label(RequiredItem) : "[E] Abrir") : "[E] Revisar acceso";
+        public override string Prompt
+        {
+            get
+            {
+                if (HasCircuit && !CircuitSolved) return "[E] Revisar circuito del ascensor";
+                if (elevatorAnimation != null)
+                {
+                    switch (elevatorAnimation.State)
+                    {
+                        case ElevatorState.Opening: return "Abriendo puertas";
+                        case ElevatorState.AwaitingPassenger: return "[E] Elegir piso desde el centro";
+                        case ElevatorState.AwaitingExit: return "Sal de la cabina para volver a viajar";
+                        default: return "[E] Llamar ascensor";
+                    }
+                }
+                if (!IsUnlocked) return string.IsNullOrEmpty(accessLabel) ? "[E] Revisar acceso" : "[E] Revisar acceso a " + accessLabel;
+                if (CanEscape) return "[E] Salir por la vía de emergencia";
+                if (!string.IsNullOrEmpty(RequiredItem)) return "[E] Usar " + ItemData.Label(RequiredItem);
+                return string.IsNullOrEmpty(accessLabel) ? "[E] Abrir" : "[E] Entrar a " + accessLabel;
+            }
+        }
         public EscapeUNIFRANZ.Map.MinimapExitState MapExitState => IsUnlocked ? EscapeUNIFRANZ.Map.MinimapExitState.Available : Time.time<alarmLockUntil || lockState==DoorLockState.Locked || lockState==DoorLockState.DisabledByAI ? EscapeUNIFRANZ.Map.MinimapExitState.Blocked : EscapeUNIFRANZ.Map.MinimapExitState.Conditional;
         public string MapStatus => IsUnlocked ? "Disponible" : Time.time<alarmLockUntil ? "Alarma temporal" : "Requiere condición";
 
@@ -77,7 +107,8 @@ namespace EscapeUNIFRANZ.World
         private void OnRespawnFinished(bool success) { if(success) ResetEncounter(); }
         private void OnDestroy() { if(sceneFlow!=null) sceneFlow.RespawnFinished-=OnRespawnFinished; }
         public bool IsUnlocked => Time.time>=alarmLockUntil && lockState != DoorLockState.Locked && RequirementsMet &&
-            (HasCircuit ? CircuitSolved : requiredFlag == GameFlagId.None || (session != null && session.State.HasFlag(requiredFlag)));
+            (HasCircuit ? CircuitSolved : Meets(requiredFlag)) &&
+            (elevatorAnimation != null || ElevatorAccess.CanEnter(session?.State, targetZoneId));
         private bool Meets(GameFlagId flag)=>flag==GameFlagId.None || session?.State.HasFlag(flag)==true;
         private string ReadableBlock(string fallback)
         {
@@ -86,7 +117,7 @@ namespace EscapeUNIFRANZ.World
             if(!Meets(networkRequirement)) return "Sin conexión con el controlador. Revisa la red del sector.";
             if(!string.IsNullOrEmpty(RequiredItem) && session?.State.HasItem(RequiredItem)!=true) return "Se requiere "+EscapeUNIFRANZ.Narrative.ItemData.Label(RequiredItem)+".";
             if(!Meets(authorizationRequirement)) return "El lector todavía no autoriza el acceso.";
-            return fallback;
+            return ElevatorAccess.ExplainBlock(session?.State, targetZoneId) ?? fallback;
         }
         public string ScanStateText => Time.time<alarmLockUntil ? "[BLOQUEADA / ALARMA TEMPORAL]" :
             "ENERGÍA "+(Meets(energyRequirement) ? "✓" : "✕")+" / RED "+(Meets(networkRequirement) ? "✓" : "✕")+" / AUTORIZACIÓN "+(Meets(authorizationRequirement) && (string.IsNullOrEmpty(RequiredItem) || session?.State.HasItem(RequiredItem)==true) ? "✓" : "✕");
@@ -108,8 +139,9 @@ namespace EscapeUNIFRANZ.World
                 return false;
             state.DiscoverWorldItem("puzzle", ElevatorCircuit.PuzzleId);
             state.SetFlag(GameFlagId.Piso2Unlocked);
-            session.ShowMessage("Circuito reparado. El ascensor está disponible para subir al aula 2.");
-            ProjectAudioHooks.Emit(AudioCue.PuzzleSolved);
+            ElevatorAccess.Refresh(state);
+            session.ShowMessage("Piso 2 autorizado. Entra al centro de la cabina para elegir destino.");
+            ProjectAudioHooks.Emit(AudioCue.ElevatorUnlocked);
             return true;
         }
 
@@ -121,7 +153,7 @@ namespace EscapeUNIFRANZ.World
                 return;
             }
 
-            if (HasCircuit)
+            if (HasCircuit && !CircuitSolved)
             {
                 if (circuitState != session.State)
                 {
@@ -129,7 +161,7 @@ namespace EscapeUNIFRANZ.World
                     circuit = new ElevatorCircuit();
                 }
                 session.GetComponent<NarrativeController>()?.ShowElevatorInteraction(this,
-                    CircuitSolved ? null : circuit, circuitState.HasItem(ElevatorCircuit.ItemId));
+                    circuit, circuitState.HasItem(ElevatorCircuit.ItemId));
                 return;
             }
 
@@ -138,17 +170,16 @@ namespace EscapeUNIFRANZ.World
 
         public void UseRepairedElevator()
         {
-            if (!travelling && HasCircuit && sceneFlow != null) Travel();
+            if (HasCircuit && CircuitSolved && sceneFlow != null) Travel();
         }
 
         private void Travel()
         {
-            if (travelling) return;
+            if (floorMenuOpen || sceneFlow.IsTransitioning) return;
             if (!IsUnlocked)
             {
-                EscapeUNIFRANZ.Narrative.ProjectAudioHooks.Emit(EscapeUNIFRANZ.Narrative.AudioCue.DoorLock);
+                ProjectAudioHooks.EmitAt(AudioCue.DoorLock, transform.position);
                 session?.ShowMessage(ReadableBlock(lockedMessage)+"\n"+ScanStateText);
-                if (optionalAudio!=null && lockedSound!=null) optionalAudio.PlayOneShot(lockedSound);
                 onLocked.Invoke();
                 return;
             }
@@ -157,7 +188,7 @@ namespace EscapeUNIFRANZ.World
             {
                 if (session.State.SetFlag(GameFlagId.GameCompleted))
                 {
-                    EscapeUNIFRANZ.Narrative.ProjectAudioHooks.Emit(EscapeUNIFRANZ.Narrative.AudioCue.DoorOpen);
+                    ProjectAudioHooks.EmitAt(AudioCue.DoorOpen, transform.position);
                     onOpened.Invoke();
                 }
                 return;
@@ -165,57 +196,71 @@ namespace EscapeUNIFRANZ.World
 
             if (elevatorAnimation != null)
             {
-                if (!sceneFlow.CanLoadZone(targetZoneId) || sceneFlow.IsTransitioning)
-                {
-                    session?.ShowMessage("Este piso no está disponible.");
-                    return;
-                }
-                if (!elevatorAnimation.ShouldBoard(sceneFlow))
-                {
-                    session?.ShowMessage(elevatorAnimation.State == ElevatorState.AwaitingExit
-                        ? "Sal de la cabina antes de volver a viajar."
-                        : "Espera la apertura y entra por completo en la cabina.");
-                    return;
-                }
-                StartCoroutine(AnimatedTravel());
+                elevatorAnimation.SetAvailable(true);
+                if (elevatorAnimation.RequestOpening(sceneFlow.PlayerBody)) return;
+                if (elevatorAnimation.ShouldBoard(sceneFlow)) OpenFloorMenu();
+                else session?.ShowMessage(elevatorAnimation.State == ElevatorState.AwaitingExit
+                    ? "Sal de la cabina antes de volver a viajar."
+                    : "Avanza al centro de la cabina. El selector se abrirá allí.");
                 return;
             }
-            BeginTravel();
-        }
-
-        private IEnumerator AnimatedTravel()
-        {
-            travelling = true;
-            var mode = sceneFlow.ModeController;
-            var previousMode = mode != null ? mode.CurrentMode : GameplayMode.Explore;
-            mode?.SetMode(GameplayMode.Transition);
-            yield return elevatorAnimation.PrepareTravel(sceneFlow.PlayerBody);
-            if (!elevatorAnimation.Boarded || !BeginTravel())
-            {
-                travelling = false;
-                elevatorAnimation.CancelTravel();
-                mode?.SetMode(previousMode);
-            }
-        }
-
-        private bool BeginTravel()
-        {
-            if (!sceneFlow.GoToZone(targetZoneId, targetSpawnId)) return false;
-            if (elevatorAnimation == null)
-            {
-                doorPanel?.Open();
-                ProjectAudioHooks.Emit(AudioCue.DoorUnlock);
-                ProjectAudioHooks.Emit(AudioCue.DoorOpen);
-            }
-            if (optionalAudio != null && openSound != null) optionalAudio.PlayOneShot(openSound);
+            if (!sceneFlow.GoToZone(targetZoneId, targetSpawnId)) return;
+            doorPanel?.Open();
+            ProjectAudioHooks.EmitAt(AudioCue.DoorUnlock, transform.position);
+            ProjectAudioHooks.EmitAt(AudioCue.DoorOpen, transform.position);
             onOpened.Invoke();
-            return true;
         }
+
+        private void UpdateElevatorBoarding()
+        {
+            var passenger = sceneFlow?.PlayerBody;
+            if (!elevatorAnimation.IsOccupied(passenger))
+            {
+                suppressFloorMenu = false;
+                boardingHintShown = false;
+            }
+            if (elevatorAnimation.ShouldBoard(sceneFlow))
+            {
+                if (!suppressFloorMenu) OpenFloorMenu();
+                return;
+            }
+            if (boardingHintShown || elevatorAnimation.State != ElevatorState.AwaitingPassenger ||
+                sceneFlow?.ModeController?.AllowsPlayerInput != true || !elevatorAnimation.IsOccupied(passenger)) return;
+            boardingHintShown = true;
+            session?.ShowMessage("Avanza al centro de la cabina para ver los pisos.");
+        }
+
+        private void OpenFloorMenu()
+        {
+            if (floorMenuOpen) return;
+            floorMenuOpen = session?.GetComponent<NarrativeController>()?.ShowElevatorFloors(this) == true;
+        }
+
+        public void CancelFloorSelection()
+        {
+            floorMenuOpen = false;
+            suppressFloorMenu = true;
+        }
+
+        public void SelectElevatorFloor(int index)
+        {
+            if (!floorMenuOpen) return;
+            CancelFloorSelection();
+            if (!IsUnlocked || !CanSelectFloor(index) || elevatorAnimation == null ||
+                !sceneFlow.TryElevatorTravel(elevatorAnimation, CurrentElevatorFloor, index))
+            {
+                ProjectAudioHooks.Emit(AudioCue.ElevatorDenied);
+                session?.ShowMessage("No se pudo iniciar el viaje. Comprueba el acceso y vuelve a entrar en la cabina.");
+                return;
+            }
+            ProjectAudioHooks.Emit(AudioCue.ElevatorConfirm);
+            onOpened.Invoke();
+        }
+
         protected override void OnRequirementsBlocked(string message)
         {
             session?.ShowMessage(ReadableBlock(message) + "\n" + ScanStateText);
-            EscapeUNIFRANZ.Narrative.ProjectAudioHooks.Emit(EscapeUNIFRANZ.Narrative.AudioCue.DoorLock);
-            if (optionalAudio != null && lockedSound != null) optionalAudio.PlayOneShot(lockedSound);
+            ProjectAudioHooks.EmitAt(AudioCue.DoorLock, transform.position);
             onLocked.Invoke();
         }
     }

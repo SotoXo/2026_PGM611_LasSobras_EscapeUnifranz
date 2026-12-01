@@ -10,7 +10,15 @@ namespace EscapeUNIFRANZ.EditorTools
     public static class CampaignWindowsBuild
     {
         [MenuItem("Escape UNIFRANZ/Campaña/Compilar Windows x64")]
-        public static void Build() => BuildPlayer("Builds/Windows/EscapeUNIFRANZ.exe", BuildOptions.None);
+        public static void Build()
+        {
+            const string outputArgument = "-escapeWindowsOutput";
+            string[] args = Environment.GetCommandLineArgs();
+            int index = Array.IndexOf(args, outputArgument);
+            string output = index >= 0 && index + 1 < args.Length
+                ? args[index + 1] : "Builds/Windows/EscapeUNIFRANZ.exe";
+            BuildPlayer(output, BuildOptions.None);
+        }
 
         [MenuItem("Escape UNIFRANZ/Campaña/Compilar diagnóstico Windows x64")]
         public static void BuildDiagnostics() => BuildPlayer("Builds/Diagnostics/After/EscapeUNIFRANZ.exe",

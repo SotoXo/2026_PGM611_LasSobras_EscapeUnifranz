@@ -45,6 +45,7 @@ namespace EscapeUNIFRANZ.World
             return count;
         }
 
+        public bool HasMapStock => phase == Phase.ReadyToCollect || Remaining() > 0;
         public string ScanStateText => Remaining() > 0 ? "[EXPENDEDORA]" : "[VACÍA]";
 
         public override bool CanInteract => base.CanInteract &&
@@ -98,7 +99,7 @@ namespace EscapeUNIFRANZ.World
         {
             phase = Phase.Dispensing;
 
-            ProjectAudioHooks.EmitAt(AudioCue.ElectronicDoor, transform.position);
+            ProjectAudioHooks.EmitAt(AudioCue.VendingDispense, transform.position);
 
             int frames = purchaseFrames != null ? purchaseFrames.Length : 0;
             int landing = landingFrame >= 0
@@ -173,7 +174,7 @@ namespace EscapeUNIFRANZ.World
             }
 
             if (collected)
-                ProjectAudioHooks.Emit(AudioCue.Pickup);
+                ProjectAudioHooks.Emit(AudioCue.CanPickupFull);
             else
                 BoundSession.ShowMessage("No queda ninguna lata disponible.");
 

@@ -31,10 +31,12 @@ namespace EscapeUNIFRANZ.Core
         private GameState state;
         private bool saveDirty;
         private float retrySaveAt;
+        private float nextMapSaveAt;
         private float nextContactDamageAt;
 
         public GameState State => state;
         public ObjectiveController Objectives => objectiveController;
+        public MinimapController Exploration => minimapController;
         public BossPhaseView BossPhaseView => bossPhaseView;
         public bool IsPractice { get; private set; }
         public EntranceTutorialController Tutorial { get; private set; }
@@ -95,6 +97,7 @@ namespace EscapeUNIFRANZ.Core
         {
             UnsubscribeState();
             state = next;
+            ActiveZone = null;
             saveDirty = false;
             retrySaveAt = 0f;
             nextContactDamageAt = 0f;
@@ -104,6 +107,8 @@ namespace EscapeUNIFRANZ.Core
             state.LivesChanged += MarkSaveDirty;
             state.MapKnowledgeChanged += MarkSaveDirty;
             state.LocationChanged += MarkSaveDirty;
+            minimapController?.Bind(state);
+            nextMapSaveAt = 0f;
             objectiveController?.Bind(state);
             objectiveMarkerController?.Bind(state);
             notificationController?.Clear();
@@ -145,7 +150,13 @@ namespace EscapeUNIFRANZ.Core
 
         private void LateUpdate()
         {
-            if (Time.unscaledTime >= retrySaveAt) FlushSave();
+            if (Time.unscaledTime < retrySaveAt) return;
+            if (Time.unscaledTime >= nextMapSaveAt)
+            {
+                nextMapSaveAt = Time.unscaledTime + 8f;
+                saveDirty |= state.PackMapExploration();
+            }
+            WritePendingSave();
         }
 
         private void OnApplicationPause(bool paused)
@@ -156,6 +167,12 @@ namespace EscapeUNIFRANZ.Core
         private void OnApplicationQuit() => FlushSave();
 
         public void FlushSave()
+        {
+            saveDirty |= state != null && state.PackMapExploration();
+            WritePendingSave();
+        }
+
+        private void WritePendingSave()
         {
             if (IsPractice || !saveDirty || !state.HasCheckpoint || sceneFlow == null || sceneFlow.IsTransitioning)
                 return;

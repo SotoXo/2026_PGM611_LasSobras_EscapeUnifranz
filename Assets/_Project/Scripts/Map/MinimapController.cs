@@ -1,353 +1,261 @@
 using System.Collections.Generic;
 using EscapeUNIFRANZ.Core;
+using EscapeUNIFRANZ.Hazards;
 using EscapeUNIFRANZ.Interaction;
 using EscapeUNIFRANZ.Narrative;
 using EscapeUNIFRANZ.Player;
 using EscapeUNIFRANZ.World;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
+using TMPro;
 
 namespace EscapeUNIFRANZ.Map
 {
+    // Shares each sector's survey between the HUD and the full evacuation plan.
     public sealed class MinimapController : MonoBehaviour
     {
-        private sealed class MarkerBinding
+        private sealed class Marker
         {
-            public MinimapTrackable2D Source;
             public InteractableBehaviour Interaction;
-            public Scannable2D Scanner;
-            public Transform Target;
-            public MinimapMarkerKind Kind;
-            public MinimapMarkerView View;
+            public MinimapTrackable2D Trackable;
+            public string Id;
+            public MapSymbol Symbol;
+            public bool Temporary;
         }
 
         [SerializeField] private GameplayModeController gameplayMode;
         [SerializeField] private Transform player;
         [SerializeField] private GameObject root;
-        [SerializeField] private RectTransform content;
-        [SerializeField] private RectTransform playerMarker;
+        [SerializeField] private RectTransform content, playerMarker;
         [SerializeField] private MinimapMarkerView markerTemplate;
         [SerializeField] private TMP_Text zoneLabel;
-        [SerializeField] private RawImage floorPlan;
-        [SerializeField] private TMP_Text nearbyLabel;
-        [SerializeField, Min(0.01f)] private float playerSmoothTime = 0.08f;
 
-        private readonly List<MarkerBinding> markers = new List<MarkerBinding>();
+        private const float SampleInterval = .18f;
+        private readonly List<Marker> markers = new List<Marker>();
+        private readonly List<RaycastHit2D> sightHits = new List<RaycastHit2D>(16);
+        private readonly HashSet<string> markerIds = new HashSet<string>();
+        private GameState state;
         private ZoneContext zone;
-        private Rect bounds;
-        private Vector2 displayedPlayerPosition;
-        private Vector2 playerVelocity;
-        private Vector2 mapArea;
         private PlayerVisionController vision;
-        private Texture2D planTexture;
-        private float nextMarkerRefresh;
+        private Collider2D playerBody;
+        private MinimapFloorPlan plan;
+        private Vector2 lastSample;
+        private bool sampled;
+        private float nextSample;
+        private LocalEvacuationMap localView;
+        private CampusMapController campusMap;
+
+        public ExploredMapSector CurrentSector { get; private set; }
+        public Vector2 PlayerPosition => player != null ? (Vector2)player.position : Vector2.zero;
+        public float PlayerRotation => vision == null ? 0 : PlayerVisionController.ResolveRotationDegrees(vision.CurrentDirection);
+
+        private void Awake()
+        {
+            if (root != null) root.SetActive(false);
+            campusMap = GetComponent<CampusMapController>();
+            if (player == null) return;
+            vision = player.GetComponent<PlayerVisionController>();
+            playerBody = player.GetComponent<Collider2D>();
+        }
+
+        public void Bind(GameState next)
+        {
+            SetZone(null);
+            state = next;
+        }
+
+        public void SetZone(ZoneContext next)
+        {
+            if (CurrentSector != null)
+                foreach (var marker in markers)
+                    if (marker.Temporary) CurrentSector.Forget(marker.Id);
+
+            zone = next;
+            markers.Clear();
+            markerIds.Clear();
+            plan = zone != null ? MinimapFloorPlan.Build(zone) : null;
+            CurrentSector = null;
+            sampled = false;
+            nextSample = 0;
+            if (plan == null) return;
+            foreach (var item in zone.GetComponentsInChildren<InteractableBehaviour>(true))
+                Register(item, false);
+        }
+
+        public bool Prepare()
+        {
+            if (plan == null || state == null || player == null) return false;
+            if (CurrentSector == null)
+            {
+                CurrentSector = state.GetOrCreateMapSector(zone.ZoneId, zone.DisplayName,
+                    plan.Bounds, plan.Width, plan.Height);
+                // Old checkpoints may contain a stale marker for a pickup that was just collected.
+                for (int i = CurrentSector.markers.Count - 1; i >= 0; i--)
+                    if (!markerIds.Contains(CurrentSector.markers[i].id))
+                        CurrentSector.Forget(CurrentSector.markers[i].id);
+            }
+
+            if (!sampled) Sample();
+            return true;
+        }
+
+        public void RegisterThrownCan(ThrownCanPickup pickup)
+        {
+            if (plan != null && zone != null && pickup.transform.IsChildOf(zone.transform))
+                Register(pickup, true);
+        }
 
         private void OnEnable()
         {
-            if (gameplayMode != null)
-            {
-                gameplayMode.ModeChanged += OnModeChanged;
-            }
-
-            RefreshVisibility();
+            if (gameplayMode != null) gameplayMode.ModeChanged += OnModeChanged;
         }
 
         private void OnDisable()
         {
-            if (gameplayMode != null)
-            {
-                gameplayMode.ModeChanged -= OnModeChanged;
-            }
+            if (gameplayMode != null) gameplayMode.ModeChanged -= OnModeChanged;
+            if (root != null) root.SetActive(false);
+        }
 
-            root?.SetActive(false);
+        private void OnModeChanged(GameplayMode mode)
+        {
+            if (mode != GameplayMode.Transition || CurrentSector == null || zone == null) return;
+            Sample();
+            foreach (var marker in markers)
+                if (marker.Temporary) CurrentSector.Forget(marker.Id);
         }
 
         private void Update()
         {
-            if (root == null || !root.activeSelf || zone == null || content == null)
+            bool exploring = gameplayMode != null && gameplayMode.AllowsMovement;
+            if (exploring && Time.unscaledTime >= nextSample && Prepare() && Time.unscaledTime >= nextSample)
+                Sample();
+
+            bool show = exploring && !gameplayMode.IsPlayerInputBlocked && CurrentSector != null;
+            if (root == null) return;
+            if (root.activeSelf != show) root.SetActive(show);
+            if (!show || !root.activeInHierarchy) return;
+            localView ??= new LocalEvacuationMap((RectTransform)root.transform, () =>
             {
-                return;
-            }
-
-            UpdatePlayerMarker();
-            if (Time.unscaledTime < nextMarkerRefresh)
-                return;
-
-            nextMarkerRefresh = Time.unscaledTime + 0.1f;
-            MarkerBinding nearest = null;
-            float nearestDistance = float.PositiveInfinity;
-            int threats = 0;
-            int cameras = 0;
-            for (int index = 0; index < markers.Count; index++)
-            {
-                MarkerBinding marker = markers[index];
-                if (!UpdateMarker(marker))
-                    continue;
-                if (marker.Kind == MinimapMarkerKind.Threat)
-                    threats++;
-                if (marker.Kind == MinimapMarkerKind.Camera)
-                    cameras++;
-                if (player == null || marker.Interaction == null)
-                    continue;
-
-                float distance = ((Vector2)(marker.Target.position - player.position)).sqrMagnitude;
-                if (distance < nearestDistance && distance <= 4.25f * 4.25f)
-                {
-                    nearest = marker;
-                    nearestDistance = distance;
-                }
-            }
-
-            if (nearbyLabel != null)
-                RefreshStatus(nearest, threats, cameras);
-        }
-
-        private void OnDestroy()
-        {
-            if (planTexture != null)
-                Destroy(planTexture);
-        }
-
-        public void SetZone(ZoneContext zoneContext)
-        {
-            ClearMarkers();
-            zone = zoneContext;
-            if (planTexture != null)
-                Destroy(planTexture);
-            planTexture = null;
-            if (zone == null)
-            {
-                if (floorPlan != null) floorPlan.texture = null;
-                RefreshVisibility();
-                return;
-            }
-
-            bounds = zone.MinimapBounds;
-            vision = player != null ? player.GetComponent<PlayerVisionController>() : null;
-            nextMarkerRefresh = 0f;
-            if (nearbyLabel != null) nearbyLabel.text = "SIN CONTACTOS";
-            if (floorPlan != null && content != null)
-            {
-                if (mapArea == Vector2.zero) mapArea = content.rect.size;
-                if (bounds.width > 0f && bounds.height > 0f)
-                {
-                    float scale = Mathf.Min(mapArea.x / bounds.width, mapArea.y / bounds.height);
-                    content.sizeDelta = bounds.size * scale;
-                }
-                planTexture = MinimapFloorPlan.Build(zone, bounds);
-                floorPlan.texture = planTexture;
-            }
-
-            if (zoneLabel != null)
-            {
-                zoneLabel.text = zone.DisplayName.ToUpperInvariant();
-            }
-
-            MinimapTrackable2D[] sources = zone.GetComponentsInChildren<MinimapTrackable2D>(true);
-            for (int index = 0; index < sources.Length; index++)
-            {
-                MinimapTrackable2D source = sources[index];
-                var interaction = source.GetComponent<InteractableBehaviour>();
-                if (source.ShowAsExit) AddMarker(source, interaction, MinimapMarkerKind.Exit);
-                if (!string.IsNullOrWhiteSpace(source.ObjectiveId)) AddMarker(source, interaction, MinimapMarkerKind.Objective);
-                if (!string.IsNullOrWhiteSpace(source.CheckpointId)) AddMarker(source, null, MinimapMarkerKind.Checkpoint);
-                if (source.ShowAsThreat)
-                    AddMarker(source, null, source.pointKind == KnownPointKind.Camera ? MinimapMarkerKind.Camera : MinimapMarkerKind.Threat);
-                else if (!source.ShowAsExit && string.IsNullOrEmpty(source.CheckpointId))
-                    AddMarker(source, interaction, KindFor(interaction));
-            }
-            foreach (var interaction in zone.GetComponentsInChildren<InteractableBehaviour>(true))
-                if (interaction.GetComponent<MinimapTrackable2D>() == null)
-                    AddMarker(null, interaction, KindFor(interaction));
-
-            if (playerMarker != null) playerMarker.SetAsLastSibling();
-
-            displayedPlayerPosition = GetPlayerPosition();
-            playerVelocity = Vector2.zero;
-            RefreshVisibility();
-        }
-
-        private static MinimapMarkerKind KindFor(InteractableBehaviour interaction) => interaction switch
-        {
-            ZoneExitInteractable or InteriorDoorInteractable => MinimapMarkerKind.Exit,
-            ItemPickupInteractable => MinimapMarkerKind.Item,
-            _ => MinimapMarkerKind.Point
-        };
-
-        private void AddMarker(MinimapTrackable2D source, InteractableBehaviour interaction, MinimapMarkerKind kind)
-        {
-            if (markerTemplate == null || content == null)
-            {
-                return;
-            }
-
-            Transform target = source != null ? source.transform : interaction.transform;
-            MinimapMarkerView view = Instantiate(markerTemplate, content);
-            view.name = kind + "_" + target.name;
-            view.gameObject.SetActive(false);
-            markers.Add(new MarkerBinding
-            {
-                Source = source, Interaction = interaction, Scanner = target.GetComponent<Scannable2D>(),
-                Target = target, Kind = kind, View = view
+                if (campusMap != null) campusMap.Toggle();
             });
+            localView.Present(CurrentSector, PlayerPosition, PlayerRotation);
         }
 
-        private void UpdatePlayerMarker()
+        private void OnDestroy() => localView?.Release();
+
+        private void Sample()
         {
-            if (playerMarker == null)
+            nextSample = Time.unscaledTime + SampleInterval;
+            Vector2 origin = playerBody != null ? (Vector2)playerBody.bounds.center : PlayerPosition;
+            if (!sampled || (origin - lastSample).sqrMagnitude >= .12f * .12f)
             {
-                return;
+                plan.Explore(CurrentSector, origin, player, sightHits);
+                sampled = true;
+                lastSample = origin;
             }
-
-            Vector2 target = GetPlayerPosition();
-            displayedPlayerPosition = Vector2.SmoothDamp(
-                displayedPlayerPosition,
-                target,
-                ref playerVelocity,
-                playerSmoothTime,
-                Mathf.Infinity,
-                Time.unscaledDeltaTime);
-            playerMarker.anchoredPosition = displayedPlayerPosition;
-
-            if (vision != null)
-                playerMarker.localRotation = Quaternion.Euler(0f, 0f,
-                    PlayerVisionController.ResolveRotationDegrees(vision.CurrentDirection));
-        }
-
-        private Vector2 GetPlayerPosition()
-        {
-            if (player == null || content == null)
+            for (int i = markers.Count - 1; i >= 0; i--)
             {
-                return Vector2.zero;
-            }
-
-            Vector2 normalized = MinimapLogic.NormalizePosition(player.position, bounds);
-            return new Vector2(
-                (normalized.x - 0.5f) * content.rect.width,
-                (normalized.y - 0.5f) * content.rect.height);
-        }
-
-        private bool UpdateMarker(MarkerBinding binding)
-        {
-            if (binding.View == null)
-                return false;
-            if (binding.Target == null || !binding.Target.gameObject.activeInHierarchy)
-            {
-                binding.View.Hide();
-                return false;
-            }
-
-            bool visible;
-            MinimapTrackable2D source = binding.Source;
-            MinimapExitState exitState = MinimapExitState.Discovered;
-            switch (binding.Kind)
-            {
-                case MinimapMarkerKind.Exit:
-                    if (binding.Interaction is InteriorDoorInteractable door)
-                    {
-                        visible = CanSeeNearby(binding);
-                        exitState = door.IsOpen ? MinimapExitState.Available : MinimapExitState.Conditional;
-                    }
-                    else if (source != null)
-                    {
-                        exitState = source.ExitState;
-                        if (exitState == MinimapExitState.Unknown && !source.IsSecret &&
-                            binding.Interaction is ZoneExitInteractable nearbyExit && CanSeeNearby(binding))
-                            exitState = nearbyExit.MapExitState;
-                        visible = exitState != MinimapExitState.Unknown;
-                    }
-                    else
-                    {
-                        var exit = binding.Interaction as ZoneExitInteractable;
-                        visible = exit != null && CanSeeNearby(binding);
-                        if (visible) exitState = exit.MapExitState;
-                    }
-                    break;
-                case MinimapMarkerKind.Objective:
-                    visible = source.IsObjectiveActive && source.IsDiscovered;
-                    break;
-                case MinimapMarkerKind.Checkpoint:
-                    visible = source.IsCurrentCheckpoint && source.IsDiscovered;
-                    break;
-                case MinimapMarkerKind.Threat:
-                case MinimapMarkerKind.Camera:
-                    visible = source.IsThreatVisible(vision);
-                    break;
-                case MinimapMarkerKind.Point:
-                case MinimapMarkerKind.Item:
-                    visible = (source == null || (!source.IsSecret && !(source.IsObjectiveActive && source.IsDiscovered))) &&
-                        (binding.Interaction == null || binding.Interaction.CanInteract) && CanSeeNearby(binding);
-                    break;
-                default:
-                    visible = false;
-                    break;
-            }
-
-            if (!visible)
-            {
-                binding.View.Hide();
-                return false;
-            }
-
-            binding.View.Render(
-                binding.Kind,
-                exitState,
-                MinimapLogic.NormalizePosition(binding.Target.position, bounds),
-                content);
-            return true;
-        }
-
-        private bool CanSeeNearby(MarkerBinding binding)
-        {
-            if (binding.Scanner != null && binding.Scanner.IsRevealed)
-                return true;
-            return vision != null && ((Vector2)(binding.Target.position - player.position)).sqrMagnitude <= 4.25f * 4.25f &&
-                vision.CanSeePoint(binding.Target.position, binding.Target);
-        }
-
-        private void RefreshStatus(MarkerBinding nearby, int threats, int cameras)
-        {
-            string label = nearby?.Interaction switch
-            {
-                ItemPickupInteractable pickup => ItemData.Label(pickup.ItemId),
-                InteriorDoorInteractable => "Puerta",
-                _ => nearby?.Source?.displayName
-            };
-            string status = threats + cameras == 0 ? "SIN AMENAZAS DETECTADAS" : $"ENEMIGOS: {threats}  ·  CCTV: {cameras}";
-            string text = string.IsNullOrWhiteSpace(label) ? status : $"{status}  |  {label}";
-            if (nearbyLabel.text != text) nearbyLabel.text = text;
-        }
-
-        private void ClearMarkers()
-        {
-            for (int index = 0; index < markers.Count; index++)
-            {
-                if (markers[index].View != null)
+                var marker = markers[i];
+                if (marker.Interaction == null)
                 {
-                    Destroy(markers[index].View.gameObject);
+                    CurrentSector.Forget(marker.Id);
+                    markers.RemoveAt(i);
+                    continue;
                 }
+                Observe(marker, origin);
             }
-
-            markers.Clear();
         }
 
-        private void OnModeChanged(GameplayMode _)
+        private void Register(InteractableBehaviour item, bool temporary)
         {
-            RefreshVisibility();
-        }
+            if (!item.enabled) return;
+            var trackable = item.GetComponent<MinimapTrackable2D>();
+            if (trackable != null && (trackable.ShowAsThreat || trackable.pointKind == KnownPointKind.Camera))
+                return;
+            if (!TrySymbol(item, trackable, out MapSymbol symbol)) return;
 
-        private void RefreshVisibility()
-        {
-            if (root == null)
+            string id = temporary ? "temporary:" + item.GetInstanceID() :
+                item is ItemPickupInteractable pickup && !string.IsNullOrEmpty(pickup.pickupId)
+                    ? "pickup:" + pickup.pickupId : HierarchyId(item.transform);
+            if (!temporary && item is not ItemPickupInteractable && !string.IsNullOrEmpty(trackable?.MarkerId))
             {
+                string authoredId = "world:" + trackable.MarkerId;
+                if (!markerIds.Contains(authoredId)) id = authoredId;
+            }
+            if (!markerIds.Add(id)) return;
+            markers.Add(new Marker { Interaction = item, Trackable = trackable, Id = id, Symbol = symbol, Temporary = temporary });
+        }
+
+        private string HierarchyId(Transform target)
+        {
+            string path = target.name + ":" + target.GetSiblingIndex();
+            for (Transform parent = target.parent; parent != null && parent != zone.transform; parent = parent.parent)
+                path = parent.name + ":" + parent.GetSiblingIndex() + "/" + path;
+            return path;
+        }
+
+        private static bool TrySymbol(InteractableBehaviour item, MinimapTrackable2D trackable, out MapSymbol symbol)
+        {
+            switch (item)
+            {
+                case ZoneExitInteractable exit:
+                    symbol = exit.elevatorAnimation != null || exit.elevatorPanel != null ? MapSymbol.Elevator :
+                        (exit.name.IndexOf("escalera", System.StringComparison.OrdinalIgnoreCase) >= 0 ||
+                         exit.name.StartsWith("Subir al piso", System.StringComparison.OrdinalIgnoreCase) ||
+                         exit.name.StartsWith("Bajar al piso", System.StringComparison.OrdinalIgnoreCase)) ? MapSymbol.Stairs :
+                        exit.EscapesAfterShutdown ? MapSymbol.Exit : MapSymbol.Door;
+                    return true;
+                case InteriorDoorInteractable: symbol = MapSymbol.Door; return true;
+                case ItemPickupInteractable pickup:
+                    symbol = pickup.ItemId switch
+                    {
+                        "key" => MapSymbol.Key,
+                        "soda" => MapSymbol.FullCan,
+                        ThrowableCanController.EmptyCanItemId => MapSymbol.EmptyCan,
+                        _ => MapSymbol.Item
+                    };
+                    return true;
+                case VendingMachineInteractable: symbol = MapSymbol.FullCan; return true;
+                case TrashBinInteractable or ThrownCanPickup: symbol = MapSymbol.EmptyCan; return true;
+                case ClueInteractable: symbol = MapSymbol.Document; return true;
+                case SecurityTerminalInteractable or EscapeUNIFRANZ.Puzzles.PuzzleInteractable or PracticeStation:
+                    symbol = MapSymbol.Terminal; return true;
+                case CraftSupplyPickup or EnvironmentalControlInteractable or ProgressionFlagInteractable:
+                    symbol = MapSymbol.Item; return true;
+                default:
+                    symbol = MapSymbol.Item;
+                    return trackable != null && !string.IsNullOrEmpty(trackable.ObjectiveId);
+            }
+        }
+
+        private void Observe(Marker marker, Vector2 origin)
+        {
+            var item = marker.Interaction;
+            var known = CurrentSector.FindMarker(marker.Id);
+            Vector2 position = item.transform.position;
+            if (!item.isActiveAndEnabled ||
+                item is TrashBinInteractable trash && trash.Remaining == 0 ||
+                item is VendingMachineInteractable machine && !machine.HasMapStock)
+            {
+                if (known != null) CurrentSector.Forget(marker.Id);
                 return;
             }
+            if (known != null && (known.position - position).sqrMagnitude > .1f * .1f)
+            {
+                CurrentSector.Forget(marker.Id);
+                known = null;
+            }
 
-            bool show = zone != null && gameplayMode != null &&
-                (gameplayMode.CurrentMode == GameplayMode.Explore ||
-                 gameplayMode.CurrentMode == GameplayMode.Encounter);
-            root.SetActive(show);
+            if (known == null && (marker.Trackable != null && marker.Trackable.IsSecret &&
+                    marker.Symbol is not (MapSymbol.Key or MapSymbol.Item or MapSymbol.Document) ||
+                (origin - position).sqrMagnitude > 2.75f * 2.75f ||
+                !plan.IsNearExplored(CurrentSector, position) || vision == null ||
+                !vision.CanSeePoint(position, item.transform))) return;
+
+            bool blocked = item is ZoneExitInteractable exit ? !exit.IsUnlocked :
+                item is InteriorDoorInteractable && !item.RequirementsMet;
+            CurrentSector.Record(marker.Id, known != null ? known.position : position, marker.Symbol, blocked,
+                marker.Trackable != null ? marker.Trackable.ObjectiveId : null,
+                (item as ZoneExitInteractable)?.TargetZoneId, marker.Temporary);
         }
     }
 }

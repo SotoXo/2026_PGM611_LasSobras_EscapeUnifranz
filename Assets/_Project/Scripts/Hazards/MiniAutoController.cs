@@ -1,6 +1,10 @@
 using EscapeUNIFRANZ.Core;
 using EscapeUNIFRANZ.Encounters;
+using EscapeUNIFRANZ.Player;
+using System.Collections.Generic;
+using UnityEngine.Rendering.Universal;
 using EscapeUNIFRANZ.World;
+using EscapeUNIFRANZ.Narrative;
 using UnityEngine;
 using System.Linq;
 namespace EscapeUNIFRANZ.Hazards
@@ -28,13 +32,21 @@ namespace EscapeUNIFRANZ.Hazards
         private bool operational=true;
         private float disabledUntil;
         private float distractionUntil;
+        private bool investigatingCan;
+        private Vector2 canLanding;
+        private float canSearchSeconds;
         private float startupUntil;
         private EscapeUNIFRANZ.UI.EntranceTutorialController tutorial;
+        private static readonly HashSet<MiniAutoController> activeCarts = new HashSet<MiniAutoController>();
+        private readonly List<Renderer> renderers = new List<Renderer>();
+        private Behaviour[] visualEffects;
         private SpriteRenderer[] bodyVisuals;
+        private bool beamVisible = true;
         private MiniAutoSpriteSet spriteSet;
         private float movementTime;
         private float impactTime = -1f;
-        private float nextServoAt;
+        internal bool HasAudibleMotor => operational && !destroyedByHits && mover != null && mover.IsMoving;
+        internal bool HasWornMotor => wear == MiniAutoWear.Heavy;
         [SerializeField, Min(0.1f)] private float reactionSeconds = 0.65f;
         [SerializeField, Min(1f)] private float maxChaseSeconds = 9f;
         [SerializeField, Min(0)] private int maxHits;
@@ -45,12 +57,19 @@ namespace EscapeUNIFRANZ.Hazards
         private bool destroyedByHits;
         private float nextHitAt;
         public int HitsRemaining => hitsRemaining;
+        public void ReceiveMineHit(){if(destroyedByHits)return;hitsRemaining=0;destroyedByHits=true;disabledUntil=0;PlayAudio(AudioCue.RobotDestroyed);SetOperational(false);gameObject.SetActive(false);}
+        public void RespondToCamera(Vector2 point)
+        {
+            if(!CanBeStunned||State==MobileThreatState.Chase)return;
+            DistractAt(point,4f);sensor.InvestigatingNoise=false;mover.Investigate(point,chaseSpeed);
+        }
         public bool CanBeStunned => operational && !destroyedByHits && startupUntil <= 0f && isActiveAndEnabled;
         public bool ReceiveCanHit()
         {
             if (maxHits <= 0 || destroyedByHits || (!operational && disabledUntil <= 0f) || Time.time < nextHitAt) return false;
             nextHitAt = Time.time + .6f;
             hitsRemaining = Mathf.Max(0, hitsRemaining - 1);
+            PlayAudio(hitsRemaining == 0 ? AudioCue.RobotDestroyed : AudioCue.RobotDamage);
             wear = hitsRemaining <= 1 ? MiniAutoWear.Heavy : MiniAutoWear.Light;
             if (hitsRemaining == 0)
             {
@@ -73,8 +92,60 @@ namespace EscapeUNIFRANZ.Hazards
             bodyVisuals = GetComponentsInChildren<SpriteRenderer>(true)
                 .Where(renderer => renderer.enabled || (spriteSet != null && renderer == carVisual))
                 .ToArray();
+            GetComponentsInChildren(true, renderers);
+            visualEffects = GetComponentsInChildren<Light2D>(true).Cast<Behaviour>()
+                .Concat(GetComponentsInChildren<ShadowCaster2D>(true))
+                .Concat(GetComponentsInChildren<Canvas>(true))
+                .Where(effect => effect.enabled)
+                .ToArray();
+            SetBeamVisibility(false);
             RenderCar(false);
         }
+
+        private void OnEnable() => activeCarts.Add(this);
+
+        private void OnDisable()
+        {
+            activeCarts.Remove(this);
+            SetBeamVisibility(false);
+        }
+
+        internal static void UpdateFlashlightVisibility(PlayerVisionController vision)
+        {
+            bool beamActive = vision != null && vision.FlashlightActive;
+            foreach (var cart in activeCarts)
+            {
+                if (!beamActive)
+                {
+                    cart.SetBeamVisibility(false);
+                    continue;
+                }
+
+                // Test the visible body, away from the feet pivot. The sprite itself can change every frame.
+                Vector2 point = cart.carVisual != null && cart.carVisual.sprite != null
+                    ? cart.carVisual.bounds.center
+                    : cart.transform.position;
+                cart.SetBeamVisibility(vision.RevealsCart(point, cart.transform));
+            }
+        }
+
+        internal void RegisterVisual(Renderer renderer)
+        {
+            if (renderer == null) return;
+            if (!renderers.Contains(renderer)) renderers.Add(renderer);
+            renderer.forceRenderingOff = !beamVisible;
+        }
+
+        private void SetBeamVisibility(bool visible)
+        {
+            if (beamVisible == visible || visualEffects == null) return;
+            beamVisible = visible;
+            foreach (var renderer in renderers)
+                if (renderer != null) renderer.forceRenderingOff = !visible;
+            foreach (var effect in visualEffects)
+                if (effect != null) effect.enabled = visible;
+        }
+
         public MobileThreatState State { get; private set; }=MobileThreatState.Patrol;
         public string ReadableState => State==MobileThreatState.Disabled ? "DESACTIVADO / DISABLED" : State==MobileThreatState.Chase ? "PERSIGUIENDO" : State==MobileThreatState.Alert || State==MobileThreatState.Suspicious ? "TE VIO / AVISO" : State==MobileThreatState.Search ? "BUSCANDO" : State==MobileThreatState.Return ? "VOLVIENDO" : "PATRULLA";
         public void Initialize(ZoneRuntimeContext context)
@@ -86,8 +157,11 @@ namespace EscapeUNIFRANZ.Hazards
         }
         public void SetOperational(bool value,bool hide=false,float startupSeconds=0f)
         {
+            investigatingCan=false;
+            if (sensor != null) sensor.InvestigatingNoise=false;
             impactTime = -1f;
-            if (!hide) EscapeUNIFRANZ.Narrative.ProjectAudioHooks.Emit(value ? EscapeUNIFRANZ.Narrative.AudioCue.RobotRestart : EscapeUNIFRANZ.Narrative.AudioCue.RobotOff);
+            if (!hide && operational != value && !destroyedByHits) PlayAudio(value ? AudioCue.RobotRestart :
+                disabledUntil > 0f ? AudioCue.RobotStun : AudioCue.RobotOff);
             operational=value; State=value ? MobileThreatState.Patrol : MobileThreatState.Disabled;
             startupUntil=value && startupSeconds>0 ? Time.time+startupSeconds : 0;
             mover.enabled=value; sensor.enabled=value;
@@ -99,6 +173,7 @@ namespace EscapeUNIFRANZ.Hazards
             if(value && startupSeconds>0) { State=MobileThreatState.Idle; mover.enabled=false; sensor.enabled=false; feedback?.Show(ThreatVisualState.Alert); }
         }
         private void Contact(bool value) { foreach(var contact in GetComponentsInChildren<HazardContact2D>(true)) contact.SetContactAllowed(value); }
+        private void PlayAudio(AudioCue cue) => ProjectAudioHooks.EmitAt(cue, transform.position);
         public void PlayImpact() { impactTime=0f; RenderCar(false); }
         public void SuspendFor(float seconds)
         {
@@ -141,9 +216,10 @@ namespace EscapeUNIFRANZ.Hazards
         }
         public void DistractAt(Vector2 point,float seconds)
         {
-            if (!operational || startupUntil > 0f || Time.time < nextDistractionAt || (sensor != null && sensor.HasTarget)) return;
-            nextDistractionAt=Time.time+Mathf.Max(1f,seconds)+2f;
-            sensor.enabled=false; sensor.ClearTarget(); distractionUntil=Time.time+seconds; visibleTarget=null; lastSeen=point; State=MobileThreatState.Search; transitionAt=Time.time+seconds;
+            if (!operational || startupUntil > 0f || (sensor != null && sensor.TargetIlluminatesSensor)) return;
+            sensor.ClearTarget(); sensor.enabled=true; sensor.InvestigatingNoise=true;
+            investigatingCan=true; canLanding=point; canSearchSeconds=Mathf.Max(1f,seconds);
+            distractionUntil=0f; visibleTarget=null; lastSeen=point; State=MobileThreatState.Search; transitionAt=float.PositiveInfinity;
             Contact(false); mover.Investigate(point,1.4f); feedback?.Show(ThreatVisualState.Alert);
         }
         private void Update()
@@ -151,18 +227,19 @@ namespace EscapeUNIFRANZ.Hazards
             if (mode==null || !mode.AllowsMovement) return;
             if(startupUntil>0) { if(Time.time<startupUntil) return; startupUntil=0; SetOperational(true); }
             if (!operational) { if (disabledUntil>0f && Time.time>=disabledUntil) { disabledUntil=0f; SetOperational(true); } return; }
-            if (distractionUntil>0f && Time.time>=distractionUntil) { distractionUntil=0f; sensor.enabled=true; }
-            if (mover.IsMoving && Time.time >= nextServoAt)
+            if (investigatingCan)
             {
-                EscapeUNIFRANZ.Narrative.ProjectAudioHooks.EmitAt(EscapeUNIFRANZ.Narrative.AudioCue.RobotWheels, transform.position);
-                nextServoAt = Time.time + 1.55f;
+                if (Vector2.Distance(transform.position,canLanding) > .4f) return;
+                investigatingCan=false; sensor.InvestigatingNoise=false;
+                transitionAt=Time.time+canSearchSeconds;
             }
+            if (distractionUntil>0f && Time.time>=distractionUntil) { distractionUntil=0f; sensor.enabled=true; }
             if (sensor.transform!=mover.transform && mover.Facing.sqrMagnitude>0f)
                 sensor.transform.localRotation=Quaternion.Euler(0f,0f,Vector2.SignedAngle(Vector2.up,mover.Facing));
             if (visibleTarget!=null && sensor.IsTargetVisible) lastSeen=visibleTarget.position;
             if (State==MobileThreatState.Chase && visibleTarget!=null)
             {
-                if (Time.time < chaseUntil && !mover.RouteBlocked)
+                if (sensor.HasTarget)
                 {
                     if (followingVisibleTarget != sensor.IsTargetVisible) FollowTarget();
                     return;
@@ -173,7 +250,7 @@ namespace EscapeUNIFRANZ.Hazards
             }
             if (Time.time<transitionAt) return;
             if (State==MobileThreatState.Suspicious && visibleTarget!=null)
-            { State=MobileThreatState.Alert; transitionAt=Time.time+reactionSeconds; feedback?.Show(ThreatVisualState.Alert); EscapeUNIFRANZ.Narrative.ProjectAudioHooks.EmitAt(EscapeUNIFRANZ.Narrative.AudioCue.RobotAlert, transform.position); if (optionalAudio!=null && alertSound!=null) optionalAudio.PlayOneShot(alertSound); }
+            { State=MobileThreatState.Alert; transitionAt=Time.time+reactionSeconds; feedback?.Show(ThreatVisualState.Alert); EscapeUNIFRANZ.Narrative.ProjectAudioHooks.EmitAt(EscapeUNIFRANZ.Narrative.AudioCue.RobotAlert, transform.position); }
             else if (State==MobileThreatState.Alert && visibleTarget!=null)
             {
                 State = MobileThreatState.Chase;
@@ -195,7 +272,7 @@ namespace EscapeUNIFRANZ.Hazards
             else mover.Investigate(lastSeen, chaseSpeed);
         }
         private void Detected(Transform target)
-        { tutorial?.Offer(EscapeUNIFRANZ.UI.TutorialAction.AvoidThreat); visibleTarget=target; lastSeen=target.position; State=MobileThreatState.Suspicious; transitionAt=Time.time+0.25f; Contact(false); feedback?.Show(ThreatVisualState.Alert); mover.Investigate(lastSeen,0f); }
+        { investigatingCan=false; sensor.InvestigatingNoise=false; distractionUntil=0f; tutorial?.Offer(EscapeUNIFRANZ.UI.TutorialAction.AvoidThreat); visibleTarget=target; lastSeen=target.position; State=MobileThreatState.Suspicious; transitionAt=Time.time+0.25f; Contact(false); feedback?.Show(ThreatVisualState.Alert); mover.Investigate(lastSeen,0f); }
         private void Lost()
         {
             visibleTarget=null; if (!operational) return;
@@ -221,6 +298,7 @@ namespace EscapeUNIFRANZ.Hazards
             movementTime = 0f;
             visibleTarget = null;
             followingVisibleTarget = false;
+            investigatingCan=false; sensor.InvestigatingNoise=false;
             distractionUntil = disabledUntil = startupUntil = nextDistractionAt = chaseUntil = 0f;
             if (mover != null) mover.enabled = operational;
             sensor?.ClearTarget();

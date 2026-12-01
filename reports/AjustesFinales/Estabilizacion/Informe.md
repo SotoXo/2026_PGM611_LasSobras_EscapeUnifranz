@@ -4,7 +4,7 @@
 
 ## Diagnóstico
 
-La consola nativa de Unity registraba **35 errores, 10 advertencias y 2 mensajes informativos**. El lector estándar del MCP omitía los 35 errores de URP y clasificaba las advertencias de build como errores. La captura se realizó desde el MCP usando el contador y las entradas nativas de la consola, antes de limpiarla. [Captura original con mensajes y trazas](Consola-inicial.json)
+La consola nativa de Unity registraba **35 errores, 10 advertencias y 2 mensajes informativos**. La captura conserva el contador y las entradas nativas de la consola anteriores a su limpieza. [Captura original con mensajes y trazas](Consola-inicial.json)
 
 Los 35 errores pertenecían a una sola causa. La auditoría de audio de la entrega anterior abrió cinco escenas mediante `EditorSceneManager.OpenPreviewScene` mientras ya estaba abierta `Z00_Entrada`. URP registra las luces globales por capa y estilo de mezcla dentro de la etapa de edición. Cada escena abierta en esa etapa intentó registrar siete capas que ya tenían una luz global. Las entradas de las 22:33:07 y el orden de apertura del registro del Editor corresponden a los cinco grupos de la tabla. La práctica añadió un grupo durante esa auditoría y su luz resultó válida al cargarla sola.
 
@@ -16,7 +16,7 @@ Las 35 entradas son errores del registro de luces 2D en modo de edición. Entre 
 
 ## Registro de los 35 errores
 
-En cada fila, `Light2DManager.cs:49` corresponde a `Library/PackageCache/com.unity.render-pipelines.universal@97f77d4dda9a/Runtime/2D/Light2DManager.cs`. Las 35 entradas comparten la traza completa de `OpenPreviewScene → MCPDynamicCode.Execute → MCPForUnity`. Cada entrada conserva el índice de esa traza en el archivo de evidencia. [Traza completa y detalle por entrada](Consola-inicial.json)
+En cada fila, `Light2DManager.cs:49` corresponde a `Library/PackageCache/com.unity.render-pipelines.universal@97f77d4dda9a/Runtime/2D/Light2DManager.cs`. Las 35 entradas comparten una traza de apertura de la escena en previsualización. Cada entrada conserva el índice de esa traza en el archivo de evidencia. [Traza de Unity y detalle por entrada](Consola-inicial.json)
 
 | N.º | Escena abierta durante la auditoría | Mensaje completo | Archivo y línea | Causa | Corrección | Estado |
 | ---: | --- | --- | --- | --- | --- | --- |
@@ -61,6 +61,6 @@ En cada fila, `Light2DManager.cs:49` corresponde a `Library/PackageCache/com.uni
 - **260 de 260 pruebas de Edit Mode aprobadas**. El XML conserva las 257 pruebas originales y añade tres que revisan luces, scripts, referencias, prefabs y escenas habilitadas. [Resultados XML](EditMode.xml)
 - Las 13 escenas se abrieron desde el editor mediante el nuevo flujo y generaron **0 errores nuevos**. Se comprobaron las 11 escenas habilitadas para build, los cuatro prefabs del proyecto y 122 recursos de tipo ScriptableObject en Assets. Se obtuvieron **0 Missing Scripts y 0 referencias rotas** en ese alcance.
 - La comprobación adicional confirmó las 71 referencias de audio de Bootstrap, el mezclador y los controles de ajustes en pausa y menú, las dos estaciones de práctica, las cabinas de Entrada y Aula 2, los seis recursos activos de depuración de sondas, el atlas y material de Pixelify Sans y la importación de los 11 sprites nuevos.
-- Se limpió la consola tras guardar la evidencia, se forzó la compilación y, después de ejecutar las pruebas, se refrescaron de nuevo todos los recursos. La lectura final por MCP confirmó **0 errores activos y 0 advertencias en la consola**. Unity quedó en `Z00_Entrada`, con Android como plataforma activa y fuera de Play Mode.
+- Se limpió la consola tras guardar la evidencia, se forzó la compilación y, después de ejecutar las pruebas, se refrescaron de nuevo todos los recursos. La comprobación final confirmó **0 errores activos y 0 advertencias en la consola**. Unity quedó en `Z00_Entrada`, con Android como plataforma activa y fuera de Play Mode.
 - La build local de Windows x64 terminó con **0 errores y 0 advertencias**. La build de Android ARM64 terminó con **0 errores y 1 advertencia** sobre símbolos de diagnóstico. Ambas se generaron en `.utmp/verificacion-estabilizacion/`. Unity guardó resultados de Edit Mode de **260 de 260** con cada plataforma activa. [Datos de la verificación final](Verificacion-Unity.json)
 - Se comprobaron por SHA-256 los 209 archivos locales originales. Los 209 conservan su contenido. Se trabajó únicamente en la rama indicada.

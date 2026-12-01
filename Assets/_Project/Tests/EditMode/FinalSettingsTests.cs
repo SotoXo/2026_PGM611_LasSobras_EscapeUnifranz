@@ -42,6 +42,30 @@ namespace EscapeUNIFRANZ.Tests.EditMode
             Assert.That(flow.Current, Is.EqualTo(PresentationScreen.Pause));
         }
 
+        [TestCase(-1f, .8f)]
+        [TestCase(2f, .8f)]
+        [TestCase(0f, 0f)]
+        [TestCase(.42f, .42f)]
+        public void SavedMasterVolumeRecoversOnlyInvalidValues(float saved, float expected)
+        {
+            const string key = "EscapeUNIFRANZ.MasterVolume";
+            bool existed = PlayerPrefs.HasKey(key);
+            float original = PlayerPrefs.GetFloat(key);
+            var load = typeof(GameOptions).GetMethod("ReadPreferences", BindingFlags.Static | BindingFlags.NonPublic);
+            try
+            {
+                PlayerPrefs.SetFloat(key, saved);
+                load.Invoke(null, null);
+                Assert.That(GameOptions.MasterVolume, Is.EqualTo(expected));
+                Assert.That(PlayerPrefs.GetFloat(key), Is.EqualTo(expected));
+            }
+            finally
+            {
+                if (existed) PlayerPrefs.SetFloat(key, original); else PlayerPrefs.DeleteKey(key);
+                load.Invoke(null, null);
+            }
+        }
+
         [Test]
         public void BrightnessAndMuteSurviveReloadingPreferences()
         {

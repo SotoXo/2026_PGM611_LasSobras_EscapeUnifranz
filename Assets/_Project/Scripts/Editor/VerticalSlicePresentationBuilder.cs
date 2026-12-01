@@ -713,17 +713,17 @@ namespace EscapeUNIFRANZ.EditorTools
 
         private static void BuildLoading(Transform root, FlowUi ui)
         {
-            RectTransform screen = CreateScreen(root, "LoadingScreen", Background);
+            RectTransform screen = CreateScreen(root, "LoadingScreen", TransitionBackdrop.Center);
             ui.LoadingRoot = screen.gameObject;
-            RectTransform mark = CreateImage(screen, "Mark", Cyan);
+            RectTransform mark = CreateImage(screen, "Mark", TransitionBackdrop.Accent);
             SetRect(mark, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                 new Vector2(0f, 45f), new Vector2(36f, 36f), new Vector2(0.5f, 0.5f));
             mark.localRotation = Quaternion.Euler(0f, 0f, 45f);
-            RectTransform markCore = CreateImage(mark, "Core", Background);
+            RectTransform markCore = CreateImage(mark, "Core", TransitionBackdrop.Edge);
             SetRect(markCore, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                 Vector2.zero, new Vector2(20f, 20f), new Vector2(0.5f, 0.5f));
-            TMP_Text label = CreateText(screen, "Label", "INICIALIZANDO SISTEMAS...", 18f,
-                TextAlignmentOptions.Center, TextMuted);
+            TMP_Text label = CreateText(screen, "Label", "CARGANDO...", 18f,
+                TextAlignmentOptions.Center, TransitionBackdrop.TextColor);
             SetRect(label.rectTransform, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f),
                 new Vector2(0f, -40f), new Vector2(520f, 40f), new Vector2(0.5f, 0.5f));
         }

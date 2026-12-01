@@ -32,12 +32,7 @@ namespace EscapeUNIFRANZ.EditorTools
                 mini.feedback=Feedback(mini.transform);
                 foreach(var terminal in root.GetComponentsInChildren<SecurityTerminalInteractable>(true)) if (terminal.observedUnit==null || mini.name.Contains("Surveillance")) terminal.observedUnit=mini;
                 FitMobileBody(mini.transform,new Vector2(0.4f,0.32f));
-                if (index==0)
-                {
-                    Control(root,geometry,"Panel_Inspeccion",new Vector2(7.3f,3.3f),EnvironmentalAction.PowerCut,mini,null,20f,"UNIDAD DE INSPECCIÓN — ALIMENTACIÓN EXTERNA. Puedes rodearla usando paredes o cortar su energía durante 20 segundos. Reinicia después de 30 segundos.",GameFlagId.FirstThreatActivated);
-                    Control(root,geometry,"Prueba_Inspeccion",new Vector2(9.8f,4f),EnvironmentalAction.Distraction,mini,null,5f,"Envía una señal de prueba a esta consola. La unidad irá a comprobarla. Aprovecha para alejarte.",GameFlagId.FirstThreatActivated);
-                }
-                else if (mini.name.Contains("Surveillance"))
+                if (mini.name.Contains("Surveillance"))
                     foreach(var terminal in root.GetComponentsInChildren<SecurityTerminalInteractable>(true)) terminal.vigilanceUnit=mini;
                 else Control(root,geometry,"Corte_"+mini.name,new Vector2(6.4f,index==3 ? 4.8f : 3.7f),EnvironmentalAction.PowerCut,mini,null,12f,"Esta unidad depende del suministro local. Corta energía durante 12 segundos o evita su cono usando las paredes.");
             }
@@ -74,9 +69,9 @@ namespace EscapeUNIFRANZ.EditorTools
             {
                 var local=terminal.feeds.First(f=>f.camera!=null).camera;
                 terminal.feeds=new[]{
-                    new SecurityFeed{name="CAM 01 — ENTRADA",schematic="Puerta de acceso: necesita energía y un código. La unidad depende del panel de alimentación local.",camera=local},
+                    new SecurityFeed{name="CAM 01 — ENTRADA",schematic=index==0 ? "Puerta de acceso: necesita energía y un código." : "Puerta de acceso: necesita energía y un código. La unidad depende del panel de alimentación local.",camera=local},
                     new SecurityFeed{name="CAM 02 — HALL",schematic=index==0 ? "PLACA DEL LECTOR: 3174. Guarda el código y úsalo en el lector del acceso." : "Gabinete de comunicaciones: requiere tarjeta de mantenimiento. Dentro hay un módulo para Tecnología.",clue=index==0 ? clues["cctv_codigo"] : null},
-                    new SecurityFeed{name="CAM 03 — AULA",schematic="Una ruta segura usa cobertura. Consulta el estado del robot local antes de salir."},
+                    new SecurityFeed{name="CAM 03 — AULA",schematic=index==0 ? "El corredor conecta recepción con el lector de acceso." : "Una ruta segura usa cobertura. Consulta el estado del robot local antes de salir."},
                     new SecurityFeed{name="CAM 04 — SIN SEÑAL",schematic="La cámara perdió la conexión. Reiniciar un enlace no reemplaza un cable retirado.",noSignal=true}};
             }
         }

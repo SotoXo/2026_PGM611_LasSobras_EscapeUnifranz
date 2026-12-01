@@ -1,6 +1,9 @@
 using System.Collections.Generic;
 using System.Linq;
+using EscapeUNIFRANZ.Core;
 using EscapeUNIFRANZ.EditorTools;
+using EscapeUNIFRANZ.Map;
+using EscapeUNIFRANZ.World;
 using NUnit.Framework;
 using UnityEditor;
 using UnityEngine;
@@ -72,6 +75,22 @@ namespace EscapeUNIFRANZ.Tests.EditMode
                 Assert.That(AssetDatabase.GUIDToAssetPath(scene.guid), Is.EqualTo(scene.path));
                 Assert.That(AssetDatabase.LoadAssetAtPath<SceneAsset>(scene.path), Is.Not.Null, scene.path);
             }
+        }
+
+        [Test]
+        public void HallProvidesSeparateRoutesToSimulationAndTheElevator()
+        {
+            using var inspection = SceneInspection.Open("Assets/_Project/Scenes/Zones/Z01_Hall.unity");
+            var exits = inspection.Scene.GetRootGameObjects().SelectMany(root => root.GetComponentsInChildren<ZoneExitInteractable>());
+            var stairs = exits.Single(exit => exit.TargetZoneId == "piso2");
+            var elevator = exits.Single(exit => exit.elevatorAnimation != null);
+            Assert.That(stairs.TargetSpawnId, Is.EqualTo("from_hall"));
+            Assert.That(stairs.RequiredFlag, Is.EqualTo(GameFlagId.Piso2Unlocked));
+            Assert.That(stairs.networkRequirement, Is.EqualTo(GameFlagId.ArcaAccessRestored));
+            Assert.That(stairs.elevatorAnimation, Is.Null);
+            Assert.That(elevator.TargetZoneId, Is.EqualTo("aula2"));
+            Assert.That(stairs.GetComponent<MinimapTrackable2D>().MarkerId,
+                Is.Not.EqualTo(elevator.GetComponent<MinimapTrackable2D>().MarkerId));
         }
 
         private static IEnumerable<string> FindProjectAssets(string filter) =>

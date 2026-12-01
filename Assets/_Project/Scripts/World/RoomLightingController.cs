@@ -72,7 +72,9 @@ namespace EscapeUNIFRANZ.World
         }
 
         public static bool AmbientVisibility(Rect room, Vector2 observer, Vector2 target, float fillLevel)
-            => fillLevel >= .16f && room.Contains(observer) && room.Contains(target);
+            => HasAmbientVisibility(fillLevel) && room.Contains(observer) && room.Contains(target);
+
+        internal static bool HasAmbientVisibility(float fillLevel) => fillLevel >= .16f;
     }
 
     public sealed class RoomLightingTimeline
@@ -354,6 +356,18 @@ namespace EscapeUNIFRANZ.World
                 if (room != null && room.isActiveAndEnabled && RoomLightingLogic.AmbientVisibility(room.roomBounds, observer, target, room.FillLevel))
                     return true;
             return false;
+        }
+
+        internal static bool AllowsPeripheralVisibility(Vector2 observer, Vector2 target)
+        {
+            bool insideDarkRoom = false;
+            foreach (var room in active)
+            {
+                if (room == null || !room.isActiveAndEnabled || !room.roomBounds.Contains(target)) continue;
+                if (room.roomBounds.Contains(observer) || RoomLightingLogic.HasAmbientVisibility(room.FillLevel)) return true;
+                insideDarkRoom = true;
+            }
+            return !insideDarkRoom;
         }
 
         private void OnDestroy()

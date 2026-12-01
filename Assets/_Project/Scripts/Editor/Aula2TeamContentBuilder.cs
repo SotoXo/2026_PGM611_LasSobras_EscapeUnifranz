@@ -11,7 +11,7 @@ namespace EscapeUNIFRANZ.EditorTools
 {
     public static class Aula2TeamContentBuilder
     {
-        public static void PlaceRobots(ZoneContext zone, Material material)
+        public static void PlaceRobots(ZoneContext zone, Material material, Vector2[] positionsOverride = null, Vector2[] axesOverride = null)
         {
             var root=new GameObject("Robots_Limber_Patrulla").transform;root.SetParent(zone.transform,false);
             var encounter=root.gameObject.AddComponent<EscapeUNIFRANZ.Encounters.EncounterContext>();
@@ -19,13 +19,13 @@ namespace EscapeUNIFRANZ.EditorTools
             encounterData.FindProperty("checkpointSpawnId").stringValue="from_elevator";
             encounterData.ApplyModifiedPropertiesWithoutUndo();
             string[] styles={"garra","rampa","sierra"};
-            Vector2[] designated={new Vector2(5.17f,6.065f),new Vector2(18.40625f,9.34375f),new Vector2(24.04f,8.015f)};
+            Vector2[] designated=positionsOverride ?? new[]{new Vector2(5.17f,6.065f),new Vector2(18.40625f,9.34375f),new Vector2(24.04f,8.015f)};
             for(int i=0;i<styles.Length;i++)
             {
                 Vector2 center=Aula2MapBuilder.FindOpenPosition(designated[i]);
                 var route=new GameObject("Ruta_"+styles[i]);route.transform.SetParent(root,false);
                 var path=route.AddComponent<PatrolPath2D>();var pathData=new SerializedObject(path);var points=pathData.FindProperty("points");points.arraySize=2;
-                Vector2 axis=i==1?Vector2.right:Vector2.up;
+                Vector2 axis=axesOverride != null ? axesOverride[i] : i==1?Vector2.right:Vector2.up;
                 Vector2[] positions={Aula2MapBuilder.PatrolEndAlong(center,-axis),Aula2MapBuilder.PatrolEndAlong(center,axis)};
                 for(int p=0;p<2;p++)
                 {
@@ -40,7 +40,7 @@ namespace EscapeUNIFRANZ.EditorTools
                 var hitbox=attack.AddComponent<BoxCollider2D>();hitbox.isTrigger=true;hitbox.size=new Vector2(.44f,.34f);hitbox.offset=new Vector2(0,.12f);
                 var contact=attack.AddComponent<HazardContact2D>();var damage=new SerializedObject(contact);
                 damage.FindProperty("encounter").objectReferenceValue=encounter;
-                damage.FindProperty("defeatReason").stringValue="Te alcanzó el robot "+styles[i]+". Lanza latas con G para aturdirlo; tres impactos lo desactivan.";
+                damage.FindProperty("defeatReason").stringValue="Te alcanzó el robot. Lanza latas con G para aturdirlo; tres impactos lo desactivan.";
                 damage.ApplyModifiedPropertiesWithoutUndo();
                 var mover=obj.AddComponent<PatrolMover2D>();var movement=new SerializedObject(mover);
                 movement.FindProperty("path").objectReferenceValue=path;movement.FindProperty("patrolSpeed").floatValue=.65f+i*.1f;movement.ApplyModifiedPropertiesWithoutUndo();
@@ -54,17 +54,15 @@ namespace EscapeUNIFRANZ.EditorTools
                 data.Update();data.FindProperty("maxHits").intValue=3;data.FindProperty("chaseSpeed").floatValue=1.6f+i*.15f;data.ApplyModifiedPropertiesWithoutUndo();
                 CampaignReleaseSetup.ConfigureMiniAuto(robot,styles[i],i);
                 var visual=obj.transform.Find("CarPixelArt").GetComponent<SpriteRenderer>();
-                string asset="Assets/_Project/Art/Levels/nivel4_aulas/NuevoMapa/Generated/Robot_"+styles[i]+".asset";
+                string asset="Assets/_Project/Art/Levels/nivel2_aulas/NuevoMapa/Generated/Robot_"+styles[i]+".asset";
                 var texture=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Project/Art/Characters/Enemies/MiniAutos/"+styles[i]+"_movimiento.png");
                 var sprite=Sprite.Create(texture,new Rect(0,64,64,64),new Vector2(.5f,0),64,0,SpriteMeshType.FullRect);
                 var existing=AssetDatabase.LoadAssetAtPath<Sprite>(asset);
                 if(existing==null)AssetDatabase.CreateAsset(sprite,asset);
                 else{EditorUtility.CopySerialized(sprite,existing);UnityEngine.Object.DestroyImmediate(sprite);sprite=existing;}
                 visual.sprite=sprite;
-                var marker=obj.AddComponent<MinimapTrackable2D>();marker.displayName="Robot de Limber · "+styles[i];
-                var label=new GameObject("Nombre");label.transform.SetParent(obj.transform,false);label.transform.localPosition=Vector3.up*.8f;
-                var text=label.AddComponent<TextMeshPro>();text.text="Limber · "+styles[i];text.fontSize=1.5f;text.alignment=TextAlignmentOptions.Center;text.rectTransform.sizeDelta=new Vector2(2f,.4f);
-                text.GetComponent<MeshRenderer>().sortingLayerName="Effects";
+                var marker = obj.AddComponent<MinimapTrackable2D>();
+                CampaignReleaseSetup.HideCartMapMarker(marker);
                 var status=new GameObject("Estado");status.transform.SetParent(obj.transform,false);status.transform.localPosition=Vector3.up*1.15f;
                 var statusText=status.AddComponent<TextMeshPro>();statusText.fontSize=2f;statusText.alignment=TextAlignmentOptions.Center;statusText.rectTransform.sizeDelta=new Vector2(1f,.4f);
                 statusText.GetComponent<MeshRenderer>().sortingLayerName="Effects";

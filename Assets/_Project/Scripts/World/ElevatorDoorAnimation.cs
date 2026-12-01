@@ -2,10 +2,11 @@ using System.Collections;
 using EscapeUNIFRANZ.Core;
 using EscapeUNIFRANZ.Narrative;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 
 namespace EscapeUNIFRANZ.World
 {
-    public enum ElevatorState { Unavailable, Opening, AwaitingPassenger, Closing, Travelling, Arriving, AwaitingExit }
+    public enum ElevatorState { Unavailable, Opening, AwaitingPassenger, Closing, Travelling, Arriving, AwaitingExit, Closed }
 
     public sealed class ElevatorDoorAnimation : MonoBehaviour
     {
@@ -14,6 +15,8 @@ namespace EscapeUNIFRANZ.World
         public float[] frameSeconds;
         public Rect cabinBounds;
         public Vector2 cabinCenter;
+        [Min(0f)] public float boardingDepth = .12f;
+        public bool entranceAtTop = true;
         public ElevatorState State { get; private set; }
         public bool Boarded => State == ElevatorState.Travelling;
 
@@ -21,26 +24,42 @@ namespace EscapeUNIFRANZ.World
         private Coroutine opening;
         private Rigidbody2D assessedPlayer;
         private Collider2D playerFootprint;
+        private static GameObject thresholdPrefab;
         private BoxCollider2D threshold;
+        private ShadowCaster2D thresholdShadow;
+        private int originalOrder;
+
+        private void Awake()
+        {
+            if (doorRenderer != null) originalOrder = doorRenderer.sortingOrder;
+        }
+
+        private void OnEnable() => SetThreshold(true);
 
         public void SetAvailable(bool value)
         {
-            if (State == ElevatorState.Closing || State == ElevatorState.Travelling ||
-                State == ElevatorState.Arriving || State == ElevatorState.AwaitingExit) return;
-            if (value == available && (State != ElevatorState.Unavailable || threshold != null)) return;
             available = value;
-            StopOpening();
-            if (!value)
-            {
-                State = ElevatorState.Unavailable;
-                Show(0);
-                SetThreshold(true);
-                return;
-            }
-            State = ElevatorState.Opening;
-            SetThreshold(true);
-            ProjectAudioHooks.Emit(AudioCue.DoorOpen);
+            if (State == ElevatorState.Unavailable && available) State = ElevatorState.Closed;
+            else if (State == ElevatorState.Closed && !available) State = ElevatorState.Unavailable;
+        }
+
+        public bool RequestOpening(Rigidbody2D passenger)
+        {
+            if (!BeginOpening(passenger)) return false;
+            ProjectAudioHooks.EmitAt(AudioCue.ElevatorCall, cabinBounds.center);
+            ProjectAudioHooks.EmitAt(AudioCue.ElevatorOpen, cabinBounds.center);
             opening = StartCoroutine(OpenForBoarding());
+            return true;
+        }
+
+        private bool BeginOpening(Rigidbody2D passenger)
+        {
+            if (!available || State != ElevatorState.Closed) return false;
+            State = ElevatorState.Opening;
+            // Repair can finish with the passenger already inside a previously loaded cabin.
+            armed = passenger != null;
+            SetThreshold(true);
+            return true;
         }
 
         private IEnumerator OpenForBoarding()
@@ -51,50 +70,83 @@ namespace EscapeUNIFRANZ.World
             opening = null;
         }
 
+        public bool IsOccupied(Rigidbody2D actor)
+        {
+            if (actor == null) return false;
+            Bounds footprint = GetFootprint(actor);
+            return cabinBounds.Contains(actor.position) ||
+                cabinBounds.Overlaps(Rect.MinMaxRect(footprint.min.x, footprint.min.y, footprint.max.x, footprint.max.y));
+        }
+
         public bool ShouldBoard(SceneFlowController flow)
         {
             if (flow == null || flow.PlayerBody == null) return false;
-            Bounds footprint = GetFootprint(flow.PlayerBody);
-            if (!cabinBounds.Overlaps(Rect.MinMaxRect(footprint.min.x, footprint.min.y, footprint.max.x, footprint.max.y)) &&
-                !cabinBounds.Contains(flow.PlayerBody.position))
+            if (!IsOccupied(flow.PlayerBody))
             {
                 armed = true;
                 if (State == ElevatorState.AwaitingExit) State = ElevatorState.AwaitingPassenger;
             }
-            return armed && State == ElevatorState.AwaitingPassenger && !flow.IsTransitioning &&
-                flow.ModeController?.CurrentMode == GameplayMode.Explore && IsFullyInside(cabinBounds, footprint);
+            return armed && available && State == ElevatorState.AwaitingPassenger && !flow.IsTransitioning &&
+                flow.ModeController?.AllowsPlayerInput == true &&
+                IsDeepInside(cabinBounds, GetFootprint(flow.PlayerBody), boardingDepth, entranceAtTop);
         }
 
         public static bool IsFullyInside(Rect cabin, Bounds footprint, float margin = .015f) =>
             footprint.min.x >= cabin.xMin + margin && footprint.max.x <= cabin.xMax - margin &&
             footprint.min.y >= cabin.yMin + margin && footprint.max.y <= cabin.yMax - margin;
 
+        public static bool IsDeepInside(Rect cabin, Bounds footprint, float depth, bool entranceAtTop = true) =>
+            IsFullyInside(cabin, footprint) && (entranceAtTop
+                ? footprint.max.y <= cabin.yMax - Mathf.Max(.015f, depth)
+                : footprint.min.y >= cabin.yMin + Mathf.Max(.015f, depth));
+
+        public bool FitsAt(Rigidbody2D player, Vector2 pivot)
+        {
+            var hull = GetFootprint(player);
+            hull.center += (Vector3)(pivot - player.position);
+            return IsFullyInside(cabinBounds, hull);
+        }
+
         public IEnumerator PrepareTravel(Rigidbody2D player)
         {
-            if (!armed || State != ElevatorState.AwaitingPassenger || player == null ||
-                !IsFullyInside(cabinBounds, GetFootprint(player))) yield break;
+            if (!armed || !available || State != ElevatorState.AwaitingPassenger || player == null ||
+                !IsDeepInside(cabinBounds, GetFootprint(player), boardingDepth, entranceAtTop)) yield break;
             State = ElevatorState.Closing;
             armed = false;
             player.linearVelocity = Vector2.zero;
             SetThreshold(true);
-            ProjectAudioHooks.Emit(AudioCue.DoorClose);
+            ProjectAudioHooks.EmitAt(AudioCue.DoorClose, cabinBounds.center);
             yield return Play(false);
             if (player != null && IsFullyInside(cabinBounds, GetFootprint(player)))
+            {
                 State = ElevatorState.Travelling;
+                ProjectAudioHooks.BeginElevatorTravel(cabinBounds.center);
+            }
+        }
+
+        public IEnumerator FlickerReadout()
+        {
+            if (doorRenderer == null || GameOptions.ReduceFlashes) yield break;
+            Color color = doorRenderer.color;
+            doorRenderer.color = color * new Color(.72f, .72f, .70f, 1f);
+            try { yield return new WaitForSecondsRealtime(.13f); }
+            finally { if (doorRenderer != null) doorRenderer.color = color; }
         }
 
         public void BeginArrival()
         {
             StopOpening();
             State = ElevatorState.Arriving;
+            ProjectAudioHooks.EndElevatorTravel();
+            ProjectAudioHooks.EmitAt(AudioCue.ElevatorArrive, cabinBounds.center);
             armed = false;
-            Show(0);
             SetThreshold(true);
+            Show(0);
         }
 
         public IEnumerator Arrive()
         {
-            ProjectAudioHooks.Emit(AudioCue.DoorOpen);
+            ProjectAudioHooks.EmitAt(AudioCue.ElevatorOpen, cabinBounds.center);
             yield return Play(true);
             available = true;
             SetThreshold(false);
@@ -103,6 +155,7 @@ namespace EscapeUNIFRANZ.World
 
         public void CancelTravel()
         {
+            ProjectAudioHooks.EndElevatorTravel();
             StopOpening();
             State = ElevatorState.AwaitingExit;
             armed = false;
@@ -123,17 +176,28 @@ namespace EscapeUNIFRANZ.World
 
         private void SetThreshold(bool closed)
         {
-            if (threshold == null && closed && Application.isPlaying && cabinBounds.width > 0f)
+            if (threshold == null && closed && cabinBounds.width > 0f)
             {
-                var barrier = new GameObject("Umbral del ascensor");
-                barrier.transform.SetParent(transform, false);
-                barrier.transform.position = new Vector3(cabinBounds.center.x, cabinBounds.yMax + .05f, transform.position.z);
+                if (thresholdPrefab == null) thresholdPrefab = Resources.Load<GameObject>("Presentation/ElevatorThreshold");
+                var position = new Vector3(cabinBounds.center.x, EntranceY, transform.position.z);
+                var barrier = Instantiate(thresholdPrefab, position, Quaternion.identity);
+                barrier.name = "Umbral del ascensor";
                 barrier.layer = gameObject.layer;
-                threshold = barrier.AddComponent<BoxCollider2D>();
-                threshold.size = new Vector2(cabinBounds.width + .1f, .10f);
+                barrier.transform.localScale = new Vector3(cabinBounds.width + .1f, 1f, 1f);
+                barrier.transform.SetParent(transform, true);
+                threshold = barrier.GetComponent<BoxCollider2D>();
+                thresholdShadow = barrier.GetComponent<ShadowCaster2D>();
             }
             if (threshold != null) threshold.enabled = closed;
+            if (thresholdShadow != null) thresholdShadow.enabled = closed;
+            if (doorRenderer != null)
+            {
+                // The closed faces cover the cabin body. The open frame uses its authored depth.
+                doorRenderer.sortingOrder = closed ? Mathf.Max(originalOrder, WorldYSort2D.Order(cabinBounds.yMin - .10f)) : originalOrder;
+            }
         }
+
+        private float EntranceY => entranceAtTop ? cabinBounds.yMax + .05f : cabinBounds.yMin - .05f;
 
         private IEnumerator Play(bool open)
         {
@@ -143,7 +207,7 @@ namespace EscapeUNIFRANZ.World
                 int index = open ? step : frames.Length - 1 - step;
                 Show(index);
                 float seconds = frameSeconds != null && index < frameSeconds.Length ? frameSeconds[index] : .07f;
-                yield return new WaitForSeconds(Mathf.Max(.01f, seconds));
+                yield return new WaitForSecondsRealtime(Mathf.Max(.01f, seconds));
             }
         }
 
@@ -169,4 +233,3 @@ namespace EscapeUNIFRANZ.World
         }
     }
 }
-

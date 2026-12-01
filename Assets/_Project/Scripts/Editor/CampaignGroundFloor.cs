@@ -34,7 +34,9 @@ namespace EscapeUNIFRANZ.EditorTools
                 {
                     var scene = EditorSceneManager.OpenScene("Assets/_Project/Scenes/Zones/" + name + ".unity");
                     var zone = scene.GetRootGameObjects().SelectMany(g => g.GetComponentsInChildren<ZoneContext>(true)).Single();
-                    Configure(zone, zone.transform.Find("GroupLevelArt").gameObject);
+                    var art = zone.transform.Find("GroupLevelArt").gameObject;
+                    Configure(zone, art);
+                    ConfigureRoutes(zone, art);
                     EditorSceneManager.MarkSceneDirty(scene);
                     if (!EditorSceneManager.SaveScene(scene)) throw new InvalidOperationException($"No se guardó {name}");
                 }
@@ -100,7 +102,6 @@ namespace EscapeUNIFRANZ.EditorTools
 
             bool entrance = zone.ZoneId == "entrada";
             bool hall = zone.ZoneId == "hall";
-            bool entranceKey = entrance && zone.GetComponentInChildren<KeyedPassage>(true) != null;
             foreach (var lamp in art.GetComponentsInChildren<Light2D>(true))
             {
                 if (lamp.lightType == Light2D.LightType.Global)
@@ -112,16 +113,10 @@ namespace EscapeUNIFRANZ.EditorTools
             global.enabled = true;
             global.color = Color.Lerp(Color.white, HorrorPalette.Cyan, .22f);
             global.intensity = entrance ? .12f : .17f;
-            foreach (var pickup in art.GetComponentsInChildren<ItemPickupInteractable>(true))
-            {
-                bool keyInHall = hall && pickup.ItemId == "key";
-                pickup.gameObject.SetActive(keyInHall || (entranceKey && pickup.ItemId == "key"));
-                if (keyInHall) pickup.transform.position = walkable.Nearest(new Vector2(17.55f, 10.18f));
-            }
 
             string[] named = entrance
                 ? new[] { "PC_Recepcion", "Clue_entrada_manual", "Clue_power_confirm", "Panel_power_entrada",
-                    "SecurityTerminal_entrada", "Panel_Inspeccion", "Prueba_Inspeccion", "Panel_entrance_code",
+                    "SecurityTerminal_entrada", "Panel_entrance_code",
                     "Pickup_Linterna_Entrada" }
                 : hall
                     ? new[] { "Clue_hall_admision", "Clue_hall_mantenimiento", "Panel_maintenance_hall",
@@ -138,31 +133,7 @@ namespace EscapeUNIFRANZ.EditorTools
             }
 
             if (entrance)
-            {
                 InstallBattery(narrative, walkable.Nearest(new Vector2(7.82f, 3.5f)));
-                var robot = director.firstRobot;
-                foreach (var renderer in robot.GetComponentsInChildren<SpriteRenderer>(true)) renderer.enabled = true;
-                foreach (var collider in robot.GetComponentsInChildren<Collider2D>(true)) collider.enabled = true;
-                var path = robot.GetComponentInParent<PatrolPath2D>();
-                if (path != null)
-                {
-                    foreach (Transform child in path.transform)
-                        if (child.name.StartsWith("Route_", StringComparison.Ordinal))
-                            child.position = walkable.Nearest(child.position);
-                }
-            }
-            if (hall)
-            {
-                var exit = zone.GetComponentsInChildren<ZoneExitInteractable>().Single(c => c.name == "ExitToPiso2");
-                if (exit.elevatorPanel == null)
-                {
-                    exit.transform.position = walkable.Nearest(new Vector2(12.93f, 5.58f));
-                    zone.GetComponentsInChildren<SpawnPoint>().Single(p => p.SpawnId == "from_piso2").transform.position =
-                        walkable.Nearest(new Vector2(13.55f, 6.42f));
-                }
-                director.alarmDoors = new[] { exit };
-            }
-
             foreach (var exit in zone.GetComponentsInChildren<ZoneExitInteractable>())
                 EnableInteraction(exit);
             InstallInteriorDoor(narrative);
@@ -178,6 +149,57 @@ namespace EscapeUNIFRANZ.EditorTools
             director.revealRooms = entrance ? rooms.Where(room => room.roomId is "recepcion" or "dental").ToArray() :
                 Array.Empty<RoomLightingController>();
             foreach (var room in director.revealRooms) room.restoredByDirector = true;
+        }
+
+        internal static void ConfigureRoutes(ZoneContext zone, GameObject art)
+        {
+            bool hall = zone.ZoneId == "hall";
+            bool entranceKey = zone.ZoneId == "entrada" && zone.GetComponentInChildren<KeyedPassage>(true) != null;
+            var solids = CampaignReleaseAudit.MapObstacles(zone.gameObject.scene, LayerMask.NameToLayer("Default"),
+                includeFinalDecoration: true, includeKeyedPassages: true);
+            var walkable = new CampaignReleaseAudit.WalkableGrid(zone.MinimapBounds, solids, new Vector2(.38f, .22f), new Vector2(0, .13f));
+            var checkpoint = zone.GetComponentsInChildren<SpawnPoint>().Single(point => point.SpawnId == zone.DefaultCheckpointSpawnId);
+            if (walkable.Fill(checkpoint.Position) == 0)
+                throw new InvalidOperationException("No se puede salir del checkpoint de " + zone.ZoneId);
+
+            foreach (var pickup in art.GetComponentsInChildren<ItemPickupInteractable>(true))
+            {
+                bool available = pickup.ItemId == "key" && (hall || entranceKey);
+                pickup.gameObject.SetActive(available);
+                if (available)
+                    pickup.transform.position = walkable.Nearest(hall ? new Vector2(17.55f, 10.18f) : new Vector2(9.8f, 4.3f));
+            }
+
+            if (!hall) return;
+
+            var stairs = zone.GetComponentsInChildren<ZoneExitInteractable>(true).SingleOrDefault(exit => exit.TargetZoneId == "piso2");
+            var elevator = zone.GetComponentsInChildren<ZoneExitInteractable>(true).SingleOrDefault(exit => exit.elevatorAnimation != null);
+            var reserved = elevator == null ? Array.Empty<Vector2>() : new[] { (Vector2)elevator.transform.position };
+            Vector2 landing = walkable.Nearest(new Vector2(12.93f, 5.58f), reserved, 1f);
+            if (stairs == null)
+            {
+                stairs = Aula2MapBuilder.Exit(zone.transform, "Subir a Simulación", landing, "piso2", "from_hall")
+                    .GetComponent<ZoneExitInteractable>();
+                using var fields = new SerializedObject(stairs);
+                fields.FindProperty("accessLabel").stringValue = "Simulación";
+                fields.FindProperty("requiredFlag").intValue = (int)GameFlagId.Piso2Unlocked;
+                fields.FindProperty("lockedMessage").stringValue = "Restablece el acceso en ARCA para subir a Simulación.";
+                fields.ApplyModifiedPropertiesWithoutUndo();
+                stairs.energyRequirement = GameFlagId.PowerEntranceRestored;
+                stairs.networkRequirement = GameFlagId.ArcaAccessRestored;
+            }
+            stairs.transform.position = landing;
+            if (stairs.TryGetComponent<MinimapTrackable2D>(out var stairsMarker))
+                stairsMarker.pointKind = KnownPointKind.Door;
+            if (elevator != null && elevator.TryGetComponent<MinimapTrackable2D>(out var elevatorMarker))
+            {
+                Aula2MapBuilder.Set(elevatorMarker, "markerId", "exit_aula2_elevator");
+                elevatorMarker.displayName = "Ascensor";
+            }
+            zone.GetComponentsInChildren<SpawnPoint>(true).Single(p => p.SpawnId == "from_piso2").transform.position =
+                walkable.Nearest(landing + Vector2.up * .65f, reserved, 1f);
+            var director = zone.GetComponentInChildren<WorldHorrorDirector>(true);
+            director.alarmDoors = elevator == null ? new[] { stairs } : new[] { stairs, elevator };
         }
 
         private static T Ensure<T>(GameObject owner) where T : Component

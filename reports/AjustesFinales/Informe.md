@@ -6,7 +6,7 @@ La revisión posterior encontró 35 errores de URP registrados durante la audito
 
 ## Punto de partida
 
-La base fue `83bfae7`, con la integración de Marco ya hecha. Se creó la rama local de respaldo `codex/respaldo-ajustes-finales-2026-11-24-214118`. La guía de trabajo se contrastó con `Tareas_Limber.html`.
+La base fue `83bfae7`, con la integración de Marco ya hecha.
 
 `Bootstrap` contiene el jugador, la sesión, el flujo de pantallas y el flujo de zonas. `PlayerMovement2D` y `PlayerInputReader` reciben movimiento, y `PlayerInteraction` resuelve candidatos por alcance y línea de visión. `GameState` contiene inventario, vidas, objetivos y progreso. `CheckpointSave` escribe la partida en puntos de control. `NarrativeController` usa ese mismo estado para el inventario, el diario, los puzles y la linterna. Los mandos táctiles llegan a las mismas acciones mediante Input System.
 

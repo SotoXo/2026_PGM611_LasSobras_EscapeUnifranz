@@ -424,8 +424,10 @@ namespace EscapeUNIFRANZ.EditorTools
                 GameObject threat = sensors[index].transform.parent != null
                     ? sensors[index].transform.parent.gameObject
                     : sensors[index].gameObject;
-                ConfigureTrackable(threat, "threat_" + threat.name,
+                var marker = ConfigureTrackable(threat, "threat_" + threat.name,
                     false, false, string.Empty, string.Empty, true);
+                if (threat.GetComponent<MiniAutoController>() != null)
+                    CampaignReleaseSetup.HideCartMapMarker(marker);
                 ConfigureScannable(threat, ScanCategory.Sensor,
                     "SENSOR — VIGILANCIA", "[ACTIVO]");
                 ThreatAlertIndicator2D alert = GetOrAdd<ThreatAlertIndicator2D>(threat);

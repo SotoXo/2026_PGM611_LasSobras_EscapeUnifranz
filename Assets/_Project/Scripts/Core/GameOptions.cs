@@ -33,7 +33,15 @@ namespace EscapeUNIFRANZ.Core
             for (int i = 0; i < gains.Length; i++)
             {
                 var bus = (VolumeBus)i;
-                gains[i] = Mathf.Clamp01(PlayerPrefs.GetFloat(VolumeKey(bus), DefaultVolume(bus)));
+                string key = VolumeKey(bus);
+                float fallback = DefaultVolume(bus);
+                float saved = PlayerPrefs.GetFloat(key, fallback);
+                if (!(saved >= 0f && saved <= 1f))
+                {
+                    saved = fallback;
+                    PlayerPrefs.SetFloat(key, saved);
+                }
+                gains[i] = saved;
             }
             Muted = ReadToggle("Muted", false);
             Brightness = Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + "Brightness", DefaultBrightness));

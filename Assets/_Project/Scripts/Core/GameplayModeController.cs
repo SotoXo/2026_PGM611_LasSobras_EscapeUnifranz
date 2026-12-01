@@ -18,6 +18,8 @@ namespace EscapeUNIFRANZ.Core
         public bool AllowsGameplay => state.AllowsGameplay;
         public bool AllowsMovement => state.AllowsMovement;
         public bool AllowsInteraction => state.AllowsInteraction;
+        public bool IsPlayerInputBlocked { get; private set; }
+        public bool AllowsPlayerInput => state.AllowsGameplay && !IsPlayerInputBlocked;
         public bool AllowsMapToggle => state.AllowsMapToggle;
         public event Action<GameplayMode> ModeChanged;
 
@@ -38,10 +40,17 @@ namespace EscapeUNIFRANZ.Core
             ModeChanged?.Invoke(mode);
         }
 
+        public void SetPlayerInputBlocked(bool blocked)
+        {
+            if (IsPlayerInputBlocked == blocked) return;
+            IsPlayerInputBlocked = blocked;
+            ApplyMode();
+        }
+
         private void ApplyMode()
         {
-            playerMovement?.SetMovementEnabled(state.AllowsMovement);
-            playerInteraction?.SetInteractionEnabled(state.AllowsInteraction);
+            playerMovement?.SetMovementEnabled(state.AllowsMovement && !IsPlayerInputBlocked);
+            playerInteraction?.SetInteractionEnabled(state.AllowsInteraction && !IsPlayerInputBlocked);
         }
     }
 }

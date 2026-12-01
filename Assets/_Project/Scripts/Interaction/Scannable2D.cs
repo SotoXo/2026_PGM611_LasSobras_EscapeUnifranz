@@ -1,4 +1,5 @@
 using EscapeUNIFRANZ.Core;
+using EscapeUNIFRANZ.Hazards;
 using EscapeUNIFRANZ.Map;
 using EscapeUNIFRANZ.UI;
 using EscapeUNIFRANZ.World;
@@ -20,16 +21,18 @@ namespace EscapeUNIFRANZ.Interaction
         private TMP_Text feedbackLabel;
         private float visibleUntil;
         private Transform observer;
+        private bool cartScan;
 
         public ScanCategory Category => category;
         public bool CanScan => isActiveAndEnabled && ScanLogic.CanReveal(state, secret, revealFlag);
-        public bool IsRevealed => isActiveAndEnabled && feedbackRoot != null &&
-            feedbackRoot.activeSelf && Time.unscaledTime < visibleUntil;
+        public bool IsRevealed => isActiveAndEnabled && Time.unscaledTime < visibleUntil &&
+            (cartScan || (feedbackRoot != null && feedbackRoot.activeSelf));
 
         public void Initialize(ZoneRuntimeContext context)
         {
             state = context.Session.State;
-            EnsureFeedbackView();
+            cartScan = GetComponentInParent<MiniAutoController>() != null;
+            if (!cartScan) EnsureFeedbackView();
             Hide();
         }
 
@@ -51,6 +54,13 @@ namespace EscapeUNIFRANZ.Interaction
             if (!CanScan)
             {
                 return false;
+            }
+
+            if (cartScan)
+            {
+                visibleUntil = until;
+                GetComponent<MinimapTrackable2D>()?.Discover();
+                return true;
             }
 
             EnsureFeedbackView();
@@ -143,6 +153,7 @@ namespace EscapeUNIFRANZ.Interaction
 
         private void Hide()
         {
+            visibleUntil = 0f;
             feedbackRoot?.SetActive(false);
         }
     }

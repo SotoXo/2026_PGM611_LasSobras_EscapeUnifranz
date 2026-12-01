@@ -1,8 +1,10 @@
 using EscapeUNIFRANZ.Core;
 using EscapeUNIFRANZ.Input;
 using EscapeUNIFRANZ.Narrative;
+using EscapeUNIFRANZ.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
+
 namespace EscapeUNIFRANZ.Map
 {
     [DefaultExecutionOrder(100)]
@@ -13,29 +15,79 @@ namespace EscapeUNIFRANZ.Map
         [SerializeField] private GameSessionController session;
         [SerializeField] private CampusMapData mapData;
         [SerializeField] private CampusMapView view;
-        private GameplayMode returnMode;
-        private float previousTime;
-        private bool opened,previousCursor;
+
+        private bool opened;
+        private bool previousCursor;
         private CursorLockMode previousLock;
-        private void OnEnable() { if(inputReader!=null) inputReader.ToggleMapPressed+=OnToggleMapPressed; if(gameplayMode!=null) gameplayMode.ModeChanged+=OnModeChanged; }
-        private void OnDisable() { if(inputReader!=null) inputReader.ToggleMapPressed-=OnToggleMapPressed; if(gameplayMode!=null) gameplayMode.ModeChanged-=OnModeChanged; CloseIfOpen(); }
-        private void Update() { if(opened && Keyboard.current?.escapeKey.wasPressedThisFrame==true) CloseIfOpen(); }
+        private int closedFrame = -1;
+
+        public bool OwnsEscape => opened || closedFrame == Time.frameCount;
+
+        private void OnEnable()
+        {
+            if (inputReader != null) inputReader.ToggleMapPressed += OnToggleMapPressed;
+            if (gameplayMode != null) gameplayMode.ModeChanged += OnModeChanged;
+            if (session != null) session.StateChanged += OnStateChanged;
+        }
+
+        private void OnDisable()
+        {
+            if (inputReader != null) inputReader.ToggleMapPressed -= OnToggleMapPressed;
+            if (gameplayMode != null) gameplayMode.ModeChanged -= OnModeChanged;
+            if (session != null) session.StateChanged -= OnStateChanged;
+            Close(false);
+        }
+
+        private void Update()
+        {
+            if (opened && Keyboard.current?.escapeKey.wasPressedThisFrame == true) CloseIfOpen();
+        }
+
         public bool Toggle()
         {
-            if(opened) { CloseIfOpen(); return true; }
-            if(gameplayMode==null || session==null || mapData==null || view==null || (!gameplayMode.AllowsMapToggle && gameplayMode.CurrentMode!=GameplayMode.Pause)) return false;
-            if(!session.State.HasFlag(GameFlagId.CampusPlanRecovered)) { session.ShowMessage("MAPA NO DISPONIBLE. Recupera el plano en una terminal CCTV activa."); return false; }
-            returnMode=gameplayMode.CurrentMode; previousTime=Time.timeScale; previousCursor=Cursor.visible; previousLock=Cursor.lockState; opened=true;
-            gameplayMode.SetMode(GameplayMode.Map); Time.timeScale=0; Cursor.visible=true; Cursor.lockState=CursorLockMode.None;
-            session.GetComponent<EscapeUNIFRANZ.UI.EntranceTutorialController>()?.Complete(EscapeUNIFRANZ.UI.TutorialAction.Map);
-            view.Show(mapData,session.State); view.BindClose(CloseIfOpen); ProjectAudioHooks.Emit(AudioCue.MapOpen); return true;
+            if (opened)
+            {
+                CloseIfOpen();
+                return true;
+            }
+
+            var map = session != null ? session.Exploration : null;
+            if (gameplayMode == null || !gameplayMode.AllowsGameplay || view == null ||
+                map == null || session.State.HasFlag(GameFlagId.GameCompleted) || !map.Prepare())
+                return false;
+
+            previousCursor = Cursor.visible;
+            previousLock = Cursor.lockState;
+            opened = true;
+            gameplayMode.SetPlayerInputBlocked(true);
+            Cursor.visible = true;
+            Cursor.lockState = CursorLockMode.None;
+            session.Tutorial?.Complete(TutorialAction.Map);
+            view.Show(session.State, map, CloseIfOpen);
+            ProjectAudioHooks.Emit(AudioCue.MapOpen);
+            return true;
         }
-        private void OnToggleMapPressed() { Toggle(); }
-        public void CloseIfOpen()
+
+        private void OnToggleMapPressed() => Toggle();
+
+        public void CloseIfOpen() => Close(true);
+
+        private void Close(bool animate)
         {
-            if(!opened) return; opened=false; view?.Hide(); Time.timeScale=previousTime; Cursor.visible=previousCursor; Cursor.lockState=previousLock;
-            if(gameplayMode.CurrentMode==GameplayMode.Map) gameplayMode.SetMode(returnMode); ProjectAudioHooks.Emit(AudioCue.MapClose);
+            if (!opened) return;
+            opened = false;
+            closedFrame = Time.frameCount;
+            view?.Hide(animate);
+            gameplayMode?.SetPlayerInputBlocked(false);
+            Cursor.visible = previousCursor;
+            Cursor.lockState = previousLock;
+            if (animate) ProjectAudioHooks.Emit(AudioCue.MapClose);
         }
-        private void OnModeChanged(GameplayMode next) { if(opened && next!=GameplayMode.Map) { opened=false; view?.Hide(); if(gameplayMode.AllowsMovement) { Time.timeScale=previousTime; Cursor.visible=previousCursor; Cursor.lockState=previousLock; } } }
+
+        private void OnModeChanged(GameplayMode _)
+        {
+            if (!gameplayMode.AllowsGameplay) Close(false);
+        }
+        private void OnStateChanged(GameState _) => Close(false);
     }
 }

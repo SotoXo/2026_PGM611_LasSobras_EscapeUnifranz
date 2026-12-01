@@ -14,6 +14,7 @@ namespace EscapeUNIFRANZ.UI
         private Image image;
         private Sprite[] frames;
         private Color normalColor;
+        private Color pressedColor;
         private bool interactable = true;
         private int pointer = NoPointer;
         private float pulseStarted = float.NegativeInfinity;
@@ -21,10 +22,11 @@ namespace EscapeUNIFRANZ.UI
         public bool Interactable => interactable;
         protected override string controlPathInternal { get => inputPath; set => inputPath = value; }
 
-        public void Configure(Image targetImage, Texture2D atlas, string key)
+        public void Configure(Image targetImage, Texture2D atlas, string key, Color? pressTint = null)
         {
             image = targetImage;
             normalColor = image.color;
+            pressedColor = pressTint ?? new Color(0.65f, 0.08f, 0.12f, 1f);
             controlPath = "<Keyboard>/" + key;
             if (atlas != null)
             {
@@ -73,7 +75,7 @@ namespace EscapeUNIFRANZ.UI
             if (frames == null)
             {
                 image.color = !interactable ? normalColor * new Color(1, 1, 1, 0.35f) :
-                    pointer != NoPointer ? new Color(0.65f, 0.08f, 0.12f, 1f) : normalColor;
+                    pointer != NoPointer ? pressedColor : normalColor;
                 return;
             }
             float elapsed = Time.unscaledTime - pulseStarted;

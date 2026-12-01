@@ -1,3 +1,4 @@
+using System.Collections;
 using EscapeUNIFRANZ.Core;
 using EscapeUNIFRANZ.Narrative;
 using TMPro;
@@ -118,11 +119,11 @@ namespace EscapeUNIFRANZ.UI
         {
             if (isLoading || !CanContinue()) return;
 
-            ProjectAudioHooks.Emit(AudioCue.Button);
+            ProjectAudioHooks.Emit(AudioCue.MenuStart);
             isLoading = true;
             continueRequested = true;
             SetButtonsInteractable(false);
-            SceneManager.LoadScene(bootstrapScenePath, LoadSceneMode.Single);
+            StartCoroutine(LoadBootstrap());
         }
 
         private static bool CanContinue() =>
@@ -135,12 +136,19 @@ namespace EscapeUNIFRANZ.UI
                 return;
             }
 
-            ProjectAudioHooks.Emit(AudioCue.Button);
+            ProjectAudioHooks.Emit(AudioCue.MenuStart);
             isLoading = true;
             newGameRequested = true;
             PlayerPrefs.SetInt(NewGameRequestKey, 1);
             PlayerPrefs.Save();
             SetButtonsInteractable(false);
+            StartCoroutine(LoadBootstrap());
+        }
+
+        private IEnumerator LoadBootstrap()
+        {
+            ProjectAudioHooks.FadeForExit();
+            yield return new WaitForSecondsRealtime(.8f);
             SceneManager.LoadScene(bootstrapScenePath, LoadSceneMode.Single);
         }
 
@@ -158,6 +166,8 @@ namespace EscapeUNIFRANZ.UI
 
         public void ShowMain()
         {
+            if (IsVisible(controlsPanel) || IsVisible(creditsPanel) || IsVisible(optionsPanel))
+                ProjectAudioHooks.Emit(AudioCue.MenuCancel);
             if (IsVisible(optionsPanel)) GameOptions.Save();
             SetActive(mainPanel, true);
             SetActive(controlsPanel, false);
@@ -183,7 +193,7 @@ namespace EscapeUNIFRANZ.UI
 
         private void ShowPanel(GameObject panel, Button defaultButton)
         {
-            ProjectAudioHooks.Emit(AudioCue.Button);
+            ProjectAudioHooks.Emit(AudioCue.MenuOpen);
             SetActive(mainPanel, false);
             SetActive(controlsPanel, panel == controlsPanel);
             SetActive(creditsPanel, panel == creditsPanel);

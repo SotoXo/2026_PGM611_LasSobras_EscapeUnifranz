@@ -72,7 +72,7 @@ namespace EscapeUNIFRANZ.UI
                     (practice.TurnedOn ? " para apagarla" : " para ver el rincón oscuro");
                 case PracticeStage.Cans:
                     return (!practice.SawFullImpact ? "Selecciona la llena: inmoviliza. " : "Selecciona la vacía: daña. ") +
-                        (touch ? "Mira al robot y toca Lanzar." : "Mira al robot y pulsa G.");
+                        (touch ? "Enciende la linterna, apunta al robot y toca Lanzar." : "Enciende la linterna, apunta al robot y pulsa G.");
                 case PracticeStage.Instructions: return "El HUD muestra tu objetivo. Lee la terminal de emergencia.";
                 default: return touch ? "Toca Interactuar en la terminal para continuar" : "Pulsa E en la terminal para continuar";
             }

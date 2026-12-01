@@ -1,4 +1,5 @@
 using EscapeUNIFRANZ.Core;
+using EscapeUNIFRANZ.Narrative;
 using UnityEngine;
 
 namespace EscapeUNIFRANZ.World
@@ -24,10 +25,16 @@ namespace EscapeUNIFRANZ.World
             if (state != null) state.InventoryChanged -= Refresh;
             state = next;
             if (state != null) state.InventoryChanged += Refresh;
-            Refresh();
+            barrier.enabled = state?.HasItem("key") != true;
         }
 
-        private void Refresh() => barrier.enabled = state?.HasItem("key") != true;
+        private void Refresh()
+        {
+            bool locked = state?.HasItem("key") != true;
+            if (barrier.enabled && !locked)
+                ProjectAudioHooks.EmitAt(AudioCue.DoorUnlock, barrier.bounds.center);
+            barrier.enabled = locked;
+        }
 
         private void OnDestroy()
         {

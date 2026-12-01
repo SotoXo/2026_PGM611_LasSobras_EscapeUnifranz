@@ -80,11 +80,16 @@ namespace EscapeUNIFRANZ.World
             MonoBehaviour[] behaviours = GetComponentsInChildren<MonoBehaviour>(true);
             robots.Clear();
             dogs.Clear();
+            EscapeUNIFRANZ.Narrative.ProjectAudioHooks.EnterZone(this, sceneFlow.PlayerBody, sceneFlow.ModeController, session.State);
             objectiveController?.SetCurrent(objectiveId, objectiveText, 0, objectiveTotal);
             for (int index = 0; index < behaviours.Length; index++)
             {
                 if (behaviours[index] is EscapeUNIFRANZ.Interaction.InteractableBehaviour interactive)
                     interactive.BindSession(session);
+                if (zoneId == "lab_software" && behaviours[index] is RoomLightingController room && room.roomId == "servidor")
+                    EscapeUNIFRANZ.Narrative.ProjectAudioHooks.SetMachineryPosition(room.roomBounds.center);
+                if (zoneId == "nucleo_ia" && behaviours[index] is FrancisSystemNodeInteractable node && node.IsServer)
+                    EscapeUNIFRANZ.Narrative.ProjectAudioHooks.SetMachineryPosition(node.transform.position);
                 if (behaviours[index] is MiniAutoController robot) robots.Add(robot);
                 if (behaviours[index] is RobotDogEncounterController dog) dogs.Add(dog);
                 if (behaviours[index] is IZoneRuntimeInitializable initializable)

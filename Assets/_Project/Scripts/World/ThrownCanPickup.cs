@@ -17,7 +17,7 @@ namespace EscapeUNIFRANZ.World
             var canRenderer = GetComponent<SpriteRenderer>();
             InteractionFx.Pickup(canRenderer != null ? canRenderer.sprite : null, transform.position, ItemData.Label(itemId));
             gameObject.SetActive(false);
-            ProjectAudioHooks.Emit(AudioCue.Pickup);
+            ProjectAudioHooks.EmitPickup(itemId);
             BoundSession.GetComponent<NarrativeController>()?.NotifyPickup(itemId);
             Destroy(gameObject);
         }

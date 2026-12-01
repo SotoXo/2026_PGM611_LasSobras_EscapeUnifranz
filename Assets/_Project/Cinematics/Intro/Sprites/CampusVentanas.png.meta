@@ -1,0 +1,715 @@
+fileFormatVersion: 2
+guid: ba0659ea2fe4c93489ca034a9322eaeb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6424208487992744696
+    second: CampusVentanas_0
+  - first:
+      213: -2429743162142599165
+    second: CampusVentanas_1
+  - first:
+      213: -4053137809589242762
+    second: CampusVentanas_2
+  - first:
+      213: -9109270243673957470
+    second: CampusVentanas_3
+  - first:
+      213: 7584198102755495509
+    second: CampusVentanas_4
+  - first:
+      213: 6704471604749909560
+    second: CampusVentanas_5
+  - first:
+      213: 4758180147704862681
+    second: CampusVentanas_6
+  - first:
+      213: -103394255778320031
+    second: CampusVentanas_7
+  - first:
+      213: 9155268109540384143
+    second: CampusVentanas_8
+  - first:
+      213: -6301112339745128259
+    second: CampusVentanas_9
+  - first:
+      213: 532037083684066975
+    second: CampusVentanas_10
+  - first:
+      213: 2515971758841717894
+    second: CampusVentanas_11
+  - first:
+      213: -7763801572472983005
+    second: CampusVentanas_12
+  - first:
+      213: -1919740941160028550
+    second: CampusVentanas_13
+  - first:
+      213: 3009544052200218191
+    second: CampusVentanas_14
+  - first:
+      213: -3468345519775049783
+    second: CampusVentanas_15
+  - first:
+      213: 3060721709706595909
+    second: CampusVentanas_16
+  - first:
+      213: -8186559564828016182
+    second: CampusVentanas_17
+  - first:
+      213: -1444936154862003649
+    second: CampusVentanas_18
+  - first:
+      213: -8016697314306361891
+    second: CampusVentanas_19
+  - first:
+      213: 1163014034520298580
+    second: CampusVentanas_20
+  - first:
+      213: 5851726025938623478
+    second: CampusVentanas_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CampusVentanas_0
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 76
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fa5bd9359f572950800000000000000
+      internalID: 6424208487992744696
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_1
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 76
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3085e05a771d74ed0800000000000000
+      internalID: -2429743162142599165
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_2
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 76
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6747ab9f2ac50c7c0800000000000000
+      internalID: -4053137809589242762
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_3
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 76
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ab17c2f9fe559180800000000000000
+      internalID: -9109270243673957470
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_4
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 76
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55eceecddfb704960800000000000000
+      internalID: 7584198102755495509
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_5
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 76
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83ebfc717611b0d50800000000000000
+      internalID: 6704471604749909560
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_6
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 76
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d7934962a3780240800000000000000
+      internalID: 4758180147704862681
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_7
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 76
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1617480e87ba09ef0800000000000000
+      internalID: -103394255778320031
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_8
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 58
+        width: 33
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8ddd94c6db0e0f70800000000000000
+      internalID: 9155268109540384143
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_9
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 58
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db049a336b3fd88a0800000000000000
+      internalID: -6301112339745128259
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_10
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 58
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f96d254a8ec226700800000000000000
+      internalID: 532037083684066975
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_11
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 48
+        width: 23
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 684eca60cf68ae220800000000000000
+      internalID: 2515971758841717894
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_12
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 58
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 322f02eaa9f614490800000000000000
+      internalID: -7763801572472983005
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_13
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 58
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a76e16509c5bb55e0800000000000000
+      internalID: -1919740941160028550
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_14
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 40
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e9847ce5c04c920800000000000000
+      internalID: 3009544052200218191
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_15
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 40
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c79d773026fddfc0800000000000000
+      internalID: -3468345519775049783
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_16
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 40
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54e4367bd2ed97a20800000000000000
+      internalID: 3060721709706595909
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_17
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 40
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac189d5337f736e80800000000000000
+      internalID: -8186559564828016182
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_18
+      rect:
+        serializedVersion: 2
+        x: 185
+        y: 40
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3ad456093e82fbe0800000000000000
+      internalID: -1444936154862003649
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_19
+      rect:
+        serializedVersion: 2
+        x: 190
+        y: 40
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd5f0f45448feb090800000000000000
+      internalID: -8016697314306361891
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_20
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 40
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 454506c3a1bd32010800000000000000
+      internalID: 1163014034520298580
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CampusVentanas_21
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 40
+        width: 51
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fbdafa11d1853150800000000000000
+      internalID: 5851726025938623478
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices:
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CampusVentanas_0: 6424208487992744696
+      CampusVentanas_1: -2429743162142599165
+      CampusVentanas_10: 532037083684066975
+      CampusVentanas_11: 2515971758841717894
+      CampusVentanas_12: -7763801572472983005
+      CampusVentanas_13: -1919740941160028550
+      CampusVentanas_14: 3009544052200218191
+      CampusVentanas_15: -3468345519775049783
+      CampusVentanas_16: 3060721709706595909
+      CampusVentanas_17: -8186559564828016182
+      CampusVentanas_18: -1444936154862003649
+      CampusVentanas_19: -8016697314306361891
+      CampusVentanas_2: -4053137809589242762
+      CampusVentanas_20: 1163014034520298580
+      CampusVentanas_21: 5851726025938623478
+      CampusVentanas_3: -9109270243673957470
+      CampusVentanas_4: 7584198102755495509
+      CampusVentanas_5: 6704471604749909560
+      CampusVentanas_6: 4758180147704862681
+      CampusVentanas_7: -103394255778320031
+      CampusVentanas_8: 9155268109540384143
+      CampusVentanas_9: -6301112339745128259
+  mipmapLimitGroupName:
+  pSDRemoveMatte: 0
+  userData:
+  assetBundleName:
+  assetBundleVariant:

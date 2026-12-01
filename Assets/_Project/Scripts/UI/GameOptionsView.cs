@@ -54,6 +54,7 @@ namespace EscapeUNIFRANZ.UI
                 {
                     GameOptions.SetVolume((VolumeBus)index, value);
                     SetVolumeLabel(index);
+                    ProjectAudioHooks.Emit(AudioCue.OptionChange);
                 };
                 volumeSliders[i].onValueChanged.AddListener(listeners[i]);
             }
@@ -85,6 +86,7 @@ namespace EscapeUNIFRANZ.UI
 
         private void ChangeBrightness(float value)
         {
+            ProjectAudioHooks.Emit(AudioCue.OptionChange);
             GameOptions.SetBrightness(value);
             RefreshGraphics();
         }
@@ -92,12 +94,14 @@ namespace EscapeUNIFRANZ.UI
         private void ToggleMute()
         {
             GameOptions.SetMuted(!GameOptions.Muted);
+            ProjectAudioHooks.Emit(AudioCue.OptionChange);
             RefreshGraphics();
         }
 
         private void RestoreDefaults()
         {
             GameOptions.RestoreDefaults();
+            ProjectAudioHooks.Emit(AudioCue.OptionChange);
             Refresh();
             if (confirmation != null) confirmation.text = "Valores predeterminados restaurados";
         }
@@ -115,6 +119,7 @@ namespace EscapeUNIFRANZ.UI
 
         private void ToggleFlashes()
         {
+            ProjectAudioHooks.Emit(AudioCue.OptionChange);
             GameOptions.SetReduceFlashes(!GameOptions.ReduceFlashes);
             ProjectAudioHooks.Emit(AudioCue.MenuFocus);
             RefreshGraphics();
@@ -122,12 +127,14 @@ namespace EscapeUNIFRANZ.UI
 
         private void ToggleVSync()
         {
+            ProjectAudioHooks.Emit(AudioCue.OptionChange);
             GameOptions.ToggleVSync();
             RefreshGraphics();
         }
 
         private void CycleFrameLimit()
         {
+            ProjectAudioHooks.Emit(AudioCue.OptionChange);
             GameOptions.SelectNextFrameLimit();
             RefreshGraphics();
         }

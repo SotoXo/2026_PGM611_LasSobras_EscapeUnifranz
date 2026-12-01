@@ -6,11 +6,11 @@ Fecha: 19/11/2026. Unity 6000.3.16f1. No se entró en Play Mode.
 
 - Suite previa a ampliar pruebas: 187/187 aprobadas.
 - Suite ampliada inicial: 196/196 aprobadas.
-- Suite final: **205/205 aprobadas, 0 fallidas, 0 omitidas**, duración reportada 5,1097754 s. Job MCP: 21a92992fdb94ad7acedad0cbb5da19c. Evidencia íntegra: LIMBER_EDITMODE_RESULT.json.
+- Suite final: **205/205 aprobadas, 0 fallidas, 0 omitidas**, duración reportada 5,1097754 s. Evidencia íntegra: LIMBER_EDITMODE_RESULT.json.
 - Una solicitud intermedia de tests no inició dentro del timeout mientras el editor recargaba; no se contabilizó como ejecución aprobada. La ejecución final se realizó después de terminar la importación.
 - Consola Unity al finalizar: 0 entradas de error. Estado final: Unity 6000.3.16f1, compiling=false, playMode=false, una escena abierta.
 - Compilación auxiliar .NET con referencias locales pasó. Primero faltaban recursos de restore; después del restore pasó. Se corrigió la advertencia inicial del temporizador de gracia sin asignar. La compilación e importación finales se validaron mediante Unity y sus pruebas.
-- Auditoría MCP de las siete escenas: sin scripts ausentes encontrados, componentes principales y rutas referenciados; nueve nodos de Francis con phase/step coherentes. LIMBER_SCENE_AUDIT.txt registra conexiones y campos opcionales.
+- Auditoría de las siete escenas: sin scripts ausentes encontrados, componentes principales y rutas referenciados; nueve nodos de Francis con phase/step coherentes. LIMBER_SCENE_AUDIT.txt registra conexiones y campos opcionales.
 
 ## Pruebas añadidas
 
@@ -43,7 +43,7 @@ Estos puntos continúan pendientes: no se certifica la aceptación completa ni e
 
 ## Cómo reproducir
 
-Abrir este proyecto con Unity 6000.3.16f1; esperar a terminar importación y compilación. Window → General → Test Runner → EditMode → Run All. Se esperan 205 casos. Para ver únicamente el trabajo nuevo, filtrar EnemyFinalIntegrationTests y EnemySceneWiringTests. La suite abre escenas de forma aditiva, sin Play Mode. Guardar cambios de escena propios antes de ejecutar pruebas de integración. Con MCP, run_tests(mode=EditMode) y consultar get_test_job hasta completar.
+Abrir este proyecto con Unity 6000.3.16f1; esperar a terminar importación y compilación. Window → General → Test Runner → EditMode → Run All. Se esperan 205 casos. Para ver únicamente el trabajo nuevo, filtrar EnemyFinalIntegrationTests y EnemySceneWiringTests. La suite abre escenas de forma aditiva, sin Play Mode. Guardar cambios de escena propios antes de ejecutar pruebas de integración.
 
 Las comprobaciones manuales deben realizarse expresamente en Play Mode o build Windows por el equipo y registrar resultados, capturas y profiler antes de marcar los criterios finales como completados.
 
