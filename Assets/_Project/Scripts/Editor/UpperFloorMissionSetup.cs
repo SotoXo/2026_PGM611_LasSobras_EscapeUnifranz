@@ -49,13 +49,13 @@ namespace EscapeUNIFRANZ.EditorTools
             var scene=EditorSceneManager.OpenScene("Assets/_Project/Scenes/Zones/Z08_Piso3Aulas.unity",OpenSceneMode.Single);var zone=Zone(scene);var mission=Root(zone);
             var crabs=zone.GetComponentsInChildren<MechanicalCrabController>();
             foreach(var crab in crabs){var bar=crab.GetComponent<CrabHealthBar>()??crab.gameObject.AddComponent<CrabHealthBar>();bar.target=crab;EditorUtility.SetDirty(bar);}
-            var npc=Actor(mission,"Persona_Rescate",new Vector2(35.5f,8.3f),rescue,UpperActorRole.Rescue);npc.rescueTargets=crabs;EditorUtility.SetDirty(npc);EditorSceneManager.SaveScene(scene);
+            var npc=Actor(mission,"Persona_Rescate",new Vector2(35.5f,8.3f),rescue,UpperActorRole.Rescue);npc.rescueTargets=crabs;var untie=npc.gameObject.AddComponent<UntieRescueInteractable>();untie.actor=npc;var rescueTrigger=npc.gameObject.AddComponent<BoxCollider2D>();rescueTrigger.isTrigger=true;rescueTrigger.size=new Vector2(1.3f,1.1f);EditorUtility.SetDirty(npc);EditorSceneManager.SaveScene(scene);
             for(int floor=4;floor<=5;floor++)
             {
                 scene=EditorSceneManager.OpenScene("Assets/_Project/Scenes/Zones/Z"+(floor+5).ToString("D2")+"_Piso"+floor+"Aulas.unity",OpenSceneMode.Single);zone=Zone(scene);mission=Root(zone);
                 var bins=zone.GetComponentsInChildren<TrashBinInteractable>();for(int i=2;i<bins.Length;i++)Object.DestroyImmediate(bins[i].gameObject);
                 var robots=zone.GetComponentsInChildren<MiniAutoController>().OrderBy(r=>r.name).ToArray();if(robots.Length!=3)throw new InvalidOperationException("Cada piso necesita tres autos robots.");
-                Vector2[] positions=floor==4?new[]{new Vector2(6.56f,10.5f),new Vector2(24.6f,13.3f),new Vector2(30,9.7f)}:new[]{new Vector2(15.6f,10),new Vector2(22,13.3f),new Vector2(30,10.5f)};
+                Vector2[] positions=floor==4?new[]{new Vector2(6.56f,10.5f),new Vector2(24.6f,13.3f),new Vector2(30,9.7f)}:new[]{new Vector2(6.56f,10.5f),new Vector2(15.6f,10),new Vector2(33.7f,9.2f)};
                 for(int i=0;i<robots.Length;i++)SetPatrol(robots[i],positions[i],i==1?Vector2.right:Vector2.up);
                 Vector2[] boxes=floor==4?new[]{new Vector2(12.5f,17.1f),new Vector2(21.1f,16.6f)}:new[]{new Vector2(8.1f,8),new Vector2(21.4f,8.1f)};
                 for(int i=0;i<2;i++)Pickup(mission,zone,boxItem,"piso"+floor+"_electronics_"+i,boxes[i]);
@@ -65,7 +65,7 @@ namespace EscapeUNIFRANZ.EditorTools
                     var deco=zone.transform.Find("Decoracion_Autor");if(deco==null){var decoration=new GameObject("Decoracion_Autor");decoration.transform.SetParent(zone.transform,false);var image=decoration.AddComponent<SpriteRenderer>();image.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Levels/nivel3_aulas/tercer_piso/DecoracionAutor.asset");image.sharedMaterial=material;image.sortingLayerName="Decals";image.sortingOrder=30;}
                     Camera(mission,new Vector2(9.4f,13.75f),camera,0);Camera(mission,new Vector2(21.5f,13.75f),camera,1);Camera(mission,new Vector2(29.85f,12.8f),camera,2);
                 }
-                else Actor(mission,"Zorrito_Unico",Free(new Vector2(4.6f,15.2f),null),fox,UpperActorRole.Fox);
+                else Actor(mission,"Zorrito_Unico",(Vector2)zone.GetComponentInChildren<VendingMachineInteractable>().transform.position+Vector2.right*1.4f+Vector2.down*.45f,fox,UpperActorRole.Fox);
                 EditorSceneManager.SaveScene(scene);
             }
             AssetDatabase.SaveAssets();Debug.Log("UPPER_FLOOR_MISSION_OK");
@@ -80,7 +80,7 @@ namespace EscapeUNIFRANZ.EditorTools
         {var sr=Render(parent,id,Free(desired,null),item.icon);var pickup=sr.gameObject.AddComponent<CraftSupplyPickup>();pickup.item=item;pickup.pickupId=id;var box=sr.gameObject.AddComponent<BoxCollider2D>();box.isTrigger=true;box.size=new Vector2(.8f,.8f);}
         static void Camera(Transform parent,Vector2 position,Sequence frames,int index)
         {
-            var actor=Actor(parent,"Camara_Seguridad_"+index,position,frames,UpperActorRole.Camera);var camera=actor.gameObject.AddComponent<SecurityCamera2D>();actor.cameraUnit=camera;camera.notifyNearestRobot=true;camera.disabledFlag=GameFlagId.None;camera.baseAngle=180;camera.sweepDegrees=32;camera.sweepSpeed=.5f;camera.phase=index;
+            var actor=Actor(parent,"Camara_Seguridad_"+index,position,frames,UpperActorRole.Camera);var camera=actor.gameObject.AddComponent<SecurityCamera2D>();actor.cameraUnit=camera;camera.animationDrivenSweep=true;camera.notifyNearestRobot=true;camera.disabledFlag=GameFlagId.None;camera.baseAngle=180;camera.sweepDegrees=32;camera.sweepSpeed=.5f;camera.phase=index;
             var sensorObj=new GameObject("Sensor");sensorObj.transform.SetParent(actor.transform,false);sensorObj.transform.localPosition=Vector3.down*.3f;
             var circle=sensorObj.AddComponent<CircleCollider2D>();circle.isTrigger=true;circle.radius=4;
             var sensor=sensorObj.AddComponent<DetectionSensor2D>();var so=new SerializedObject(sensor);so.FindProperty("directional").boolValue=true;so.FindProperty("fieldOfView").floatValue=70;so.ApplyModifiedPropertiesWithoutUndo();camera.sensor=sensor;
@@ -95,7 +95,7 @@ namespace EscapeUNIFRANZ.EditorTools
             for(float y=desired.y-1;y<=desired.y+1;y+=.125f)for(float x=desired.x-1;x<=desired.x+1;x+=.125f){var p=new Vector2(x,y);if(!Clear(p,new Vector2(.38f,.28f),ignore))continue;float d=(p-desired).sqrMagnitude;if(d<score){score=d;best=p;}}
             if(score==float.MaxValue)throw new InvalidOperationException("Sin posición libre cerca de "+desired);return best;
         }
-        static void SetPatrol(MiniAutoController robot,Vector2 position,Vector2 axis)
+        public static void SetPatrol(MiniAutoController robot,Vector2 position,Vector2 axis)
         {
             position=Free(position,robot.transform);robot.transform.position=position;Physics2D.SyncTransforms();
             var so=new SerializedObject(robot);var mover=(PatrolMover2D)so.FindProperty("mover").objectReferenceValue;var path=(PatrolPath2D)new SerializedObject(mover).FindProperty("path").objectReferenceValue;var data=new SerializedObject(path);var points=data.FindProperty("points");

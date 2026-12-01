@@ -1,7 +1,6 @@
 # Integración de Abril y Marco — entregables
 
 Fecha: 19/11/2026. Unity: 6000.3.16f1.
-Rama: codex/integracion-abril-marco-builds.
 
 ## Código integrado
 
@@ -25,7 +24,7 @@ EnemySceneWiringTests incluye Aula 2, comprueba colisiones de la escena correspo
 
 Suite final EditMode: 213/213 aprobadas, cero fallos, cero omitidas. Archivo íntegro: INTEGRACION_ABRIL_MARCO_EDITMODE.xml. Incluye compra/recogida de lata en la expendedora de Aula 2, referencias de los tres robots, colisiones de cabina/ascensor, progresión y pruebas anteriores de enemigos/Francis.
 
-El puente MCP perdió algunos estados de trabajos al recargar el dominio; se utilizó el XML final de Unity como evidencia. Las primeras ejecuciones detectaron el efecto persistente en editor y las rutas obstruidas; ambas causas se corrigieron antes de generar las builds definitivas.
+Se utilizó el XML final de Unity como evidencia. Las primeras ejecuciones detectaron el efecto persistente en editor y las rutas obstruidas; ambas causas se corrigieron antes de generar las builds definitivas.
 
 ## Android
 

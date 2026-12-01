@@ -29,6 +29,7 @@ namespace EscapeUNIFRANZ.Core
         {
             if (state == null || !state.HasCheckpoint) return false;
 
+            state.PackMapExploration();
             string pending = path + ".tmp";
             try
             {
@@ -77,6 +78,7 @@ namespace EscapeUNIFRANZ.Core
                     file.state == null || !file.state.HasValidSaveData)
                     return false;
                 state = file.state;
+                state.DropTemporaryMapMarkers();
                 return true;
             }
             catch (Exception error) when (error is IOException || error is UnauthorizedAccessException ||

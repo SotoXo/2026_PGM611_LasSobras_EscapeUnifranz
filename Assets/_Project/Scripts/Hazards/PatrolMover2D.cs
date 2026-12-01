@@ -19,6 +19,8 @@ namespace EscapeUNIFRANZ.Hazards
         private float chaseSpeed;
         private Vector2 initialPosition;
         private Vector2? investigationPoint;
+        private Transform investigationIgnore;
+        private Vector2 navigationOffset;
         private readonly RaycastHit2D[] obstacles=new RaycastHit2D[12];
         public Vector2 Facing { get; private set; } = Vector2.down;
         public bool IsMoving { get; private set; }
@@ -36,7 +38,10 @@ namespace EscapeUNIFRANZ.Hazards
             initialPosition = body.position;
             foreach (var collider in GetComponentsInChildren<Collider2D>())
                 if (!collider.isTrigger && collider.attachedRigidbody == body)
+                {
                     footprint = Vector2.Max(footprint, collider.bounds.size);
+                    navigationOffset=(Vector2)collider.bounds.center-body.position;
+                }
             footprint += Vector2.one * .04f;
             facingSensors=GetComponentsInChildren<DetectionSensor2D>(true);
         }
@@ -81,8 +86,8 @@ namespace EscapeUNIFRANZ.Hazards
             }
 
             if (Time.time < pauseUntil) return;
-            destination = navigation.Next(body.position, destination, footprint, transform, chaseTarget,
-                navigationCellSize, Time.time);
+            destination = navigation.Next(body.position+navigationOffset, destination+navigationOffset, footprint, transform, chaseTarget!=null?chaseTarget:investigationIgnore,
+                navigationCellSize, Time.time)-navigationOffset;
             Vector2 delta=destination-body.position;
             float distance=Mathf.Min(delta.magnitude,speed*Time.fixedDeltaTime);
             if (distance<0.001f) {
@@ -115,6 +120,7 @@ namespace EscapeUNIFRANZ.Hazards
             if (chaseTarget != target) navigation.Clear();
             chaseTarget = target;
             investigationPoint=null;
+            investigationIgnore=null;
             chaseSpeed = Mathf.Max(0f, speed);
         }
 
@@ -123,15 +129,17 @@ namespace EscapeUNIFRANZ.Hazards
             navigation.Clear();
             chaseTarget = null;
             investigationPoint=null;
+            investigationIgnore=null;
         }
-        public void Investigate(Vector2 point,float speed)
-        { navigation.Clear(); chaseTarget=null; investigationPoint=point; chaseSpeed=Mathf.Max(0f,speed); }
+        public void Investigate(Vector2 point,float speed,Transform ignoredTarget=null)
+        { navigation.Clear(); chaseTarget=null; investigationPoint=point;investigationIgnore=ignoredTarget; chaseSpeed=Mathf.Max(0f,speed); }
 
         public void ResetEncounter()
         {
             IsMoving = false;
             chaseTarget = null;
             investigationPoint=null;
+            investigationIgnore=null;
             route.Reset(); pauseUntil=blockedSince=0f; RouteBlocked=false; navigation.Clear();
             if (body != null)
             {

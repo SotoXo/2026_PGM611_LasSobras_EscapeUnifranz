@@ -1,21 +1,34 @@
 using System.Collections.Generic;
+using EscapeUNIFRANZ.Core;
 using EscapeUNIFRANZ.World;
 using UnityEngine;
 
 namespace EscapeUNIFRANZ.Map
 {
-    internal static class MinimapFloorPlan
+    internal sealed class MinimapFloorPlan
     {
-        private const float PixelsPerUnit = 12f;
-        private static readonly Color32 Walkable = new(56, 25, 34, 255);
-        private static readonly Color32 Walls = new(165, 82, 94, 255);
-        private static readonly Color32 SolidInterior = new(32, 13, 21, 255);
-        private static readonly Color32 Void = new(13, 8, 11, 255);
+        private const float PixelsPerUnit = 8f;
+        private const float SurveyRadius = 1.65f;
+        private const int RayCount = 48;
+        private static readonly Vector2[] Directions = BuildDirections();
+        private readonly byte[] geometry;
 
-        public static Texture2D Build(ZoneContext zone, Rect bounds)
+        public Rect Bounds { get; }
+        public int Width { get; }
+        public int Height { get; }
+
+        private MinimapFloorPlan(Rect bounds, int width, int height, byte[] geometry)
         {
-            if (bounds.width <= 0f || bounds.height <= 0f)
-                return null;
+            Bounds = bounds;
+            Width = width;
+            Height = height;
+            this.geometry = geometry;
+        }
+
+        public static MinimapFloorPlan Build(ZoneContext zone)
+        {
+            Rect bounds = zone.MinimapBounds;
+            if (bounds.width <= 0f || bounds.height <= 0f) return null;
 
             int width = Mathf.Clamp(Mathf.CeilToInt(bounds.width * PixelsPerUnit), 1, 384);
             int height = Mathf.Clamp(Mathf.CeilToInt(bounds.height * PixelsPerUnit), 1, 384);
@@ -38,26 +51,77 @@ namespace EscapeUNIFRANZ.Map
                 for (int i = 0; i < floor.Length; i++)
                     floor[i] = footprint[i] && !occupied[i];
 
-            var pixels = new Color32[occupied.Length];
-            for (int i = 0; i < pixels.Length; i++)
+            var geometry = new byte[floor.Length];
+            for (int i = 0; i < geometry.Length; i++)
             {
                 int x = i % width, y = i / width;
                 bool edge = occupied[i] && (
                     (x > 0 && floor[i - 1]) || (x < width - 1 && floor[i + 1]) ||
                     (y > 0 && floor[i - width]) || (y < height - 1 && floor[i + width]));
-                pixels[i] = floor[i] ? Walkable : edge ? Walls :
-                    (footprint != null && footprint[i] ? SolidInterior : Void);
+                geometry[i] = floor[i] ? (byte)1 : edge ? (byte)2 : (byte)0;
             }
 
-            var texture = new Texture2D(width, height, TextureFormat.RGBA32, false)
+            return new MinimapFloorPlan(bounds, width, height, geometry);
+        }
+
+        public void Explore(ExploredMapSector sector, Vector2 origin, Transform player, List<RaycastHit2D> hits)
+        {
+            if (!TryCell(origin, out int originX, out int originY)) return;
+            float stride = Mathf.Min(Bounds.width / Width, Bounds.height / Height) * .48f;
+            var filter = ContactFilter2D.noFilter;
+            filter.useTriggers = false;
+            sector.Reveal(originY * Width + originX, 1);
+            foreach (Vector2 direction in Directions)
             {
-                name = "Minimap " + zone.ZoneId,
-                filterMode = FilterMode.Point,
-                wrapMode = TextureWrapMode.Clamp
-            };
-            texture.SetPixels32(pixels);
-            texture.Apply(false, true);
-            return texture;
+                hits.Clear();
+                Physics2D.Raycast(origin, direction, filter, hits, SurveyRadius);
+                float limit = SurveyRadius;
+                foreach (var hit in hits)
+                {
+                    if (hit.collider == null || hit.transform.IsChildOf(player) ||
+                        hit.rigidbody != null && hit.rigidbody.bodyType == RigidbodyType2D.Dynamic)
+                        continue;
+                    // The small extension inks the surface hit by the ray. An occupied
+                    // cell ends the trace so the other side of the wall stays hidden.
+                    limit = hit.distance + stride;
+                    break;
+                }
+                for (float distance = stride; distance <= limit; distance += stride)
+                {
+                    if (!TryCell(origin + direction * distance, out int x, out int y)) break;
+                    if (x == originX && y == originY) continue;
+                    int index = y * Width + x;
+                    sector.Reveal(index, geometry[index]);
+                    if (geometry[index] != 1) break;
+                }
+            }
+        }
+
+        public bool IsNearExplored(ExploredMapSector sector, Vector2 position)
+        {
+            if (!TryCell(position, out int originX, out int originY)) return false;
+            for (int y = Mathf.Max(0, originY - 2); y <= Mathf.Min(Height - 1, originY + 2); y++)
+                for (int x = Mathf.Max(0, originX - 2); x <= Mathf.Min(Width - 1, originX + 2); x++)
+                    if (sector.Pixels[y * Width + x] != 0) return true;
+            return false;
+        }
+
+        private bool TryCell(Vector2 position, out int x, out int y)
+        {
+            x = Mathf.FloorToInt((position.x - Bounds.xMin) * Width / Bounds.width);
+            y = Mathf.FloorToInt((position.y - Bounds.yMin) * Height / Bounds.height);
+            return x >= 0 && y >= 0 && x < Width && y < Height;
+        }
+
+        private static Vector2[] BuildDirections()
+        {
+            var directions = new Vector2[RayCount];
+            for (int i = 0; i < directions.Length; i++)
+            {
+                float angle = i * Mathf.PI * 2 / directions.Length;
+                directions[i] = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+            }
+            return directions;
         }
 
         private static bool[] ReadFootprint(Texture2D mask, int width, int height)

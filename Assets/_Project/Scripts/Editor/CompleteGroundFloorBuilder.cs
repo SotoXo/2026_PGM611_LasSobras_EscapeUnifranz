@@ -165,6 +165,7 @@ namespace EscapeUNIFRANZ.EditorTools
                     CampaignGroundFloor.Configure(zone, art);
                     if (name == "Z00_Entrada") ConfigureHallAccess(zone);
                     ConfigureElevator(zone, art.transform);
+                    CampaignGroundFloor.ConfigureRoutes(zone, art);
                     if (!EditorSceneManager.SaveScene(scene))
                         throw new InvalidOperationException("Could not save " + name);
                 }

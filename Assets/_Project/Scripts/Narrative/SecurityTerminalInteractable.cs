@@ -35,8 +35,8 @@ namespace EscapeUNIFRANZ.Narrative
         public void Initialize(ZoneRuntimeContext context) { controller=context.Session.GetComponent<NarrativeController>(); }
         protected override void PerformInteraction()
         {
-            if (!Online) { BoundSession.ShowMessage("OFF — ENERGÍA ERROR. Recupera primero el suministro del sector."); return; }
-            if(State.SetFlag(GameFlagId.CampusPlanRecovered)) controller?.TeachOnce("map","PLANO DEL CAMPUS RECUPERADO. M — Mapa. Selecciona sectores conocidos para consultar detalles.");
+            if (!Online) { ProjectAudioHooks.EmitAt(AudioCue.TerminalError, transform.position); BoundSession.ShowMessage("OFF — ENERGÍA ERROR. Recupera primero el suministro del sector."); return; }
+            if(State.SetFlag(GameFlagId.CampusPlanRecovered)) controller?.TeachOnce("map",(Application.isMobilePlatform ? "Toca Mapa" : "Pulsa M") + " para consultar los sectores que recorriste.");
             GetComponent<EscapeUNIFRANZ.Map.MinimapTrackable2D>()?.Discover();
             ProjectAudioHooks.Emit(AudioCue.TerminalOpen);
             controller?.ShowSecurity(this);
@@ -47,7 +47,7 @@ namespace EscapeUNIFRANZ.Narrative
             if (feed.noSignal)
             { ProjectAudioHooks.Emit(AudioCue.CameraSignalLost); if (State.DiscoverWorldItem("event","corrupt_feed_"+terminalId)) BoundSession.GetComponentInChildren<ScreenGlitchController>(true)?.Pulse(); return; }
             if (feed.clue!=null) { State.DiscoverWorldItem("clue",feed.clue.id); State.SetFlag(feed.clue.associatedFlag); }
-            if (optionalAudio!=null && switchSound!=null) optionalAudio.PlayOneShot(switchSound);
+            ProjectAudioHooks.EmitAt(AudioCue.Switch, transform.position);
             ProjectAudioHooks.Emit(AudioCue.CameraFeed);
             if(index==1) State.DiscoverWorldItem("sector","hall");
             if(feed.camera!=null) { var marker=feed.camera.GetComponent<EscapeUNIFRANZ.Map.MinimapTrackable2D>(); if(marker!=null) { State.RecordMapPoint(State.CurrentZoneId,marker.MarkerId,"Cámara CCTV",KnownPointKind.Camera,feed.camera.Status); marker.RevealThreatFor(4f); } }

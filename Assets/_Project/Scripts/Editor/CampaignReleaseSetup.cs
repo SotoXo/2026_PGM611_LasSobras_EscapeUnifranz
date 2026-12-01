@@ -2,6 +2,7 @@ using System;
 using System.Linq;
 using EscapeUNIFRANZ.Core;
 using EscapeUNIFRANZ.Hazards;
+using EscapeUNIFRANZ.Map;
 using EscapeUNIFRANZ.Interaction;
 using EscapeUNIFRANZ.World;
 using EscapeUNIFRANZ.Narrative;
@@ -64,10 +65,6 @@ namespace EscapeUNIFRANZ.EditorTools
         public static void ApplyThreatArt()
         {
             const string root = "Assets/_Project/Scenes/Zones/";
-            Edit(root + "Z00_Entrada.unity", scene =>
-            {
-                ConfigureMiniAuto(InScene<MiniAutoController>(scene).Single(), "garra", 0);
-            });
             Edit(root + "Z03_Piso2.unity", scene =>
             {
                 ConfigureMiniAuto(InScene<MiniAutoController>(scene).Single(), "rampa", 1);
@@ -102,6 +99,16 @@ namespace EscapeUNIFRANZ.EditorTools
             var trigger = spot.AddComponent<CircleCollider2D>();
             trigger.isTrigger = true;
             trigger.radius = .55f;
+        }
+
+        internal static void HideCartMapMarker(MinimapTrackable2D marker)
+        {
+            // Retain serialized marker IDs while preventing an independent position cue.
+            using var data = new SerializedObject(marker);
+            data.FindProperty("secret").boolValue = true;
+            data.FindProperty("showAsThreat").boolValue = false;
+            data.FindProperty("displayName").stringValue = string.Empty;
+            data.ApplyModifiedPropertiesWithoutUndo();
         }
 
         internal static void ConfigureMiniAuto(MiniAutoController robot, string style, int wear)

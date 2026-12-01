@@ -54,7 +54,7 @@ namespace EscapeUNIFRANZ.Player
             if (session == null) session = GetComponentInParent<GameSessionController>();
             if (session == null) session = FindFirstObjectByType<GameSessionController>();
             if (mode == null) mode = FindFirstObjectByType<GameplayModeController>();
-            if (session == null || session.State == null || mode == null || !mode.AllowsInteraction) return;
+            if (session == null || session.State == null || mode == null || !mode.AllowsPlayerInput) return;
 
             nextThrowAt = Time.time + cooldownSeconds;
             if (ChooseCan(session.State) == null)
@@ -106,10 +106,10 @@ namespace EscapeUNIFRANZ.Player
             if (thrownItem==null || !session.State.TryUseItem(thrownItem)) return;
             if (visual != null) visual.PlayAction(PlayerVisualController.ActionPose.Throw);
             ProjectAudioHooks.Emit(AudioCue.CanThrow);
-            StartCoroutine(Fly(origin, origin + dir * distance, distance, hitRobot, thrownItem, selected,hitCrab));
+            StartCoroutine(Fly(origin, origin + dir * distance, distance, hitRobot, thrownItem, selected,hitCrab,distance < throwDistance));
         }
 
-        private IEnumerator Fly(Vector2 from, Vector2 to, float distance, MiniAutoController hitRobot, string thrownItem, bool selected,MechanicalCrabController hitCrab)
+        private IEnumerator Fly(Vector2 from, Vector2 to, float distance, MiniAutoController hitRobot, string thrownItem, bool selected,MechanicalCrabController hitCrab,bool hitObstacle)
         {
             bool spill = thrownItem == itemId;
             var can = new GameObject("LataLanzada");
@@ -158,6 +158,7 @@ namespace EscapeUNIFRANZ.Player
                         if (nearest.collider != null)
                         {
                             to = previousGround + step.normalized * Mathf.Max(0f, nearest.distance - 0.08f);
+                            hitObstacle = true;
                             hitRobot = nearest.collider.GetComponentInParent<MiniAutoController>();
                             hitCrab=nearest.collider.GetComponentInParent<MechanicalCrabController>();
                             break;
@@ -182,7 +183,8 @@ namespace EscapeUNIFRANZ.Player
                 shadow.transform.localScale = new Vector3(0.45f, 0.2f, 1f);
                 shadowRenderer.sortingOrder = sr.sortingOrder - 1;
                 // Golpe, polvo y distracción ocurren en el instante del impacto.
-                ProjectAudioHooks.EmitAt(AudioCue.CanImpact, to);
+                ProjectAudioHooks.EmitAt(hitRobot != null || hitCrab != null ? AudioCue.CanRobot :
+                    hitObstacle ? AudioCue.CanWall : AudioCue.CanImpact, to);
                 InteractionFx.Puff(to, new Color(0.8f, 0.8f, 0.8f, 1f));
                 bool robotAffected = false;
                 if (hitRobot != null && Vector2.Distance(hitRobot.transform.position, to) < .7f &&
@@ -191,7 +193,11 @@ namespace EscapeUNIFRANZ.Player
                 if(hitCrab!=null&&Vector2.Distance(hitCrab.transform.position,to)<1.2f&&DetectionSensor2D.HasLineOfSight(to,hitCrab.transform.position,~0,can.transform,hitCrab.transform,hits))
                     robotAffected=ApplyCrabImpact(hitCrab,spill);
                 if (robotAffected && session.IsPractice) session.Tutorial?.PracticeCanHit(spill, selected);
-                if (spill) CanSpill2D.Create(to, can.transform.parent, mode, robotAffected ? hitRobot : null,robotAffected?hitCrab:null);
+                if (spill)
+                {
+                    ProjectAudioHooks.EmitAt(AudioCue.CanSpillSound, to);
+                    CanSpill2D.Create(to, can.transform.parent, mode, robotAffected ? hitRobot : null,robotAffected?hitCrab:null);
+                }
                 IReadOnlyList<RobotDogEncounterController> dogs = zone != null ? zone.RobotDogs :
                     FindObjectsByType<RobotDogEncounterController>(FindObjectsSortMode.None);
                 foreach (var dog in dogs)
@@ -214,7 +220,9 @@ namespace EscapeUNIFRANZ.Player
                 }
                 sr.sprite = ItemData.Find(EmptyCanItemId)?.icon ?? sr.sprite;
                 var trigger = can.AddComponent<BoxCollider2D>(); trigger.isTrigger = true; trigger.size = new Vector2(0.8f, 0.8f);
-                var pickup = can.AddComponent<ThrownCanPickup>(); pickup.itemId = EmptyCanItemId; pickup.BindSession(session);
+                var pickup = can.AddComponent<ThrownCanPickup>(); pickup.itemId = EmptyCanItemId;
+                pickup.BindSession(session);
+                session.Exploration?.RegisterThrownCan(pickup);
 
                 // Pequeño rebote solo visual (sin sonido extra) para que el golpe se sienta.
                 const float bounceSeconds = 0.22f;

@@ -18,7 +18,6 @@ namespace EscapeUNIFRANZ.Narrative
             started=Time.unscaledTime; until=started+0.32f; nextAllowed=started+12f;
             red=alarm; words=showWords;
             ProjectAudioHooks.Emit(AudioCue.TerrorInterference);
-            if (optionalAudio!=null && glitchSound!=null) optionalAudio.PlayOneShot(glitchSound);
         }
         private void Update()
         {

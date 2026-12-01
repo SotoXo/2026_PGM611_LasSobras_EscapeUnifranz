@@ -21218,12 +21218,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: EscapeUNIFRANZ.Runtime::EscapeUNIFRANZ.Map.MinimapTrackable2D
   markerId: inspection_robot_piso3
   initiallyDiscovered: 0
-  secret: 0
+  secret: 1
   showAsExit: 0
   objectiveId: 
   checkpointId: 
-  showAsThreat: 1
-  displayName: "Punto de inspecci\xF3n"
+  showAsThreat: 0
+  displayName: ""
   pointKind: 1
 --- !u!114 &1496424299
 MonoBehaviour:
@@ -26671,12 +26671,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: EscapeUNIFRANZ.Runtime::EscapeUNIFRANZ.Map.MinimapTrackable2D
   markerId: threat_MiniAutoPiso3
   initiallyDiscovered: 0
-  secret: 0
+  secret: 1
   showAsExit: 0
   objectiveId: 
   checkpointId: 
-  showAsThreat: 1
-  displayName: "Punto de inspecci\xF3n"
+  showAsThreat: 0
+  displayName: ""
   pointKind: 1
 --- !u!114 &1878117289
 MonoBehaviour:

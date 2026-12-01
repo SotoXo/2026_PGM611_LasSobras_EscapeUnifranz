@@ -36,6 +36,11 @@ namespace EscapeUNIFRANZ.Core
         EntranceCodeObserved = 31,
         CampusPlanRecovered = 32,
         EntranceBatteryInstalled = 33,
-        EntrancePanelInspected = 34
+        EntrancePanelInspected = 34,
+        ElevatorFloor2Authorized = 35,
+        ElevatorFloor3Authorized = 36,
+        ElevatorFloor4Authorized = 37,
+        ElevatorFloor5Authorized = 38,
+        ElevatorCoreAuthorized = 39
     }
 }

@@ -12,7 +12,7 @@ namespace EscapeUNIFRANZ.Core
     /// <summary>
     /// Runs one guarded Single-scene transition and initializes the destination zone.
     /// </summary>
-    public sealed class SceneFlowController : MonoBehaviour
+    public sealed partial class SceneFlowController : MonoBehaviour
     {
         [SerializeField] private ZoneCatalog zoneCatalog;
         [SerializeField] private GameSessionController session;
@@ -36,6 +36,16 @@ namespace EscapeUNIFRANZ.Core
             if (IsTransitioning)
             {
                 Debug.LogWarning("A zone transition is already active.", this);
+                return false;
+            }
+
+            var state = session?.State;
+            bool resumingCheckpoint = allowCheckpointFallback && state?.HasCheckpoint == true &&
+                state.CheckpointZoneId == zoneId && state.CheckpointSpawnId == spawnId;
+            string accessBlock = ElevatorAccess.ExplainBlock(state, zoneId);
+            if (!resumingCheckpoint && accessBlock != null)
+            {
+                session?.ShowMessage(accessBlock);
                 return false;
             }
 
@@ -177,14 +187,13 @@ namespace EscapeUNIFRANZ.Core
 
             yield return fadeView.FadeOut();
 
-            AsyncOperation loadOperation = BeginSceneLoad(scenePath);
+            AsyncOperation loadOperation = null;
+            try { loadOperation = BeginSceneLoad(scenePath); }
+            catch (Exception failure) { Debug.LogException(failure, this); }
             if (loadOperation == null)
             {
                 Debug.LogError($"Unity could not begin loading scene '{scenePath}'.", this);
-                yield return fadeView.FadeIn();
-                gameplayMode.SetMode(GameplayMode.Explore);
-                IsTransitioning = false;
-                ZoneTransitionFinished?.Invoke(false);
+                yield return FailZoneTransition(false);
                 yield break;
             }
 
@@ -193,23 +202,7 @@ namespace EscapeUNIFRANZ.Core
             if (!TryFindSingleZoneContext(out ZoneContext zoneContext, out string contextError))
             {
                 Debug.LogError(contextError, this);
-                yield return fadeView.FadeIn();
-                gameplayMode.SetMode(GameplayMode.Explore);
-                IsTransitioning = false;
-                ZoneTransitionFinished?.Invoke(false);
-                yield break;
-            }
-
-            // Rebind after an Editor scene load as managed references can be reconstructed.
-            objectiveController.Bind(session.State);
-
-            if (!zoneContext.Initialize(session, this, objectiveController, out string initError))
-            {
-                Debug.LogError(initError, zoneContext);
-                yield return fadeView.FadeIn();
-                gameplayMode.SetMode(GameplayMode.Explore);
-                IsTransitioning = false;
-                ZoneTransitionFinished?.Invoke(false);
+                yield return FailZoneTransition(true);
                 yield break;
             }
 
@@ -218,19 +211,72 @@ namespace EscapeUNIFRANZ.Core
                     zoneContext.ResolveCheckpointSpawnId(session.State), out spawnPoint, out spawnError)))
             {
                 Debug.LogError(spawnError, zoneContext);
-                yield return fadeView.FadeIn();
-                gameplayMode.SetMode(GameplayMode.Explore);
-                IsTransitioning = false;
-                ZoneTransitionFinished?.Invoke(false);
+                yield return FailZoneTransition(true);
                 yield break;
             }
 
-            playerBody.position = spawnPoint.Position;
-            playerBody.linearVelocity = Vector2.zero;
+            var arrivalPosition = spawnPoint.Position;
             ElevatorDoorAnimation arrivalDoor = null;
             foreach (var exit in zoneContext.GetComponentsInChildren<ZoneExitInteractable>(true))
-                if (exit.elevatorAnimation != null && exit.elevatorAnimation.cabinBounds.Contains(spawnPoint.Position))
-                { arrivalDoor = exit.elevatorAnimation; arrivalDoor.BeginArrival(); break; }
+            {
+                var door = exit.elevatorAnimation;
+                if (door == null || !door.cabinBounds.Contains(arrivalPosition)) continue;
+                arrivalDoor = door;
+                break;
+            }
+            if (arrivalDoor != null)
+            {
+                Physics2D.SyncTransforms();
+                if (!arrivalDoor.FitsAt(playerBody, arrivalPosition) || !ArrivalPositionIsClear(arrivalPosition))
+                    arrivalPosition = arrivalDoor.cabinCenter;
+            }
+            bool requiresCabin = ActiveElevatorJourney.HasValue && !recoveringElevator;
+            bool unsafeArrival = (requiresCabin && arrivalDoor == null) ||
+                (arrivalDoor != null && (!arrivalDoor.FitsAt(playerBody, arrivalPosition) || !ArrivalPositionIsClear(arrivalPosition)));
+            if (requiresCabin && unsafeArrival)
+            {
+                yield return FailZoneTransition(true);
+                yield break;
+            }
+            if (unsafeArrival)
+            {
+                arrivalDoor = null;
+                if (!zoneContext.TryGetSpawn(zoneContext.ResolveCheckpointSpawnId(session.State), out var safeSpawn, out _) ||
+                    !ArrivalPositionIsClear(safeSpawn.Position))
+                {
+                    Vector2 pivot = spawnPoint.Position;
+                    bool found = false;
+                    for (int radius = 1; radius <= 8 && !found; radius++)
+                        for (int direction = 0; direction < 8 && !found; direction++)
+                        {
+                            Vector2 candidate = pivot + (Vector2)(Quaternion.Euler(0, 0, direction * 45) * Vector3.up) * (.25f * radius);
+                            if (!zoneContext.MinimapBounds.Contains(candidate) || !ArrivalPositionIsClear(candidate)) continue;
+                            arrivalPosition = candidate;
+                            found = true;
+                        }
+                    if (!found)
+                    {
+                        Debug.LogError("El ascensor no tiene un punto de llegada libre.", zoneContext);
+                        yield return FailZoneTransition(true);
+                        yield break;
+                    }
+                }
+                else arrivalPosition = safeSpawn.Position;
+                session.ShowMessage("La cabina está obstruida. Se usó el acceso seguro del piso.");
+            }
+            // Rebind after an Editor scene load as managed references can be reconstructed.
+            objectiveController.Bind(session.State);
+
+            if (!zoneContext.Initialize(session, this, objectiveController, out string initError))
+            {
+                Debug.LogError(initError, zoneContext);
+                yield return FailZoneTransition(true);
+                yield break;
+            }
+
+            playerBody.position = arrivalPosition;
+            playerBody.linearVelocity = Vector2.zero;
+            arrivalDoor?.BeginArrival();
             GetComponentInChildren<PlayerCameraFollow2D>(true)?.SetZoneBounds(zoneContext.MinimapBounds);
             playerMovement.SetZoneSurface(zoneId);
             session.State.SetLocation(zoneId, spawnPoint.SpawnId);
@@ -246,9 +292,7 @@ namespace EscapeUNIFRANZ.Core
 
             if (arrivalDoor != null) yield return arrivalDoor.Arrive();
 
-            gameplayMode.SetMode(GameplayMode.Explore);
-            IsTransitioning = false;
-            ZoneTransitionFinished?.Invoke(true);
+            FinishZoneTransition(true);
         }
 
         private static AsyncOperation BeginSceneLoad(string scenePath)

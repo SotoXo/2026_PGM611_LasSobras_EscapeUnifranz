@@ -61,9 +61,7 @@ namespace EscapeUNIFRANZ.Interaction
 
         private void OnScanPressed()
         {
-            if (player == null || gameplayMode == null ||
-                (gameplayMode.CurrentMode != GameplayMode.Explore &&
-                 gameplayMode.CurrentMode != GameplayMode.Encounter))
+            if (player == null || gameplayMode == null || !gameplayMode.AllowsPlayerInput)
             {
                 return;
             }

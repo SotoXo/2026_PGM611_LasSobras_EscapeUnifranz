@@ -30,8 +30,9 @@ namespace EscapeUNIFRANZ.UI
 
         public void OnSelect(BaseEventData eventData)
         {
+            bool firstFocus = !pointed && !selected;
             selected = true;
-            Focus();
+            Focus(firstFocus);
         }
 
         public void OnDeselect(BaseEventData eventData)
@@ -42,8 +43,9 @@ namespace EscapeUNIFRANZ.UI
 
         public void OnPointerEnter(PointerEventData eventData)
         {
+            bool firstFocus = !pointed;
             pointed = true;
-            Focus();
+            Focus(firstFocus && !selected);
         }
 
         public void OnPointerExit(PointerEventData eventData)
@@ -58,10 +60,10 @@ namespace EscapeUNIFRANZ.UI
             Refresh();
         }
 
-        private void Focus()
+        private void Focus(bool firstFocus)
         {
             Refresh();
-            if (button != null && button.IsInteractable()) ProjectAudioHooks.Emit(AudioCue.MenuFocus);
+            if (firstFocus && button != null && button.IsInteractable()) ProjectAudioHooks.Emit(AudioCue.MenuFocus);
         }
 
         public void Refresh()

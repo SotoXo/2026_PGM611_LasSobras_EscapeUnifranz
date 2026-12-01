@@ -1,5 +1,6 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace EscapeUNIFRANZ.UI
 {
@@ -13,8 +14,11 @@ namespace EscapeUNIFRANZ.UI
 
         private void Awake()
         {
+            if (canvasGroup != null) TransitionBackdrop.Apply(canvasGroup.GetComponent<Image>());
             SetImmediate(0f, false);
         }
+
+        public void CancelFade() => SetImmediate(0f, false);
 
         public IEnumerator FadeOut()
         {

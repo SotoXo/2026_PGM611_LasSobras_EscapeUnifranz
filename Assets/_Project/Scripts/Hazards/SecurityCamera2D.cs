@@ -25,10 +25,18 @@ namespace EscapeUNIFRANZ.Hazards
         private float suspendedUntil, rotatedUntil;
         private float remoteRotation;
         public bool notifyNearestRobot;
+        public bool animationDrivenSweep;
+        public void SetAnimationPose(int frame)
+        {
+            animationDrivenSweep=true;
+            float angle=baseAngle+(frame<20?Mathf.Cos(frame*Mathf.PI/10f)*sweepDegrees:0)+(Time.time<rotatedUntil?remoteRotation:0);
+            sensor.transform.localRotation=Quaternion.Euler(0,0,angle);
+            if(fieldLight!=null)fieldLight.transform.localRotation=sensor.transform.localRotation;
+        }
         private IReadOnlyList<MiniAutoController> robots;
         private float nextReport;
         public static MiniAutoController NearestRobot(IEnumerable<MiniAutoController> units,Vector2 point)=>units.Where(r=>r!=null&&r.CanBeStunned).OrderBy(r=>((Vector2)r.transform.position-point).sqrMagnitude).FirstOrDefault();
-        private void Report(Transform target){if(!notifyNearestRobot||target==null||robots==null)return;NearestRobot(robots,target.position)?.RespondToCamera(target.position);nextReport=Time.time+1f;}
+        private void Report(Transform target){if(!notifyNearestRobot||target==null||robots==null)return;NearestRobot(robots,target.position)?.RespondToCamera(target);nextReport=Time.time+.3f;}
         private Narrative.WorldHorrorDirector director;
         public string Status => disabled ? "OFF / AISLADA" : Time.time<suspendedUntil ? "SUSPENDIDA "+Mathf.CeilToInt(suspendedUntil-Time.time)+" s" : sensor.HasTarget ? "ALERT / SUBJECT_DETECTED" : "ONLINE / BARRIDO";
         public void DisableTemporarily(float seconds)
@@ -48,9 +56,7 @@ namespace EscapeUNIFRANZ.Hazards
             bool suspended=Time.time<suspendedUntil;
             if (sensor.enabled==suspended) { sensor.enabled=!suspended; Lost(); }
             if (suspended) return;
-            float angle=baseAngle+(Time.time<rotatedUntil ? remoteRotation : 0f)+Mathf.Sin(Time.time*sweepSpeed+phase)*sweepDegrees;
-            sensor.transform.localRotation=Quaternion.Euler(0f,0f,angle);
-            if (fieldLight!=null) fieldLight.transform.localRotation=sensor.transform.localRotation;
+            if(!animationDrivenSweep){float angle=baseAngle+(Time.time<rotatedUntil ? remoteRotation : 0f)+Mathf.Sin(Time.time*sweepSpeed+phase)*sweepDegrees;sensor.transform.localRotation=Quaternion.Euler(0f,0f,angle);if(fieldLight!=null)fieldLight.transform.localRotation=sensor.transform.localRotation;}
             if(notifyNearestRobot&&sensor.HasTarget&&Time.time>=nextReport)Report(sensor.CurrentTarget);
         }
         private void Detected(Transform _)
@@ -61,7 +67,7 @@ namespace EscapeUNIFRANZ.Hazards
             if (fieldLight!=null) { fieldLight.color=new Color(1f,0.08f,0.06f); fieldLight.intensity=0.65f; }
             if (ledLight!=null) { ledLight.color=new Color(1f,0.03f,0.02f); ledLight.intensity=0.6f; }
             if (Time.time>=nextMessageAt) { session.ShowMessage("IA: SUJETO DETECTADO."); director?.Alarm(); nextMessageAt=Time.time+18f; }
-            if (alertAudio!=null && alertAudio.clip!=null) alertAudio.Play(); onAlert.Invoke();
+            onAlert.Invoke();
         }
         private void Lost()
         {

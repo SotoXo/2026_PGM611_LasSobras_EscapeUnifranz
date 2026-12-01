@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using EscapeUNIFRANZ.Core;
 using NUnit.Framework;
+using UnityEngine;
 
 namespace EscapeUNIFRANZ.Tests.EditMode
 {
@@ -55,6 +56,33 @@ namespace EscapeUNIFRANZ.Tests.EditMode
             Assert.That(loaded.SelectedItemId, Is.EqualTo("soda"));
             Assert.That(loaded.FlashlightOn, Is.False);
             Assert.That(loaded.TryCollectPickup("torch_entry", "flashlight"), Is.False);
+        }
+
+        [Test]
+        public void SavesOnlySurveyedCellsAndKeepsPersistentMarkersAcrossZones()
+        {
+            var state = new GameState();
+            state.SetLocation("entrada", "entrada_inicio");
+            state.SetCheckpoint("entrada", "entrada_inicio");
+            var sector = state.GetOrCreateMapSector("entrada", "Entrada", new Rect(0, 0, 2, 2), 2, 2);
+            sector.Reveal(0, 1);
+            sector.Reveal(1, 2);
+            sector.Record("puerta", Vector2.one, MapSymbol.Door, true);
+            sector.Record("puerta", Vector2.one, MapSymbol.Door, false);
+            sector.Record("llave", Vector2.zero, MapSymbol.Key, false);
+            sector.Forget("llave");
+            sector.Record("lata-usada", Vector2.one, MapSymbol.EmptyCan, false, temporary: true);
+            state.SetLocation("piso5_aulas", "from_elevator");
+            Assert.That(CheckpointSave.TryWrite(path, state), Is.True);
+            Assert.That(CheckpointSave.TryLoad(path, out var loaded), Is.True);
+
+            Assert.That(loaded.ExploredMapSectors.Count, Is.EqualTo(1));
+            var saved = loaded.ExploredMapSectors[0];
+            Assert.That(saved.zoneId, Is.EqualTo("entrada"));
+            Assert.That(saved.Pixels, Is.EqualTo(new byte[] { 1, 2, 0, 0 }));
+            Assert.That(saved.markers.Count, Is.EqualTo(1));
+            Assert.That(saved.FindMarker("puerta").blocked, Is.False);
+            Assert.That(new GameState().ExploredMapSectors, Is.Empty);
         }
 
         [Test]

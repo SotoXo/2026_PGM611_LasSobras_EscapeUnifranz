@@ -64,7 +64,6 @@ namespace EscapeUNIFRANZ.EditorTools
                 case 0:
                     foreach(var camera in root.GetComponentsInChildren<SecurityCamera2D>(true)) camera.enabledAfterFlag=GameFlagId.FirstThreatActivated;
                     PlaceClue(root,geometry,"power_confirm",new Vector2(6.7f,3.8f));
-                    director.firstRobot=FirstRobot(root,zone,geometry,out var encounter); director.firstEncounter=encounter;
                     NewPuzzle(root,geometry,"entrance_code",new Vector2(11f,4.2f));
                     SecurityTerminal(root,zone,geometry,"entrada",new Vector2(7f,4.8f),GameFlagId.FirstThreatActivated,true);
                     break;
@@ -86,7 +85,7 @@ namespace EscapeUNIFRANZ.EditorTools
                     PlaceClue(root,geometry,"network_confirm",new Vector2(15.8f,5.4f));
                     director.alarmDog=zone.GetComponentInChildren<RobotDogEncounterController>(true); director.alarmDog.requireCameraAlarm=true;
                     SecurityTerminal(root,zone,geometry,"tecnologia",new Vector2(18.5f,5.8f),GameFlagId.PowerEntranceRestored,false);
-                    var slow=FirstRobot(root,zone,geometry,out _); slow.name="SurveillanceRobot"; Set(slow,"chaseSpeed",2.6f);
+                    var slow=CreateSurveillanceRobot(root,zone,geometry); Set(slow,"chaseSpeed",2.6f);
                     var slowMover=slow.GetComponent<PatrolMover2D>(); Set(slowMover,"patrolSpeed",1.1f);
                     slow.GetComponentInChildren<DetectionSensor2D>(true).GetComponent<CircleCollider2D>().radius=4.8f;
                     break;
@@ -140,11 +139,11 @@ namespace EscapeUNIFRANZ.EditorTools
             light.pointLightOuterRadius=0.42f; light.pointLightInnerRadius=0.1f; light.intensity=0.8f; light.shadowsEnabled=true;
             light.targetSortingLayers=SortingLayer.layers.Select(s=>s.id).ToArray(); return light;
         }
-        private static MiniAutoController FirstRobot(Transform root,ZoneContext zone,Geometry geometry,out EncounterContext encounter)
+        private static MiniAutoController CreateSurveillanceRobot(Transform root,ZoneContext zone,Geometry geometry)
         {
             var encounterObj=new GameObject("InspectionEncounter"); encounterObj.transform.SetParent(root,false);
-            encounter=encounterObj.AddComponent<EncounterContext>(); Set(encounter,"checkpointSpawnId",zone.DefaultCheckpointSpawnId);
-            var robot=WorldObject(encounterObj.transform,geometry,"MiniAuto_Inspection",new Vector2(12f,6f),Sprite(Art+"Characters/Enemies/Shadow/sombra_spritesheet_12x1.png"));
+            var encounter=encounterObj.AddComponent<EncounterContext>(); Set(encounter,"checkpointSpawnId",zone.DefaultCheckpointSpawnId);
+            var robot=WorldObject(encounterObj.transform,geometry,"SurveillanceRobot",new Vector2(12f,6f),Sprite(Art+"Characters/Enemies/Shadow/sombra_spritesheet_12x1.png"));
             var body=robot.AddComponent<Rigidbody2D>(); body.bodyType=RigidbodyType2D.Kinematic; body.gravityScale=0f; body.freezeRotation=true; body.interpolation=RigidbodyInterpolation2D.Interpolate;
             var feet=robot.AddComponent<CapsuleCollider2D>(); feet.size=new Vector2(0.4f,0.32f); feet.offset=new Vector2(0f,0.15f);
             var mover=robot.AddComponent<PatrolMover2D>(); Set(mover,"patrolSpeed",1.35f);
@@ -170,6 +169,7 @@ namespace EscapeUNIFRANZ.EditorTools
             mini.optionalAudio=Ensure<AudioSource>(robot); mini.optionalAudio.playOnAwake=false;
             var contact=robot.AddComponent<HazardContact2D>(); Set(contact,"encounter",encounter); Set(contact,"defeatReason","La unidad de inspección hizo contacto. Busca cobertura y evita su ruta.");
             Eyes(robot.transform,(Vector2)robot.transform.position,"RobotLED"); Track(robot,"inspection_robot_"+zone.ZoneId,ScanCategory.Sensor,true);
+            CampaignReleaseSetup.HideCartMapMarker(robot.GetComponent<MinimapTrackable2D>());
             return mini;
         }
         private static void SecurityTerminal(Transform root,ZoneContext zone,Geometry geometry,string id,Vector2 pos,GameFlagId flag,bool code)

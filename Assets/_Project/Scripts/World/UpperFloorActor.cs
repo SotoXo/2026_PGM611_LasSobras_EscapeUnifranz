@@ -11,11 +11,18 @@ namespace EscapeUNIFRANZ.World
         public MechanicalCrabController[] rescueTargets;public SecurityCamera2D cameraUnit;public float safeRadius=6;
         private ZoneRuntimeContext runtime;private int frame;private float clock;private bool started,finished;
         public bool Released=>role==UpperActorRole.Rescue&&started;
+        public bool CanUntie=>role==UpperActorRole.Rescue&&!started&&rescueTargets!=null&&rescueTargets.Length>0&&rescueTargets.All(c=>c==null||c.HitsRemaining<=0);
+        public bool TryUntie()
+        {
+            if(!CanUntie)return false;
+            started=true;frame=6;clock=0;visual.sprite=frames[frame];runtime.Session.State.DiscoverWorldItem("story","piso3_persona_desatada");return true;
+        }
         public void Initialize(ZoneRuntimeContext context)
         {
             runtime=context;
             if(role==UpperActorRole.Fox){finished=context.Session.State.IsWorldItemDiscovered("story","piso5_fox_once");visual.enabled=false;}
-            if(role==UpperActorRole.Rescue){started=context.Session.State.IsWorldItemDiscovered("story","piso3_rescued");frame=started?36:0;visual.sprite=frames[frame];}
+            if(role==UpperActorRole.Rescue){started=context.Session.State.IsWorldItemDiscovered("story","piso3_persona_desatada");frame=started?36:0;visual.sprite=frames[frame];}
+            if(role==UpperActorRole.Camera){frame=Mathf.RoundToInt(cameraUnit.phase*5)%20;visual.sprite=frames[frame];cameraUnit.SetAnimationPose(frame);}
         }
         public bool HasNearbyEnemy()=>runtime.Zone.GetComponentsInChildren<MiniAutoController>().Any(r=>r.isActiveAndEnabled&&Vector2.Distance(r.transform.position,transform.position)<safeRadius)||runtime.Zone.GetComponentsInChildren<MechanicalCrabController>().Any(r=>r.isActiveAndEnabled&&Vector2.Distance(r.transform.position,transform.position)<safeRadius);
         private void Update()
@@ -33,8 +40,6 @@ namespace EscapeUNIFRANZ.World
                 }
                 if(HasNearbyEnemy()){finished=true;visual.enabled=false;return;}
             }
-            if(role==UpperActorRole.Rescue&&!started&&rescueTargets!=null&&rescueTargets.Length>0&&rescueTargets.All(c=>c==null||c.HitsRemaining<=0))
-            {started=true;frame=6;clock=0;runtime.Session.State.DiscoverWorldItem("story","piso3_rescued");runtime.Session.ShowMessage("Has derrotado a los cangrejos. La persona se está liberando.");}
             if(role==UpperActorRole.Camera)
             {
                 int begin=cameraUnit.sensor.HasTarget?20:0,end=cameraUnit.sensor.HasTarget?27:19;
@@ -49,6 +54,7 @@ namespace EscapeUNIFRANZ.World
                 if(role==UpperActorRole.Camera){int begin=cameraUnit.sensor.HasTarget?20:0,end=cameraUnit.sensor.HasTarget?27:19;if(frame>end)frame=begin;}
             }
             visual.sprite=frames[frame];visual.sortingOrder=WorldYSort2D.Order(transform.position.y);
+            if(role==UpperActorRole.Camera)cameraUnit.SetAnimationPose(frame);
         }
     }
 }

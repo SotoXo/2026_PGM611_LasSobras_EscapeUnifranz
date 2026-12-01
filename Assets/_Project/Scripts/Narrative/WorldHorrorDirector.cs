@@ -1,7 +1,6 @@
 using System.Collections;
 using EscapeUNIFRANZ.Core;
 using EscapeUNIFRANZ.Encounters;
-using EscapeUNIFRANZ.Hazards;
 using EscapeUNIFRANZ.World;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
@@ -9,15 +8,13 @@ namespace EscapeUNIFRANZ.Narrative
 {
     public sealed class WorldHorrorDirector : MonoBehaviour, IZoneRuntimeInitializable
     {
-        public MiniAutoController firstRobot;
         public RobotDogEncounterController alarmDog;
         public Light2D[] powerLights, alarmLights;
         public ZoneExitInteractable[] alarmDoors;
-        public EncounterContext firstEncounter;
         public GameFlagId localPowerFlag;
         public RoomLightingController[] revealRooms=new RoomLightingController[0],alarmRooms=new RoomLightingController[0];
         public AudioSource optionalAudio;
-        public AudioClip powerSound, alarmSound, robotSound;
+        public AudioClip powerSound, alarmSound;
         public AudioSource ambientAudio;
         public AudioClip electricalBuzz;
         private GameSessionController session;
@@ -26,63 +23,34 @@ namespace EscapeUNIFRANZ.Narrative
         private Color[] originalColors;
         private float[] originalIntensity;
         private bool sequenceRunning;
+        private bool controlsEntrancePower;
         private GameplayModeController mode;
-        private Camera playerCamera;
         public void Initialize(ZoneRuntimeContext context)
         {
             session=context.Session; mode=context.GameplayMode; glitch=session.GetComponentInChildren<ScreenGlitchController>(true);
-            switch (context.Zone.ZoneId)
-            {
-                case "piso2":
-                    ProjectAudioHooks.SetSceneMusic(AudioCue.MusicExplore, true, new Vector3(.65f, .75f, .45f));
-                    break;
-                case "piso3":
-                    ProjectAudioHooks.SetSceneMusic(AudioCue.MusicTension, true, new Vector3(1f, .25f, .55f));
-                    break;
-                case "nucleo_ia":
-                    ProjectAudioHooks.SetSceneMusic(AudioCue.MusicCore, true);
-                    break;
-                default:
-                    ProjectAudioHooks.SetSceneMusic(AudioCue.MusicExplore, true, new Vector3(.8f, .4f, .65f));
-                    break;
-            }
-            if (ambientAudio!=null && electricalBuzz!=null) { ambientAudio.clip=electricalBuzz; ambientAudio.loop=true; ambientAudio.Play(); }
             if ((context.Zone.ZoneId=="piso3" || context.Zone.ZoneId=="nucleo_ia") && session.State.DiscoverWorldItem("event","corruption_enter_"+context.Zone.ZoneId)) StartCoroutine(ArrivalPulse());
-            if (context.Zone.ZoneId != "entrada" && context.Zone.ZoneId != "nucleo_ia")
-                StartCoroutine(PlayDistantEvent());
             originalColors=new Color[alarmLights.Length]; originalIntensity=new float[alarmLights.Length];
             for(int i=0;i<alarmLights.Length;i++) if (alarmLights[i]!=null) { originalColors[i]=alarmLights[i].color; originalIntensity[i]=alarmLights[i].intensity; }
             session.State.FlagChanged+=Changed;
             if (localPowerFlag!=GameFlagId.None) foreach(var light in powerLights) if (light!=null)
                 SetPower(light,session.State.HasFlag(localPowerFlag) ? 0.42f : 0f);
-            if (firstRobot!=null)
+            controlsEntrancePower = context.Zone.ZoneId == "entrada";
+            if (controlsEntrancePower)
             {
-                bool active=session.State.HasFlag(GameFlagId.FirstThreatActivated);
-                firstRobot.SetOperational(active);
-                if (!session.State.HasFlag(GameFlagId.PowerEntranceRestored)) foreach(var lamp in powerLights) if (lamp!=null) { var f=lamp.GetComponent<GroupLampFlicker2D>(); if (f!=null) f.SetExternalPower(0f); lamp.intensity=0f; }
-                else if (!active) StartCoroutine(PowerSequence());
+                if (session.State.HasFlag(GameFlagId.PowerEntranceRestored))
+                {
+                    StartEntrancePowerSequence();
+                }
+                else
+                {
+                    foreach (var lamp in powerLights)
+                        if (lamp != null) SetPower(lamp, 0f);
+                }
             }
         }
-        private IEnumerator PlayDistantEvent()
-        {
-            float remaining = Random.Range(24f, 52f);
-            while (remaining > 0f)
-            {
-                yield return null;
-                if (mode != null && mode.CurrentMode == GameplayMode.Explore && alarmUntil <= Time.time)
-                    remaining -= Time.deltaTime;
-            }
-            if (playerCamera == null) playerCamera = Camera.main;
-            if (playerCamera == null) yield break;
-            bool metallic = Random.value > .55f;
-            Vector2 offset = new Vector2(Random.value < .5f ? -4.8f : 4.8f, 2.4f);
-            ProjectAudioHooks.EmitAt(metallic ? AudioCue.MetalCreak : AudioCue.DistantImpact,
-                (Vector2)playerCamera.transform.position + offset);
-        }
-
         private void Changed(GameFlagId flag)
         {
-            if (flag==GameFlagId.PowerEntranceRestored && firstRobot!=null && !sequenceRunning) StartCoroutine(PowerSequence());
+            if (flag == GameFlagId.PowerEntranceRestored && controlsEntrancePower) StartEntrancePowerSequence();
             else if (flag==localPowerFlag && localPowerFlag!=GameFlagId.None) StartCoroutine(RestoreSector());
             else if (flag == GameFlagId.FrancisNetworkPhaseComplete)
             {
@@ -106,15 +74,20 @@ namespace EscapeUNIFRANZ.Narrative
         }
         private IEnumerator RestoreSector()
         {
-            Play(powerSound);
+            ProjectAudioHooks.EmitAt(AudioCue.Electricity, transform.position);
             foreach(var light in powerLights) if (light!=null) { SetPower(light,0.42f); yield return new WaitForSeconds(0.25f); }
             glitch?.Pulse(); session.ShowMessage("ENERGÍA OK / RED OK. Los actuadores necesitan validación física.");
         }
+        private void StartEntrancePowerSequence()
+        {
+            if (!sequenceRunning && !session.State.HasFlag(GameFlagId.FirstThreatActivated))
+                StartCoroutine(PowerSequence());
+        }
+
         private IEnumerator PowerSequence()
         {
             sequenceRunning=true;
             while(mode!=null && !mode.AllowsMovement || System.Array.Exists(revealRooms,r=>r!=null && r.isActiveAndEnabled && !r.Initialized)) yield return null;
-            Play(powerSound);
             ProjectAudioHooks.Emit(AudioCue.Electricity);
             foreach(var room in revealRooms) if(room!=null && room.isActiveAndEnabled) room.BeginRestorationReading();
             foreach(var light in powerLights) if (light!=null) { SetPower(light,0.42f); yield return new WaitForSeconds(0.25f); }
@@ -123,13 +96,15 @@ namespace EscapeUNIFRANZ.Narrative
             { while(System.Array.Exists(revealRooms,r=>r!=null && r.isActiveAndEnabled && r.SequenceRunning)) yield return null; }
             else yield return new WaitForSeconds(1f);
             glitch?.Pulse(); session.ShowMessage("FRANCIS: Actividad humana detectada. Permanece donde estás.");
-            session.State.SetFlag(GameFlagId.FirstThreatActivated); firstRobot.SetOperational(true,false,3f);
-            firstEncounter?.BeginEncounter(); Play(robotSound); Alarm(false); sequenceRunning=false;
+            // Existing saves, cameras, CCTV and the reader share this progression flag.
+            session.State.SetFlag(GameFlagId.FirstThreatActivated);
+            Alarm(false);
+            sequenceRunning = false;
         }
         public void Alarm(bool activateDog=true)
         {
             if (session==null) return;
-            alarmUntil=Time.time+5f; glitch?.Pulse(true); Play(alarmSound);
+            alarmUntil=Time.time+5f; glitch?.Pulse(true);
             foreach(var room in alarmRooms) if(room!=null) room.EmergencyFor(5f);
             ProjectAudioHooks.Emit(AudioCue.RedAlarm); ProjectAudioHooks.AlertMusic(AudioCue.MusicTension, 5f);
             foreach(var door in alarmDoors) if (door!=null) door.LockForAlarm(5f);
@@ -153,6 +128,5 @@ namespace EscapeUNIFRANZ.Narrative
             session.GetComponentInChildren<EscapeUNIFRANZ.Player.PlayerVisionController>(true)?.InterfereFor(.2f);
             if(monitor!=null) monitor.color=new Color(.12f,.15f,.17f);
         }
-        private void Play(AudioClip sound) { if (optionalAudio!=null && sound!=null) optionalAudio.PlayOneShot(sound); }
     }
 }

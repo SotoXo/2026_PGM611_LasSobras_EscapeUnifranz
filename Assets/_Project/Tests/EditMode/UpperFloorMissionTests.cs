@@ -50,10 +50,10 @@ namespace EscapeUNIFRANZ.Tests.EditMode
                 using(var inspection=SceneInspection.Open("Assets/_Project/Scenes/Zones/Z08_Piso3Aulas.unity"))
                 {
                     var zone=inspection.Scene.GetRootGameObjects().SelectMany(o=>o.GetComponentsInChildren<ZoneContext>()).Single();var actor=zone.GetComponentsInChildren<UpperFloorActor>().Single(a=>a.role==UpperActorRole.Rescue);
-                    actor.Initialize(new ZoneRuntimeContext(session,null,mode,zone));var update=typeof(UpperFloorActor).GetMethod("Update",BindingFlags.Instance|BindingFlags.NonPublic);
+                    actor.Initialize(new ZoneRuntimeContext(session,null,mode,zone));var update=typeof(UpperFloorActor).GetMethod("Update",BindingFlags.Instance|BindingFlags.NonPublic);var untie=actor.GetComponent<UntieRescueInteractable>();untie.BindSession(session);
                     Assert.That(zone.GetComponentsInChildren<CrabHealthBar>().Length,Is.EqualTo(2));update.Invoke(actor,null);Assert.That(actor.Released,Is.False);
-                    actor.rescueTargets[0].ReceiveMineHit();update.Invoke(actor,null);Assert.That(actor.Released,Is.False);
-                    actor.rescueTargets[1].ReceiveMineHit();update.Invoke(actor,null);Assert.That(actor.Released,Is.True);Assert.That(session.State.IsWorldItemDiscovered("story","piso3_rescued"),Is.True);
+                    untie.Interact();Assert.That(actor.Released,Is.False);actor.rescueTargets[0].ReceiveMineHit();update.Invoke(actor,null);untie.Interact();Assert.That(actor.Released,Is.False);
+                    actor.rescueTargets[1].ReceiveMineHit();update.Invoke(actor,null);Assert.That(actor.Released,Is.False,"Defeating the crabs must not automatically untie the person.");Assert.That(actor.CanUntie,Is.True);untie.Interact();Assert.That(actor.Released,Is.True);Assert.That(session.State.IsWorldItemDiscovered("story","piso3_persona_desatada"),Is.True);
                 }
             }
             finally{Object.DestroyImmediate(root);}
@@ -69,6 +69,7 @@ namespace EscapeUNIFRANZ.Tests.EditMode
                 {
                     var zone=inspection.Scene.GetRootGameObjects().SelectMany(o=>o.GetComponentsInChildren<ZoneContext>()).Single();var fox=zone.GetComponentsInChildren<UpperFloorActor>().Single(a=>a.role==UpperActorRole.Fox);var context=new ZoneRuntimeContext(session,flow,mode,zone);
                     body.position=(Vector2)fox.transform.position+Vector2.right*1.5f;fox.Initialize(context);Assert.That(fox.visual.enabled,Is.False);Assert.That(fox.HasNearbyEnemy(),Is.False);Physics2D.SyncTransforms();
+                    var wall=new GameObject("FoxTestWall").AddComponent<BoxCollider2D>();wall.transform.position=fox.transform.position+Vector3.right*.75f;wall.size=new Vector2(.1f,2);Physics2D.SyncTransforms();
                     typeof(UpperFloorActor).GetMethod("Update",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(fox,null);Assert.That(fox.visual.enabled,Is.False,"The fox must not spend its one appearance through a wall.");
                     body.position=fox.transform.position;Physics2D.SyncTransforms();
                     typeof(UpperFloorActor).GetMethod("Update",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(fox,null);Assert.That(fox.visual.enabled,Is.True);Assert.That(session.State.IsWorldItemDiscovered("story","piso5_fox_once"),Is.True);
@@ -89,7 +90,7 @@ namespace EscapeUNIFRANZ.Tests.EditMode
                     var camera=zone.GetComponentsInChildren<SecurityCamera2D>().First();target.transform.position=robots[1].transform.position+Vector3.up;
                     var nearest=SecurityCamera2D.NearestRobot(robots,target.transform.position);camera.Initialize(new ZoneRuntimeContext(session,null,mode,zone));
                     typeof(SecurityCamera2D).GetMethod("Detected",BindingFlags.NonPublic|BindingFlags.Instance).Invoke(camera,new object[]{target.transform});
-                    Assert.That(nearest.State,Is.EqualTo(MobileThreatState.Search));Assert.That(camera.fieldLight.color.r,Is.GreaterThan(camera.fieldLight.color.g));
+                    Assert.That(nearest.State,Is.EqualTo(MobileThreatState.Chase));Assert.That(camera.fieldLight.color.r,Is.GreaterThan(camera.fieldLight.color.g));
                 }
             }
             finally{Object.DestroyImmediate(root);Object.DestroyImmediate(target);}

@@ -64,6 +64,12 @@ namespace EscapeUNIFRANZ.UI
             ArtButton("pausa", "escape", new Vector2(-440, -95), 136, true);
             TextButton("ESCÁNER", "tab", new Vector2(-185, 180));
             mapButton = TextButton("MAPA", "m", new Vector2(0, 180));
+            var mapLabel = mapButton.GetComponentInChildren<TMP_Text>();
+            mapLabel.color = EvacuationMapPalette.Ink;
+            mapLabel.rectTransform.offsetMin = new Vector2(34, 0);
+            var mapIcon = EvacuationStyle.Icon(mapButton.transform, MapSymbol.Map);
+            mapIcon.color = EvacuationMapPalette.Accent;
+            EvacuationStyle.Place(mapIcon.rectTransform, new Vector2(0, .5f), new Vector2(15, 0), new Vector2(32, 32));
             TextButton("DIARIO", "j", new Vector2(185, 180));
             tossButton = TextButton("LANZAR", "g", new Vector2(185, 278));
             controls.SetActive(false);
@@ -84,7 +90,7 @@ namespace EscapeUNIFRANZ.UI
         private void Update()
         {
             bool visible = flow != null && flow.ShowsGameplayHud &&
-                mode != null && mode.AllowsGameplay;
+                mode != null && mode.AllowsPlayerInput;
             if (controls.activeSelf != visible) controls.SetActive(visible);
             if (visible)
             {
@@ -168,8 +174,10 @@ namespace EscapeUNIFRANZ.UI
             var rect = ControlRect(label, new Vector2(0.5f, 0f), position, new Vector2(166, 80));
             var image = rect.gameObject.AddComponent<Image>();
             image.color = new Color(0.14f, 0.025f, 0.04f, 0.85f);
+            bool map = key == "m";
+            if (map) EvacuationStyle.Frame(image, EvacuationMapPalette.Frame);
             var button = rect.gameObject.AddComponent<MobileControlButton>();
-            button.Configure(image, null, key);
+            button.Configure(image, null, key, map ? EvacuationMapPalette.Accent : null);
             CreateLabel(rect, label, 27);
             return button;
         }

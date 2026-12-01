@@ -27,30 +27,52 @@ namespace EscapeUNIFRANZ.Narrative
         private float previousTimeScale;
         private GameplayMode modalMode;
         private void Awake() { ItemData.Register(itemCatalog); }
-        private void OnEnable() { session.StateChanged+=Bind; mode.ModeChanged+=OnModeChanged; }
+        private SceneFlowController elevatorFlow;
+        private void OnEnable()
+        {
+            session.StateChanged += Bind;
+            mode.ModeChanged += OnModeChanged;
+            elevatorFlow = session.GetComponent<SceneFlowController>();
+            if (elevatorFlow != null) elevatorFlow.ElevatorJourneyChanged += view.ShowElevatorJourney;
+        }
         private void Start() { view.Bind(this); Bind(session.State); }
         private void Update()
         {
             if (modalOpen && Keyboard.current?.escapeKey.wasPressedThisFrame==true) HandleClose();
             else if (!modalOpen && Keyboard.current!=null)
-            { if (Keyboard.current.jKey.wasPressedThisFrame) ShowJournal(); else if (Keyboard.current.iKey.wasPressedThisFrame) ShowInventory(); else if (mode.AllowsInteraction && Keyboard.current.fKey.wasPressedThisFrame) ToggleFlashlight(); }
+            { if (Keyboard.current.jKey.wasPressedThisFrame) ShowJournal(); else if (Keyboard.current.iKey.wasPressedThisFrame) ShowInventory(); else if (mode.AllowsPlayerInput && Keyboard.current.fKey.wasPressedThisFrame) ToggleFlashlight(); }
             if(inventoryExplanationUntil>0 && Time.unscaledTime>inventoryExplanationUntil) { inventoryExplanationUntil=0; if(modalOpen && modalMode==GameplayMode.Inventory && !examiningItem) view.Feedback("Examina o selecciona el objeto. Esc para cerrar.",false); }
             if (pickupLabel!=null && Time.unscaledTime>pickupToastUntil) { pickupLabel.gameObject.SetActive(false); if (pickupIcon!=null) pickupIcon.gameObject.SetActive(false); }
         }
         private void OnDisable()
         {
             session.StateChanged-=Bind; mode.ModeChanged-=OnModeChanged;
-            if (state!=null) state.InventoryChanged-=ApplyEquipment;
+            if (elevatorFlow != null) elevatorFlow.ElevatorJourneyChanged -= view.ShowElevatorJourney;
+            if (state != null)
+            {
+                state.InventoryChanged -= ApplyEquipment;
+                state.FlagChanged -= ApplyElevatorPermissions;
+            }
             if (modalOpen) Close();
         }
         private void Bind(GameState next)
         {
             if (modalOpen) Close();
-            if (state!=null) state.InventoryChanged-=ApplyEquipment;
+            if (state != null)
+            {
+                state.InventoryChanged -= ApplyEquipment;
+                state.FlagChanged -= ApplyElevatorPermissions;
+            }
             state=next;
-            if (state!=null) state.InventoryChanged+=ApplyEquipment;
+            if (state != null)
+            {
+                state.InventoryChanged += ApplyEquipment;
+                state.FlagChanged += ApplyElevatorPermissions;
+            }
             ApplyEquipment();
         }
+        private void ApplyElevatorPermissions(GameFlagId _) => view.RefreshElevatorSelector();
+
         private void ApplyEquipment()
         {
             bool hasFlashlight = state?.HasItem("flashlight") == true;
@@ -69,7 +91,7 @@ namespace EscapeUNIFRANZ.Narrative
         }
         private bool Open(GameplayMode next)
         {
-            if (modalOpen || (!mode.AllowsInteraction && mode.CurrentMode!=GameplayMode.Pause)) return false;
+            if (modalOpen || (!mode.AllowsPlayerInput && mode.CurrentMode!=GameplayMode.Pause)) return false;
             previousTimeScale=Time.timeScale; previousCursor=Cursor.visible; previousLock=Cursor.lockState;
             journalReading=false; reviewingPuzzleHint=false; examiningItem=false; returnMode=mode.CurrentMode; modalMode=next; modalOpen=true;
             mode.SetMode(next); Time.timeScale=0f; Cursor.lockState=CursorLockMode.None; Cursor.visible=true; return true;
@@ -96,6 +118,7 @@ namespace EscapeUNIFRANZ.Narrative
             if (!PuzzleModel.Validate(owner.puzzle,out string error)) { Debug.LogError(error,owner); return; }
             if (!Open(GameplayMode.Puzzle)) return;
             activePuzzle=owner; model=new PuzzleModel(owner.puzzle); selectedPort=null;
+            ProjectAudioHooks.Emit(AudioCue.PuzzleStart);
             view.ShowPuzzle(owner.puzzle);
         }
         private System.Action elevatorMenuClosed;
@@ -103,36 +126,24 @@ namespace EscapeUNIFRANZ.Narrative
         {
             if(!Open(GameplayMode.Dialogue))return false;
             elevatorMenuClosed=owner.CancelFloorSelection;
-            int count=World.ZoneExitInteractable.ElevatorZones.Length;
-            var labels=new string[count+1];
-            for(int i=0;i<count;i++)labels[i]=World.ZoneExitInteractable.ElevatorLabels[i]+(i==owner.CurrentElevatorFloor?" (piso actual)":"");
-            labels[count]="Salir del selector";
-            view.Options("ASCENSOR · SELECCIONAR PISO","Elige tu destino. Las puertas se cerrarán después de confirmar.",labels,index=>
+            view.ShowElevatorFloorSelector(owner, index =>
             {
-                elevatorMenuClosed=null;Close();
-                if(index==count)owner.CancelFloorSelection();else owner.SelectElevatorFloor(index);
+                elevatorMenuClosed = null;
+                Close();
+                owner.SelectElevatorFloor(index);
             });
             return true;
         }
 
         public void ShowElevatorInteraction(World.ZoneExitInteractable owner, ElevatorCircuit circuit, bool hasPiece)
         {
-            if (!Open(GameplayMode.Puzzle)) return;
-            bool repaired = circuit == null;
-            view.Options("ASCENSOR", repaired ? "El ascensor está listo. Entra hasta el fondo de la cabina para elegir un piso." :
-                "El panel de control necesita reparación.", new[] { "Interactuar con el ascensor", "Volver" }, choice =>
+            if (circuit == null || !Open(GameplayMode.Puzzle)) return;
+            ProjectAudioHooks.Emit(AudioCue.PuzzleStart);
+            view.ShowElevatorCircuit(owner.elevatorPanel, owner.elevatorTiles, circuit, hasPiece, () =>
             {
-                if (choice != 0) { Close(); return; }
-                if (repaired)
-                {
-                    Close();
-                    owner.UseRepairedElevator();
-                    return;
-                }
-                view.ShowElevatorCircuit(owner.elevatorPanel, owner.elevatorTiles, circuit, hasPiece, () =>
-                {
-                    if (owner.CompleteElevatorCircuit()) Close();
-                });
+                if (!owner.CompleteElevatorCircuit()) return;
+                Close();
+                owner.UseRepairedElevator();
             });
         }
         public void SelectPort(string id)
@@ -141,24 +152,27 @@ namespace EscapeUNIFRANZ.Narrative
             PuzzleSubmission result;
             if (activePuzzle.puzzle.IsConnectionPuzzle)
             {
-                if (selectedPort==null) { selectedPort=id; view.SelectPort(id); return; }
-                if (selectedPort==id) { selectedPort=null; view.SelectPort(null); return; }
+                if (selectedPort==null) { ProjectAudioHooks.Emit(AudioCue.OptionChange); selectedPort=id; view.SelectPort(id); return; }
+                if (selectedPort==id) { ProjectAudioHooks.Emit(AudioCue.MenuCancel); selectedPort=null; view.SelectPort(null); return; }
                 result=model.Connect(selectedPort,id); selectedPort=null; view.SelectPort(null);
                 view.RenderConnections(model.Connected);
             }
             else result=model.Command(id);
             if (!activePuzzle.puzzle.IsConnectionPuzzle) view.RenderCommandProgress(model.CompletedCommands);
-            ProjectAudioHooks.Emit(activePuzzle.puzzle.IsConnectionPuzzle ? (result==PuzzleSubmission.Rejected ? AudioCue.CableError : AudioCue.CableConnect) : AudioCue.Switch);
-            if (result==PuzzleSubmission.Rejected)
-            { ProjectAudioHooks.Emit(AudioCue.TerminalError); view.Feedback("No coincide. Revisa la pista. Progreso válido: "+model.Progress+" / "+model.Total,true); Play(incorrectSound); return; }
+            if (result == PuzzleSubmission.Rejected)
+            {
+                ProjectAudioHooks.Emit(activePuzzle.puzzle.IsConnectionPuzzle ? AudioCue.CableError : AudioCue.TerminalError);
+                view.Feedback("No coincide. Revisa la pista. Progreso válido: "+model.Progress+" / "+model.Total,true);
+                return;
+            }
+            if (result == PuzzleSubmission.Accepted) ProjectAudioHooks.Emit(AudioCue.CableConnect);
             view.Feedback("Validado "+model.Progress+" / "+model.Total,false);
-            if (result==PuzzleSubmission.Accepted) Play(correctSound);
             if (result==PuzzleSubmission.Completed)
             {
                 var owner=activePuzzle;
                 if (!owner.Complete())
                 { if (modalOpen) { ResetPuzzle(); view.Feedback("El dispositivo no acepta cambios en este estado.",true); } return; }
-                ProjectAudioHooks.Emit(AudioCue.PuzzleSolved); Play(correctSound); if (modalOpen) Close();
+                ProjectAudioHooks.Emit(AudioCue.PuzzleSolved); if (modalOpen) Close();
             }
         }
         public void ResetPuzzle()
@@ -185,8 +199,10 @@ namespace EscapeUNIFRANZ.Narrative
         {
             if (!modalOpen || next==modalMode) return;
             modalOpen=false; activePuzzle=null; model=null; view.Hide();
-            if (mode.AllowsMovement) { Time.timeScale=previousTimeScale; Cursor.visible=previousCursor; Cursor.lockState=previousLock; }
+            var closed = elevatorMenuClosed;
+            elevatorMenuClosed = null;
+            if (mode.AllowsMovement || closed != null) { Time.timeScale=previousTimeScale; Cursor.visible=previousCursor; Cursor.lockState=previousLock; }
+            closed?.Invoke();
         }
-        private void Play(AudioClip clip) { if (audioSource!=null && clip!=null) audioSource.PlayOneShot(clip); }
     }
 }

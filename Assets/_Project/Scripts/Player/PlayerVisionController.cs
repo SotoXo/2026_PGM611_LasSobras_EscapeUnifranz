@@ -1,3 +1,5 @@
+using EscapeUNIFRANZ.Hazards;
+using EscapeUNIFRANZ.World;
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 using System.Collections.Generic;
@@ -6,7 +8,7 @@ namespace EscapeUNIFRANZ.Player
 {
     /// <summary>
     /// Keeps a soft near light and a shadow-aware forward light aligned with the
-    /// player's last valid visual direction. It has no encounter-specific logic.
+    /// player's last valid visual direction and exposes the direct beam to gameplay.
     /// </summary>
     [DefaultExecutionOrder(-100)]
     [DisallowMultipleComponent]
@@ -19,6 +21,7 @@ namespace EscapeUNIFRANZ.Player
 
         [Header("Immediate visibility")]
         [SerializeField, Min(0.1f)] private float immediateRadius = 1.1f;
+        [SerializeField, Min(0.1f)] private float flashlightPeripheralRadius = 2.2f;
         [SerializeField, Min(0f)] private float immediateIntensity = 0.38f;
         [SerializeField, Range(0f, 1f)] private float immediateFalloff = 0.72f;
 
@@ -46,18 +49,45 @@ namespace EscapeUNIFRANZ.Player
                 DirectionVector(CurrentDirection), range, 80f);
         public bool IlluminatesPoint(Vector2 point, Transform target = null)
         {
-            if (!FlashlightActive) return false;
-            Vector2 origin = forwardLight != null ? forwardLight.transform.position : transform.position;
-            return EscapeUNIFRANZ.Hazards.DetectionSensor2D.IsInField(origin, point,
-                DirectionVector(CurrentDirection), forwardRange, forwardAngle) &&
-                EscapeUNIFRANZ.Hazards.DetectionSensor2D.HasLineOfSight(origin, point, ~0, transform, target, emitterHits);
+            if (!FlashlightActive || forwardLight == null || !forwardLight.isActiveAndEnabled || forwardLight.intensity <= 0f)
+                return false;
+            Transform emitter = forwardLight.transform;
+            Vector2 origin = emitter.position;
+            return DetectionSensor2D.IsInField(origin, point, emitter.up,
+                forwardLight.pointLightOuterRadius, forwardLight.pointLightOuterAngle) &&
+                DetectionSensor2D.HasLineOfSight(origin, point, ~0, transform, target, emitterHits);
         }
+        internal bool RevealsCart(Vector2 point, Transform target)
+        {
+            if (!FlashlightActive) return false;
+
+            if (immediateLight != null && immediateLight.isActiveAndEnabled && immediateLight.intensity > 0f)
+            {
+                Vector2 origin = immediateLight.transform.position;
+                float radius = immediateLight.pointLightOuterRadius;
+                if ((point - origin).sqrMagnitude <= radius * radius &&
+                    RoomLightingController.AllowsPeripheralVisibility(transform.position, point) &&
+                    DetectionSensor2D.HasLineOfSight(origin, point, ~0, transform, target, emitterHits))
+                    return true;
+            }
+
+            return IlluminatesPoint(point, target);
+        }
+
         private readonly List<RaycastHit2D> emitterHits=new List<RaycastHit2D>();
         public void SetFlashlightEquipped(bool equipped) { SetFlashlightState(equipped,equipped); }
-        public void SetFlashlightState(bool owned,bool on) { flashlightEquipped=owned; flashlightOn=on; ApplyLightSettings(); }
+        public void SetFlashlightState(bool owned, bool on)
+        {
+            flashlightEquipped = owned;
+            flashlightOn = on;
+            if (forwardLight == null || immediateLight == null) ApplyLightConfiguration();
+            else ApplyLightSettings();
+        }
         public void InterfereFor(float seconds)
         {
             if (EscapeUNIFRANZ.Core.GameOptions.ReduceFlashes) return;
+            if (FlashlightActive && seconds > 0f && interferenceUntil <= Time.time)
+                EscapeUNIFRANZ.Narrative.ProjectAudioHooks.Emit(EscapeUNIFRANZ.Narrative.AudioCue.ElectricBuzz);
             interferenceUntil = Time.time + Mathf.Clamp(seconds, 0f, 0.2f);
             ApplyLightSettings();
         }
@@ -87,6 +117,14 @@ namespace EscapeUNIFRANZ.Player
 
         private void LateUpdate()
         {
+            UpdateEmitters();
+            MiniAutoController.UpdateFlashlightVisibility(this);
+        }
+
+        private void OnDisable() => MiniAutoController.UpdateFlashlightVisibility(null);
+
+        private void UpdateEmitters()
+        {
             bool beam = FlashlightActive;
             if (forwardLight != null && forwardLight.enabled != beam) ApplyLightSettings();
             Vector3 origin = transform.position;
@@ -104,6 +142,7 @@ namespace EscapeUNIFRANZ.Player
         private void OnValidate()
         {
             immediateRadius = Mathf.Max(0.1f, immediateRadius);
+            flashlightPeripheralRadius = Mathf.Max(0.1f, flashlightPeripheralRadius);
             forwardRange = Mathf.Max(0.5f, forwardRange);
             forwardAngle = Mathf.Clamp(forwardAngle, 1f, 179f);
             innerAngle = Mathf.Clamp(innerAngle, 0f, forwardAngle);
@@ -172,7 +211,7 @@ namespace EscapeUNIFRANZ.Player
         {
             ConfigurePointLight(
                 immediateLight,
-                immediateRadius,
+                FlashlightActive ? Mathf.Max(immediateRadius, flashlightPeripheralRadius) : immediateRadius,
                 360f,
                 360f,
                 immediateIntensity,

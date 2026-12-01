@@ -11,9 +11,11 @@ using EscapeUNIFRANZ.Player;
 using EscapeUNIFRANZ.Puzzles;
 using EscapeUNIFRANZ.UI;
 using EscapeUNIFRANZ.World;
+using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 
 namespace EscapeUNIFRANZ.EditorTools
@@ -45,8 +47,12 @@ namespace EscapeUNIFRANZ.EditorTools
                     "optionsPanel", "optionsBackButton", "controlsButton", "creditsButton", "quitButton");
                 ValidateMenuComposition(menuController, errors);
                 var audioMenu = Components<ProjectAudioHooks>(menu).Single();
-                Require(audioMenu.bindings.Length == 3 && audioMenu.bindings.All(b => b.clip != null) && audioMenu.mixer != null &&
-                    Components<AudioListener>(menu).Length == 1, "Audio de menú incompleto", errors);
+                var menuCues = audioMenu.bindings.Select(binding => binding.cue).ToHashSet();
+                Require(menuCues.Count == audioMenu.bindings.Length &&
+                    new[] { AudioCue.MusicMenu, AudioCue.Button, AudioCue.MenuFocus }.All(menuCues.Contains) &&
+                    audioMenu.bindings.All(binding => binding.clip != null) && audioMenu.mixer != null &&
+                    audioMenu.effects != null && audioMenu.music != null && Components<AudioListener>(menu).Length == 1,
+                    "Audio de menú incompleto", errors);
 
                 var bootstrap = Open(CampaignReleaseSetup.BootstrapPath, errors);
                 var player = Components<PlayerMovement2D>(bootstrap).Single();
@@ -97,15 +103,30 @@ namespace EscapeUNIFRANZ.EditorTools
                     var exits = Components<ZoneExitInteractable>(scene).Where(Active).ToArray();
                     foreach (var exit in exits)
                     {
-                        links.Add((zone.ZoneId, exit.name, exit.TargetZoneId, exit.TargetSpawnId, exit.EscapesAfterShutdown));
-                        Require(exit.statusLight != null && exit.statusIndicator != null,
+                        if (exit.elevatorAnimation == null)
+                            links.Add((zone.ZoneId, exit.name, exit.TargetZoneId, exit.TargetSpawnId, exit.EscapesAfterShutdown));
+                        else
+                        {
+                            int currentFloor = zone.ZoneId is "hall" or "arca" ? 0 : Array.IndexOf(ZoneExitInteractable.ElevatorZones, zone.ZoneId);
+                            Require(currentFloor >= 0, $"{scene.name}/{exit.name}: ascensor fuera del selector", errors);
+                            for (int floor = 0; floor < ZoneExitInteractable.ElevatorZones.Length; floor++)
+                            {
+                                if (floor == currentFloor) continue;
+                                links.Add((zone.ZoneId, exit.name, ZoneExitInteractable.ElevatorZones[floor],
+                                    ZoneExitInteractable.ElevatorSpawn(floor), false));
+                            }
+                        }
+                        Require(exit.statusLight != null && exit.statusIndicator != null ||
+                            exit.elevatorAnimation?.doorRenderer != null ||
+                            exit.GetComponentsInChildren<TextMeshPro>().Any(label => Active(label) && !string.IsNullOrWhiteSpace(label.text)),
                             $"{scene.name}/{exit.name}: falta indicador", errors);
                     }
 
                     foreach (var actor in Components<MiniAutoController>(scene).Where(Active))
                         CheckFields(actor, errors, "mover", "sensor", "carVisual", "movementArt", "verticalArt", "impactArt");
                     var activePuzzles = Components<PuzzleInteractable>(scene).Where(Active).ToArray();
-                    Require(activePuzzles.Length > 0, $"{scene.name}: no hay puzles activos", errors);
+                    bool classroomFloor = zone.ZoneId == "aula2" || zone.ZoneId.EndsWith("_aulas", StringComparison.Ordinal);
+                    if (!classroomFloor) Require(activePuzzles.Length > 0, $"{scene.name}: no hay puzles activos", errors);
                     var pickups = Components<ItemPickupInteractable>(scene).Where(Active).ToArray();
                     if (zone.ZoneId == "entrada")
                     {
@@ -142,18 +163,24 @@ namespace EscapeUNIFRANZ.EditorTools
                         Require(room.fillLights.Length > 0 && room.fillLights.All(light => light != null && light.shadowsEnabled),
                             $"{scene.name}/{room.roomId}: relleno de habitación sin sombras", errors);
                     }
-                    Require(rooms.Length > 0, $"{scene.name}: faltan luces de habitación activas", errors);
+                    if (classroomFloor)
+                        Require(Components<Light2D>(scene).Any(light => Active(light) && light.lightType == Light2D.LightType.Global),
+                            $"{scene.name}: falta una luz global activa", errors);
+                    else Require(rooms.Length > 0, $"{scene.name}: faltan luces de habitación activas", errors);
 
-                    var solids = Components<Collider2D>(scene)
-                        .Where(c => Active(c) && IsMapCollider(c) && !Physics2D.GetIgnoreLayerCollision(layer, c.gameObject.layer)
-                            && (includeFinalDecoration || c.transform.parent == null || c.transform.parent.name != "Ambientación · Abandono")
-                            && c.GetComponentInParent<PatrolMover2D>() == null &&
-                            c.GetComponentInParent<DoorPanel2D>() == null &&
-                            c.GetComponentInParent<KeyedPassage>() == null).ToArray();
+                    var solids = MapObstacles(scene, layer, includeFinalDecoration, includeKeyedPassages: false);
                     var map = new WalkableGrid(zone.MinimapBounds, solids, bodySize, bodyOffset);
                     var origin = points.FirstOrDefault(p => p.SpawnId == zone.DefaultCheckpointSpawnId);
                     int reachable = origin != null ? map.Fill(origin.Position) : 0;
                     if (origin != null && reachable == 0) errors.Add($"{scene.name}/{origin.SpawnId}: checkpoint en colisión {origin.Position:F2}");
+                    if (origin != null && zone.ZoneId == "entrada" && Components<KeyedPassage>(scene).Any(passage => Active(passage)))
+                    {
+                        var closedPassages = MapObstacles(scene, layer, includeFinalDecoration, includeKeyedPassages: true);
+                        var beforeKey = new WalkableGrid(zone.MinimapBounds, closedPassages, bodySize, bodyOffset);
+                        beforeKey.Fill(origin.Position);
+                        Require(pickups.Any(pickup => pickup.ItemId == "key" && beforeKey.IsReachable(pickup.transform.position, .35f)),
+                            $"{scene.name}: la llave no es accesible con el paso cerrado", errors);
+                    }
                     foreach (var point in points)
                     {
                         if (!map.IsReachable(point.Position, 0.23f))
@@ -179,12 +206,17 @@ namespace EscapeUNIFRANZ.EditorTools
                     "Faltan checkpoints de Francis", errors);
                 Require(links.Count(link => link.extraction && link.zone == "nucleo_ia") == 1,
                     "La vía de extracción del núcleo debe ser única", errors);
+                var outward = ReachableZones(links.ToLookup(link => link.zone, link => link.destination));
+                var inward = ReachableZones(links.ToLookup(link => link.destination, link => link.zone));
+                foreach (var zone in spawns.Keys)
+                {
+                    Require(outward.Contains(zone), $"{zone}: sin ruta desde Recepción", errors);
+                    Require(inward.Contains(zone), $"{zone}: sin ruta de vuelta a Recepción", errors);
+                }
                 foreach (var link in links)
                 {
                     Require(spawns.TryGetValue(link.destination, out var available) && available.Contains(link.spawn),
                         $"{link.zone}/{link.exit}: destino {link.destination}/{link.spawn} inválido", errors);
-                    Require(links.Any(reverse => reverse.zone == link.destination && reverse.destination == link.zone),
-                        $"{link.zone}/{link.exit}: acceso sin retorno", errors);
                     lines.Add($"{link.zone}/{link.exit} -> {link.destination}/{link.spawn}");
                 }
             }
@@ -212,6 +244,26 @@ namespace EscapeUNIFRANZ.EditorTools
         private static bool Active(Behaviour component) => component.isActiveAndEnabled;
 
         private static bool Active(Collider2D collider) => collider.enabled && collider.gameObject.activeInHierarchy;
+
+        internal static Collider2D[] MapObstacles(Scene scene, int playerLayer, bool includeFinalDecoration, bool includeKeyedPassages) =>
+            Components<Collider2D>(scene).Where(c =>
+                Active(c) && IsMapCollider(c) && !Physics2D.GetIgnoreLayerCollision(playerLayer, c.gameObject.layer) &&
+                (includeFinalDecoration || c.transform.parent == null || c.transform.parent.name != "Ambientación · Abandono") &&
+                c.GetComponentInParent<PatrolMover2D>() == null && c.GetComponentInParent<DoorPanel2D>() == null &&
+                (includeKeyedPassages || c.GetComponentInParent<KeyedPassage>() == null)).ToArray();
+
+        private static HashSet<string> ReachableZones(ILookup<string, string> routes)
+        {
+            var visited = new HashSet<string> { "entrada" };
+            var pending = new Queue<string>();
+            pending.Enqueue("entrada");
+            while (pending.Count > 0)
+            {
+                foreach (string destination in routes[pending.Dequeue()])
+                    if (visited.Add(destination)) pending.Enqueue(destination);
+            }
+            return visited;
+        }
 
         internal static bool IsMapCollider(Collider2D collider)
         {

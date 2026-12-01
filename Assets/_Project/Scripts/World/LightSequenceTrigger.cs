@@ -28,8 +28,8 @@ namespace EscapeUNIFRANZ.World
         {
             room?.BlackoutThenRecover(blackoutSeconds);
             var original=new float[lights.Length]; var flickers=new GroupLampFlicker2D[lights.Length]; var active=new bool[lights.Length];
-            if (optionalAudio!=null && optionalAudio.clip!=null) optionalAudio.Play();
-            EscapeUNIFRANZ.Narrative.ProjectAudioHooks.Emit(EscapeUNIFRANZ.Narrative.AudioCue.Blackout);
+            if (room == null)
+                EscapeUNIFRANZ.Narrative.ProjectAudioHooks.EmitAt(EscapeUNIFRANZ.Narrative.AudioCue.Blackout, transform.position);
             for(int i=0;i<lights.Length;i++)
             {
                 if (lights[i]==null) continue;

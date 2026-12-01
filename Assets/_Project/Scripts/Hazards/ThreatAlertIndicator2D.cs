@@ -127,6 +127,7 @@ namespace EscapeUNIFRANZ.Hazards
             if (renderer != null)
             {
                 renderer.sortingOrder = 100;
+                GetComponentInParent<MiniAutoController>()?.RegisterVisual(renderer);
             }
         }
     }

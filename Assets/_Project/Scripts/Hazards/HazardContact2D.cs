@@ -85,8 +85,16 @@ namespace EscapeUNIFRANZ.Hazards
                     armed = false;
                 if (lifeLost)
                 {
-                    GetComponentInParent<MiniAutoController>()?.PlayImpact();
-                    EscapeUNIFRANZ.Narrative.ProjectAudioHooks.EmitAt(EscapeUNIFRANZ.Narrative.AudioCue.RobotAlert, transform.position);
+                    var cart = GetComponentInParent<MiniAutoController>();
+                    if (cart != null)
+                    {
+                        cart.PlayImpact();
+                        EscapeUNIFRANZ.Narrative.ProjectAudioHooks.EmitAt(
+                            EscapeUNIFRANZ.Narrative.AudioCue.RobotCollision, transform.position);
+                    }
+                    else
+                        EscapeUNIFRANZ.Narrative.ProjectAudioHooks.EmitAt(
+                            EscapeUNIFRANZ.Narrative.AudioCue.RobotAlert, transform.position);
                 }
             }
         }

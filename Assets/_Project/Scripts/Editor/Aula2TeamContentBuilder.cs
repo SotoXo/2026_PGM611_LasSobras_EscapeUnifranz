@@ -40,7 +40,7 @@ namespace EscapeUNIFRANZ.EditorTools
                 var hitbox=attack.AddComponent<BoxCollider2D>();hitbox.isTrigger=true;hitbox.size=new Vector2(.44f,.34f);hitbox.offset=new Vector2(0,.12f);
                 var contact=attack.AddComponent<HazardContact2D>();var damage=new SerializedObject(contact);
                 damage.FindProperty("encounter").objectReferenceValue=encounter;
-                damage.FindProperty("defeatReason").stringValue="Te alcanzó el robot "+styles[i]+". Lanza latas con G para aturdirlo; tres impactos lo desactivan.";
+                damage.FindProperty("defeatReason").stringValue="Te alcanzó el robot. Lanza latas con G para aturdirlo; tres impactos lo desactivan.";
                 damage.ApplyModifiedPropertiesWithoutUndo();
                 var mover=obj.AddComponent<PatrolMover2D>();var movement=new SerializedObject(mover);
                 movement.FindProperty("path").objectReferenceValue=path;movement.FindProperty("patrolSpeed").floatValue=.65f+i*.1f;movement.ApplyModifiedPropertiesWithoutUndo();
@@ -61,10 +61,8 @@ namespace EscapeUNIFRANZ.EditorTools
                 if(existing==null)AssetDatabase.CreateAsset(sprite,asset);
                 else{EditorUtility.CopySerialized(sprite,existing);UnityEngine.Object.DestroyImmediate(sprite);sprite=existing;}
                 visual.sprite=sprite;
-                var marker=obj.AddComponent<MinimapTrackable2D>();marker.displayName="Robot de Limber · "+styles[i];
-                var label=new GameObject("Nombre");label.transform.SetParent(obj.transform,false);label.transform.localPosition=Vector3.up*.8f;
-                var text=label.AddComponent<TextMeshPro>();text.text="Limber · "+styles[i];text.fontSize=1.5f;text.alignment=TextAlignmentOptions.Center;text.rectTransform.sizeDelta=new Vector2(2f,.4f);
-                text.GetComponent<MeshRenderer>().sortingLayerName="Effects";
+                var marker = obj.AddComponent<MinimapTrackable2D>();
+                CampaignReleaseSetup.HideCartMapMarker(marker);
                 var status=new GameObject("Estado");status.transform.SetParent(obj.transform,false);status.transform.localPosition=Vector3.up*1.15f;
                 var statusText=status.AddComponent<TextMeshPro>();statusText.fontSize=2f;statusText.alignment=TextAlignmentOptions.Center;statusText.rectTransform.sizeDelta=new Vector2(1f,.4f);
                 statusText.GetComponent<MeshRenderer>().sortingLayerName="Effects";

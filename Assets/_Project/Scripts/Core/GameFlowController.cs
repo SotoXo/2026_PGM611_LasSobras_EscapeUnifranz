@@ -1,6 +1,8 @@
 using System.Collections;
+using EscapeUNIFRANZ.Cinematics;
 using EscapeUNIFRANZ.Encounters;
 using EscapeUNIFRANZ.Map;
+using EscapeUNIFRANZ.Narrative;
 using EscapeUNIFRANZ.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -19,6 +21,7 @@ namespace EscapeUNIFRANZ.Core
         [SerializeField] private CampusMapController campusMap;
         [SerializeField] private GameFlowView view;
         [SerializeField] private FadeView fadeView;
+        [SerializeField] private IntroCinematic introCinematicPrefab;
         [SerializeField] private string initialZoneId = "entrada";
         [SerializeField] private string initialSpawnId = "entrada_inicio";
         [SerializeField] private string mainMenuScenePath =
@@ -30,11 +33,13 @@ namespace EscapeUNIFRANZ.Core
         private GameplayMode resumeMode = GameplayMode.Explore;
         private Coroutine outcomeTransition;
         private bool returningToMainMenu;
+        private IntroCinematic introCinematic;
+        private PresentationScreen? lastAudioScreen;
 
         public PresentationScreen CurrentScreen => flow.Current;
         public bool ShowsGameplayHud => flow.ShowsGameplayHud;
         public bool IsTimeFrozen => flow.ShouldFreezeTime;
-        public bool HasMapAccess => session?.State?.HasFlag(GameFlagId.CampusPlanRecovered)==true;
+        public bool HasMapAccess => session?.ActiveZone != null;
         public bool HasCheckpoint => session?.State?.HasCheckpoint == true;
         public bool IsPractice => session?.IsPractice == true;
         public bool CanStartTutorial => sceneFlow?.CanLoadZone(EntranceTutorialController.PracticeZoneId) == true;
@@ -82,6 +87,7 @@ namespace EscapeUNIFRANZ.Core
 
         private void Update()
         {
+            if (campusMap != null && campusMap.OwnsEscape) return;
             if (gameplayMode != null &&
                 (gameplayMode.CurrentMode == GameplayMode.Puzzle || gameplayMode.CurrentMode == GameplayMode.Dialogue || gameplayMode.CurrentMode == GameplayMode.Inventory || gameplayMode.CurrentMode == GameplayMode.Map)) return;
             Keyboard keyboard = Keyboard.current;
@@ -180,12 +186,17 @@ namespace EscapeUNIFRANZ.Core
 
         public void ContinueIntro()
         {
-            if (flow.AdvanceIntro() && flow.Current == PresentationScreen.Intro &&
-                flow.IntroPanelIndex == flow.IntroPanelCount - 1)
-                EscapeUNIFRANZ.Narrative.ProjectAudioHooks.Emit(EscapeUNIFRANZ.Narrative.AudioCue.FrancisBroadcast);
+            if (flow.AdvanceIntro() && flow.Current == PresentationScreen.Intro)
+                IntroAudioTrack.LegacyPanel(flow.IntroPanelIndex);
         }
 
-        public void SkipIntro() => flow.SkipIntro();
+        public void SkipIntro()
+        {
+            if (introCinematic != null) introCinematic.RequestSkip();
+            else flow.SkipIntro();
+        }
+
+        private void FinishCinematic() => flow.SkipIntro();
 
         public void StartTutorial()
         {
@@ -219,7 +230,11 @@ namespace EscapeUNIFRANZ.Core
         }
         public void OpenInventory() { session?.GetComponent<EscapeUNIFRANZ.Narrative.NarrativeController>()?.ShowInventory(); }
         public void OpenJournal() { session?.GetComponent<EscapeUNIFRANZ.Narrative.NarrativeController>()?.ShowJournal(); }
-        public void OpenMap() { campusMap?.Toggle(); }
+        public void OpenMap()
+        {
+            if (gameplayMode?.CurrentMode == GameplayMode.Pause && HasMapAccess) ResumeGame();
+            campusMap?.Toggle();
+        }
 
         public void RestartCheckpointFromPause()
         {
@@ -316,10 +331,18 @@ namespace EscapeUNIFRANZ.Core
             DefeatReason = string.Empty;
             Time.timeScale = 1f;
 
+            ProjectAudioHooks.Emit(AudioCue.MenuCancel);
+            ProjectAudioHooks.FadeForExit();
+            StartCoroutine(ReturnToMenuAfterFade());
+        }
+
+        private IEnumerator ReturnToMenuAfterFade()
+        {
+            yield return new WaitForSecondsRealtime(.6f);
             GameRuntimeRoot runtime = GameRuntimeRoot.Instance;
             if (runtime != null && runtime.TeardownAndLoadScene(mainMenuScenePath))
             {
-                return;
+                yield break;
             }
 
             // Defensive fallback for an isolated controller used outside Bootstrap.
@@ -482,7 +505,7 @@ namespace EscapeUNIFRANZ.Core
 
         private void OnGameplayModeChanged(GameplayMode mode)
         {
-            // Inventory, journal and map already remember Pause as their return mode.
+            // Inventory and journal remember Pause as their return mode.
             // Keep the presentation state paused while giving the modal exclusive UI focus.
             if (flow.Current == PresentationScreen.Pause)
             {
@@ -493,6 +516,7 @@ namespace EscapeUNIFRANZ.Core
         private void ApplyScreen()
         {
             Time.timeScale = flow.ShouldFreezeTime ? 0f : 1f;
+            UpdateCinematic();
 
             if (gameplayMode != null)
             {
@@ -519,11 +543,37 @@ namespace EscapeUNIFRANZ.Core
                 }
             }
 
+            if (lastAudioScreen != flow.Current)
+            {
+                if (lastAudioScreen == PresentationScreen.Intro) IntroAudioTrack.End();
+                if (flow.Current == PresentationScreen.Intro && introCinematic == null) IntroAudioTrack.LegacyPanel(0);
+                if (flow.Current == PresentationScreen.Options || flow.Current == PresentationScreen.Controls)
+                    ProjectAudioHooks.Emit(AudioCue.MenuOpen);
+                lastAudioScreen = flow.Current;
+            }
+
             view?.Render(
                 flow.Current,
                 flow.IntroPanelIndex,
                 flow.IntroPanelCount,
-                DefeatReason);
+                DefeatReason,
+                introCinematic != null);
+        }
+
+        private void UpdateCinematic()
+        {
+            if (flow.Current == PresentationScreen.Intro)
+            {
+                if (introCinematicPrefab == null || introCinematic != null) return;
+
+                introCinematic = Instantiate(introCinematicPrefab, transform);
+                if (introCinematic.Play(FinishCinematic)) return;
+            }
+
+            if (introCinematic == null) return;
+            introCinematic.gameObject.SetActive(false);
+            Destroy(introCinematic.gameObject);
+            introCinematic = null;
         }
     }
 }

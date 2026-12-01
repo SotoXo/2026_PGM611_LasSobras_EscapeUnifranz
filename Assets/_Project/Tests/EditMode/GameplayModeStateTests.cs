@@ -1,5 +1,6 @@
 using EscapeUNIFRANZ.Core;
 using NUnit.Framework;
+using UnityEngine;
 
 namespace EscapeUNIFRANZ.Tests.EditMode
 {
@@ -33,6 +34,27 @@ namespace EscapeUNIFRANZ.Tests.EditMode
             state.SetMode(GameplayMode.Explore);
 
             Assert.That(state.AllowsGameplay, Is.True);
+        }
+
+        [Test]
+        public void MapInputBlockKeepsTheWorldInItsCurrentGameplayMode()
+        {
+            var owner = new GameObject("Modo de partida");
+            try
+            {
+                var mode = owner.AddComponent<GameplayModeController>();
+                mode.SetMode(GameplayMode.Encounter);
+                mode.SetPlayerInputBlocked(true);
+                Assert.That(mode.CurrentMode, Is.EqualTo(GameplayMode.Encounter));
+                Assert.That(mode.AllowsMovement, Is.True);
+                Assert.That(mode.AllowsPlayerInput, Is.False);
+                mode.SetPlayerInputBlocked(false);
+                Assert.That(mode.AllowsPlayerInput, Is.True);
+            }
+            finally
+            {
+                Object.DestroyImmediate(owner);
+            }
         }
 
         [Test]

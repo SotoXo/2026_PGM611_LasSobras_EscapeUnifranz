@@ -17,6 +17,8 @@ namespace EscapeUNIFRANZ.Encounters
         [SerializeField, Range(0, 2)] private int stepIndex;
         private bool used;
 
+        internal bool IsServer => phase == FrancisSystemPhase.Network && (FrancisNetworkStep)stepIndex == FrancisNetworkStep.Server;
+
         public string ScanStateText => used ? "[AISLADO]" : "[CONECTADO]";
 
         public override bool CanInteract => base.CanInteract && !used && controller != null && IsCurrentPhase();

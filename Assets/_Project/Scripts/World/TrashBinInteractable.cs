@@ -40,7 +40,7 @@ namespace EscapeUNIFRANZ.World
                 BoundSession.State.AddItem(ThrowableCanController.EmptyCanItemId);
                 var item=ItemData.Find(ThrowableCanController.EmptyCanItemId);
                 InteractionFx.Pickup(item?.icon,transform.position,"Lata vacía");
-                ProjectAudioHooks.Emit(AudioCue.Pickup);
+                ProjectAudioHooks.Emit(AudioCue.CanPickupEmpty);
                 BoundSession.ShowMessage("LATA VACÍA · G: lanzar para atacar. No deja charcos.");
                 Refresh();return;
             }

@@ -19,7 +19,7 @@ namespace EscapeUNIFRANZ.Core
         internal bool HasValidSaveData => HasCheckpoint && !string.IsNullOrWhiteSpace(currentZoneId) &&
             !string.IsNullOrWhiteSpace(currentSpawnId) && completedFlags != null &&
             discoveredWorldItems != null && carriedItems != null && discoveredZones != null &&
-            knownMapPoints != null && !knownMapPoints.Contains(null);
+            knownMapPoints != null && !knownMapPoints.Contains(null) && HasValidMapExploration();
         public string SelectedItemId => selectedItemId;
         public bool FlashlightOn => flashlightOn;
         public bool HasActiveFlashlight => HasItem("flashlight") && flashlightOn;

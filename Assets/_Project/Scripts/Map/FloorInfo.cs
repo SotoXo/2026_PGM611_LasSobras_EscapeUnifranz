@@ -15,6 +15,13 @@ namespace EscapeUNIFRANZ.Map
             }
         }
 
+        public const int PracticeFloor = -1;
+
+        public static int MapFloorOf(string zoneId) => zoneId == UI.EntranceTutorialController.PracticeZoneId
+            ? PracticeFloor : FloorOf(zoneId);
+
+        public static string MapNameOf(int floor) => floor == PracticeFloor ? "SUBSUELO" : NameOf(floor);
+
         public static string NameOf(int floor) => floor <= 0 ? "PLANTA BAJA" : "PISO "+(floor+1);
     }
 }

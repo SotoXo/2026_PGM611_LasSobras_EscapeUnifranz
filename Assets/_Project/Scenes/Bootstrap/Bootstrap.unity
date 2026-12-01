@@ -8301,7 +8301,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0, g: 0, b: 0, a: 1}
+  m_Color: {r: 0.28627452, g: 0.047058824, b: 0.09411765, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -9331,6 +9331,7 @@ MonoBehaviour:
   campusMap: {fileID: 1595020288}
   view: {fileID: 1402877320}
   fadeView: {fileID: 490303765}
+  introCinematicPrefab: {fileID: 7464572795736662192, guid: 32cf239066b72c94eaf838c9363e53e2, type: 3}
   initialZoneId: entrada
   initialSpawnId: entrada_inicio
   mainMenuScenePath: Assets/_Project/Scenes/UI/MainMenu.unity
@@ -20391,7 +20392,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.023529412, g: 0.0627451, b: 0.10980392, a: 1}
+  m_Color: {r: 0.28627452, g: 0.047058824, b: 0.09411765, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -24107,6 +24108,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: EscapeUNIFRANZ.Runtime::EscapeUNIFRANZ.UI.GameFlowView
   gameplayHudRoot: {fileID: 543776077}
   introRoot: {fileID: 447952087}
+  startRoutePrefab: {fileID: 3610428031185587743, guid: 7d048b463d42eae4c958ae75d877b4e3, type: 3}
   loadingRoot: {fileID: 1207400131}
   pauseRoot: {fileID: 1238298206}
   controlsRoot: {fileID: 1223424748}
@@ -33748,7 +33750,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.22352941, g: 0.84313726, b: 0.9490196, a: 1}
+  m_Color: {r: 0.6627451, g: 0.14509805, b: 0.21176471, a: 1}
   m_RaycastTarget: 0
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
