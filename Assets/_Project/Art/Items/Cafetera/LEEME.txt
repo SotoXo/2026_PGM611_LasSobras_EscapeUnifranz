@@ -1,0 +1,28 @@
+CAFETERA EXPENDEDORA
+
+Lienzo de 64 × 64 píxeles RGBA con transparencia, igual que la máquina de referencia.
+Carcasa gris conservada de la expendedora existente y frente adaptado para café.
+La animación muestra selección, taza, vertido, vapor y café listo para recoger.
+Después de la recogida vuelve al reposo y el servicio se puede repetir.
+No hay un estado de máquina vacía o agotada.
+
+cafetera.aseprite: 14 fotogramas, cuatro capas.
+Carcasa gris, Taza, Vertido de cafe, Indicadores y vapor.
+Etiquetas (fotogramas contando desde 1):
+Reposo: 1.
+Servir cafe: 2–10.
+Cafe listo: 11.
+Recoger y reiniciar: 12–14.
+
+cafetera_reposo.png y cafetera_cafe_listo.png: estados estáticos.
+taza_cafe.png: objeto de café separado, 10 × 10 píxeles.
+cafetera_sprites.png: 7 columnas × 2 filas, celdas de 64 × 64.
+cafetera_sprites.json: recortes, etiquetas y tiempos.
+cafetera.gif: animación a tamaño nativo.
+cafetera_vista_previa_4x.gif: vista ampliada.
+
+UNITY
+Filter Mode Point, Compression None.
+Reproducir Servir cafe una vez y mantener Cafe listo hasta recoger.
+Después reproducir Recoger y reiniciar y permitir una nueva interacción.
+La repetición de interacciones y la entrega del objeto se conectan desde el juego.

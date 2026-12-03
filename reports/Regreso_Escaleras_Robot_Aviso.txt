@@ -1,0 +1,22 @@
+REGRESO POR ESCALERAS Y AVISO DEL ROBOT BOMBA
+
+Rutas bidireccionales: piso 3 <-> piso 4 por las escaleras centrales y piso 4
+<-> piso 5 por la conexión original. Los accesos del piso 4 son independientes:
+el del centro baja al 3 y el original sube al 5. Al volver a entrar en la misma
+escalera del piso inferior se regresa al superior. Se mantienen las fases de
+mapa, primer tramo, intermedio, segundo tramo y aparición del destino, con
+llegadas propias y sin viajes automáticos repetidos.
+
+Robot amarillo: al acercarse a 0,85 unidades, se detiene, muestra el aviso
+animado durante 1 segundo y después explota. El aviso usa los dos cuadros
+iniciales; la explosión continúa con los cuadros restantes. Su efecto usa un
+material sin iluminación para que se vea incluso sin apuntar la linterna.
+Conserva daño de 4 corazones una sola vez, sin sumar contacto normal. Alejarse
+fuera del radio de 1,5 unidades durante el aviso evita el daño. Paralizarlo
+con una lata llena cancela la preparación. El movimiento se libera al cancelar.
+
+Verificación: reports/return-stairs-warning-tests.xml — 425 aprobadas,
+0 fallidas. Incluye las cuatro direcciones de las dos rutas, llegadas sin rebote,
+retorno tras salir al mapa, espera de 1 segundo, animación de aviso, daño único,
+escape durante el aviso y cancelación por inmovilización.
+Respaldo previo: Builds/ReturnStairsWarningBefore.

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="8" result="Failed(Child)" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 02:54:41Z" end-time="2026-12-03 02:54:43Z" duration="1,4770785">
+  <test-suite type="TestSuite" id="1000" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="400" result="Failed" site="Child" start-time="2026-12-03 02:54:41Z" end-time="2026-12-03 02:54:43Z" duration="1.477079" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1510" name="EscapeUNIFRANZ.Tests.EditMode.dll" fullname="D:/Unity/EscapeGrupo/Builds/ElevatorSelectorProject/Library/ScriptAssemblies/EscapeUNIFRANZ.Tests.EditMode.dll" runstate="Runnable" testcasecount="400" result="Failed" site="Child" start-time="2026-12-03 02:54:41Z" end-time="2026-12-03 02:54:43Z" duration="1.450042" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="12216" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1511" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="400" result="Failed" site="Child" start-time="2026-12-03 02:54:41Z" end-time="2026-12-03 02:54:43Z" duration="1.429529" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1512" name="Tests" fullname="EscapeUNIFRANZ.Tests" runstate="Runnable" testcasecount="400" result="Failed" site="Child" start-time="2026-12-03 02:54:41Z" end-time="2026-12-03 02:54:43Z" duration="1.410762" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1513" name="EditMode" fullname="EscapeUNIFRANZ.Tests.EditMode" runstate="Runnable" testcasecount="400" result="Failed" site="Child" start-time="2026-12-03 02:54:41Z" end-time="2026-12-03 02:54:43Z" duration="1.394261" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1481" name="UStairwayTests" fullname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests" classname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests" runstate="Runnable" testcasecount="8" result="Failed" site="Child" start-time="2026-12-03 02:54:41Z" end-time="2026-12-03 02:54:43Z" duration="1.277774" total="8" passed="5" failed="3" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="ParameterizedMethod" id="1485" name="EachFloorHasThreeSpritesSafeArrivalsAndWalkableFlights" fullname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests.EachFloorHasThreeSpritesSafeArrivalsAndWalkableFlights" classname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests" runstate="Runnable" testcasecount="3" result="Failed" site="Child" start-time="2026-12-03 02:54:41Z" end-time="2026-12-03 02:54:42Z" duration="0.977922" total="3" passed="0" failed="3" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1482" name="EachFloorHasThreeSpritesSafeArrivalsAndWalkableFlights(3)" fullname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests.EachFloorHasThreeSpritesSafeArrivalsAndWalkableFlights(3)" methodname="EachFloorHasThreeSpritesSafeArrivalsAndWalkableFlights" classname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests" runstate="Runnable" seed="1456319259" result="Failed" start-time="2026-12-03 02:54:41Z" end-time="2026-12-03 02:54:42Z" duration="0.533872" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Blocked walking point (29.82, 2.76): WorldCollision_Authored
+  Expected: 0
+  But was:  1
+]]></message>
+                    <stack-trace><![CDATA[at EscapeUNIFRANZ.Tests.EditMode.UStairwayTests.Clear (UnityEngine.Vector2 root) [0x0005d] in D:\Unity\EscapeGrupo\Builds\ElevatorSelectorProject\Assets\_Project\Tests\EditMode\UStairwayTests.cs:69
+at EscapeUNIFRANZ.Tests.EditMode.UStairwayTests.EachFloorHasThreeSpritesSafeArrivalsAndWalkableFlights (System.Int32 floor) [0x00239] in D:\Unity\EscapeGrupo\Builds\ElevatorSelectorProject\Assets\_Project\Tests\EditMode\UStairwayTests.cs:28
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1483" name="EachFloorHasThreeSpritesSafeArrivalsAndWalkableFlights(4)" fullname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests.EachFloorHasThreeSpritesSafeArrivalsAndWalkableFlights(4)" methodname="EachFloorHasThreeSpritesSafeArrivalsAndWalkableFlights" classname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests" runstate="Runnable" seed="1735857834" result="Failed" start-time="2026-12-03 02:54:42Z" end-time="2026-12-03 02:54:42Z" duration="0.225592" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Blocked walking point (29.82, 2.76): WorldCollision_Authored
+  Expected: 0
+  But was:  1
+]]></message>
+                    <stack-trace><![CDATA[at EscapeUNIFRANZ.Tests.EditMode.UStairwayTests.Clear (UnityEngine.Vector2 root) [0x0005d] in D:\Unity\EscapeGrupo\Builds\ElevatorSelectorProject\Assets\_Project\Tests\EditMode\UStairwayTests.cs:69
+at EscapeUNIFRANZ.Tests.EditMode.UStairwayTests.EachFloorHasThreeSpritesSafeArrivalsAndWalkableFlights (System.Int32 floor) [0x00239] in D:\Unity\EscapeGrupo\Builds\ElevatorSelectorProject\Assets\_Project\Tests\EditMode\UStairwayTests.cs:28
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1484" name="EachFloorHasThreeSpritesSafeArrivalsAndWalkableFlights(5)" fullname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests.EachFloorHasThreeSpritesSafeArrivalsAndWalkableFlights(5)" methodname="EachFloorHasThreeSpritesSafeArrivalsAndWalkableFlights" classname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests" runstate="Runnable" seed="558255481" result="Failed" start-time="2026-12-03 02:54:42Z" end-time="2026-12-03 02:54:42Z" duration="0.204462" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Blocked walking point (29.82, 2.76): WorldCollision_Authored
+  Expected: 0
+  But was:  1
+]]></message>
+                    <stack-trace><![CDATA[at EscapeUNIFRANZ.Tests.EditMode.UStairwayTests.Clear (UnityEngine.Vector2 root) [0x0005d] in D:\Unity\EscapeGrupo\Builds\ElevatorSelectorProject\Assets\_Project\Tests\EditMode\UStairwayTests.cs:69
+at EscapeUNIFRANZ.Tests.EditMode.UStairwayTests.EachFloorHasThreeSpritesSafeArrivalsAndWalkableFlights (System.Int32 floor) [0x00239] in D:\Unity\EscapeGrupo\Builds\ElevatorSelectorProject\Assets\_Project\Tests\EditMode\UStairwayTests.cs:28
+]]></stack-trace>
+                  </failure>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1490" name="LandingHidesPreviousMapAndFirstFlightUntilDestinationFlight" fullname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests.LandingHidesPreviousMapAndFirstFlightUntilDestinationFlight" classname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-03 02:54:42Z" end-time="2026-12-03 02:54:43Z" duration="0.272262" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1486" name="LandingHidesPreviousMapAndFirstFlightUntilDestinationFlight(5,True)" fullname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests.LandingHidesPreviousMapAndFirstFlightUntilDestinationFlight(5,True)" methodname="LandingHidesPreviousMapAndFirstFlightUntilDestinationFlight" classname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests" runstate="Runnable" seed="936203520" result="Passed" start-time="2026-12-03 02:54:42Z" end-time="2026-12-03 02:54:42Z" duration="0.080340" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1487" name="LandingHidesPreviousMapAndFirstFlightUntilDestinationFlight(4,True)" fullname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests.LandingHidesPreviousMapAndFirstFlightUntilDestinationFlight(4,True)" methodname="LandingHidesPreviousMapAndFirstFlightUntilDestinationFlight" classname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests" runstate="Runnable" seed="742956556" result="Passed" start-time="2026-12-03 02:54:42Z" end-time="2026-12-03 02:54:42Z" duration="0.056962" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1488" name="LandingHidesPreviousMapAndFirstFlightUntilDestinationFlight(4,False)" fullname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests.LandingHidesPreviousMapAndFirstFlightUntilDestinationFlight(4,False)" methodname="LandingHidesPreviousMapAndFirstFlightUntilDestinationFlight" classname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests" runstate="Runnable" seed="654347608" result="Passed" start-time="2026-12-03 02:54:42Z" end-time="2026-12-03 02:54:42Z" duration="0.053670" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1489" name="LandingHidesPreviousMapAndFirstFlightUntilDestinationFlight(3,False)" fullname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests.LandingHidesPreviousMapAndFirstFlightUntilDestinationFlight(3,False)" methodname="LandingHidesPreviousMapAndFirstFlightUntilDestinationFlight" classname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests" runstate="Runnable" seed="524110248" result="Passed" start-time="2026-12-03 02:54:42Z" end-time="2026-12-03 02:54:43Z" duration="0.077720" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1491" name="StairsOnlyConnectAdjacentUpperFloorsAndDoNotUnlockTheElevator" fullname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests.StairsOnlyConnectAdjacentUpperFloorsAndDoNotUnlockTheElevator" methodname="StairsOnlyConnectAdjacentUpperFloorsAndDoNotUnlockTheElevator" classname="EscapeUNIFRANZ.Tests.EditMode.UStairwayTests" runstate="Runnable" seed="1395753733" result="Passed" start-time="2026-12-03 02:54:43Z" end-time="2026-12-03 02:54:43Z" duration="0.001813" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/victus/AppData/LocalLow/UNIFRANZ/EscapeUNIFRANZ\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -22,8 +22,8 @@ namespace EscapeUNIFRANZ.EditorTools
     /// <summary>Imports the complete authored ground floor without rebuilding campaign logic.</summary>
     public static class CompleteGroundFloorBuilder
     {
-        const string Folder = "Assets/_Project/Art/Levels/nivel1_planta_baja/";
-        const string PrefabPath = Folder + "nivel1_planta_baja.prefab";
+        const string Folder = "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/";
+        const string PrefabPath = Folder + "Piso_1_PlantaBaja.prefab";
         // Preserve the campaign's 30-unit width, using uniform scaling for the new artwork.
         const float Ppu = 610f / 30f;
         static int width, height;
@@ -48,9 +48,9 @@ namespace EscapeUNIFRANZ.EditorTools
             var setup = EditorSceneManager.GetSceneManagerSetup();
             AssetDatabase.Refresh();
             material = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Levels/GroupWorldLit.mat");
-            var floor = Import("mapa_suelo");
-            var walls = Import("mapa_muros");
-            var objects = Import("mapa_objetos");
+            var floor = Import("piso");
+            var walls = Import("muros");
+            var objects = Import("objetos");
             width = floor.width; height = floor.height;
             if (width != 610 || height != 285 || walls.width != width || walls.height != height || objects.width != width || objects.height != height)
                 throw new InvalidOperationException("Expected three aligned 610 x 285 layers.");
@@ -81,13 +81,13 @@ namespace EscapeUNIFRANZ.EditorTools
                     if (t.name == "Suelo" || t.name == "Decals" || t.name.StartsWith("Wall_") || t.name.StartsWith("Prop_") || t.name == "WorldCollision_Authored" || t.name == "WallShadows" || t.name == "MapaCompleto")
                         Object.DestroyImmediate(t.gameObject);
                 var visual = new GameObject("MapaCompleto").transform; visual.SetParent(root.transform, false);
-                Draw(visual, Slice("mapa_suelo", new[] { new RectInt(0, 0, width, height) }, "Suelo")[0], new RectInt(0, 0, width, height), "Ground");
+                Draw(visual, Slice("piso", new[] { new RectInt(0, 0, width, height) }, "Suelo")[0], new RectInt(0, 0, width, height), "Ground");
                 var bands = new List<RectInt>();
                 for (int y = 0; y < height; y += 8)
                     bands.Add(new RectInt(0, y, width, Math.Min(8, height - y)));
-                var wallSprites = Slice("mapa_muros", bands, "Wall");
+                var wallSprites = Slice("muros", bands, "Wall");
                 for (int i = 0; i < bands.Count; i++) Draw(visual, wallSprites[i], bands[i], "World");
-                var propSprites = Slice("mapa_objetos", props, "Prop");
+                var propSprites = Slice("objetos", props, "Prop");
                 for (int i = 0; i < props.Count; i++)
                 {
                     var rect = props[i];
@@ -336,7 +336,7 @@ namespace EscapeUNIFRANZ.EditorTools
 
         static void ConfigureElevator(ZoneContext zone, Transform art)
         {
-            const string folder = "Assets/_Project/Art/Puzzles/puzzle_circuito/";
+            const string folder = "Assets/_Project/Art/Puzzles/Circuito/";
             var exit = zone.GetComponentsInChildren<ZoneExitInteractable>(true)
                 .SingleOrDefault(candidate => candidate.name == "ExitToPiso2");
             if (exit == null)
@@ -461,7 +461,7 @@ namespace EscapeUNIFRANZ.EditorTools
                 var spawnData = new SerializedObject(returnSpawn); spawnData.FindProperty("spawnId").stringValue = "from_aula2_elevator";
                 spawnData.ApplyModifiedPropertiesWithoutUndo();
             }
-            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(Folder + "MapaCompleto/mapa_objetos.png");
+            var texture = AssetDatabase.LoadAssetAtPath<Texture2D>(Folder + "Mapa/objetos.png");
             var doorRect = ElevatorMapIntegration.FindDoor(texture, false);
             Vector2 cabin = ElevatorMapIntegration.CabinCenter(doorRect, Ppu);
             returnSpawn.transform.position = art.TransformPoint(Safe(cabin));

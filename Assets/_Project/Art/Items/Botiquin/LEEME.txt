@@ -1,0 +1,25 @@
+BOTIQUÍN ROJO — ABIERTO Y VACÍO
+
+Lienzo de 64 × 64 píxeles RGBA con transparencia.
+Armario y puerta rojos, cruz clara y apertura hacia la izquierda.
+
+botiquin.aseprite: 15 fotogramas y tres capas.
+Armario y suministros, Puerta roja, Indicador.
+Etiquetas (fotogramas contando desde 1):
+Cerrado: 1–2.
+Abrir: 3–9.
+Abierto con suministros: 10–14.
+Vacio: 15.
+
+botiquin_cerrado.png: cerrado, rojo.
+botiquin_abierto.png: abierto con suministros.
+botiquin_vacio.png: abierto sin frascos ni vendas, conservando los estantes.
+botiquin_vacio.aseprite: editable del estado vacío.
+botiquin_vacio_4x.png: vista ampliada del vacío.
+botiquin_sprites.png: 5 columnas × 3 filas, celdas de 64 × 64.
+botiquin_sprites.json: recortes, etiquetas y tiempos.
+botiquin.gif y botiquin_vista_previa_4x.gif: apertura y cambio al estado vacío.
+
+Unity: Filter Mode Point, Compression None.
+Reproducir Abrir una vez y mantener Abierto hasta recoger los suministros.
+Después usar el estado Vacio o botiquin_vacio.png.

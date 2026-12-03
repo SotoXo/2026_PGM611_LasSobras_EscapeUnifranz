@@ -14,7 +14,7 @@ namespace EscapeUNIFRANZ.EditorTools
     public static partial class Hito3UiIntegration
     {
         private const string GraphicTitle = Menu + "titulo_escape_unifranz.aseprite";
-        private const string PauseArtwork = Ui + "Pause/menu_pausa_controles.png";
+        private const string PauseArtwork = Ui + "Pause/Controles.png";
 
         [MenuItem("Escape UNIFRANZ/UI/Complete Title and Pause (Edit Mode Only)")]
         public static void CompleteInterfaces()
@@ -24,7 +24,6 @@ namespace EscapeUNIFRANZ.EditorTools
 
             EnsureFolder(Ui + "Pause");
             Move("Assets/UI/titulo_escape_unifranz.aseprite", GraphicTitle);
-            Move("Assets/_Project/Art/menu_pausa_controles.png", PauseArtwork);
             var importer = (AsepriteImporter)AssetImporter.GetAtPath(GraphicTitle);
             importer.filterMode = FilterMode.Point;
             importer.mipmapEnabled = false;

@@ -15,15 +15,15 @@ namespace EscapeUNIFRANZ.EditorTools
 {
     /// <summary>
     /// Menú: Escape UNIFRANZ > Expendedoras > Instalar en piso 1 y 2.
-    /// Usa los sprites de Art/Environment/expendedoras_grises_v2. Importa sprites, crea el ItemData
+    /// Usa los sprites de Art/Environment/Props/Expendedoras. Importa sprites, crea el ItemData
     /// "soda", lo registra en el catálogo, agrega el lanzamiento [G] al jugador (Bootstrap) y coloca
     /// una expendedora de bebidas (comprable) y una de frituras (decorativa) en cada piso.
     /// Es repetible: reemplaza el nodo "VendingMachines" de cada zona.
     /// </summary>
     public static class VendingMachineBuilder
     {
-        private const string V2 = "Assets/_Project/Art/Environment/expendedoras_grises_v2/";
-        private const string CanArt = "Assets/_Project/Art/Items/lata_naranja.png";
+        private const string V2 = "Assets/_Project/Art/Environment/Props/Expendedoras/";
+        private const string CanArt = "Assets/_Project/Art/Items/Latas/lata_naranja.png";
         private const string SodaAsset = "Assets/_Project/Data/Narrative/Items/soda.asset";
         private const string EmptyCanAsset = "Assets/_Project/Data/Narrative/Items/empty_can.asset";
         [MenuItem("Escape UNIFRANZ/Expendedoras/Configurar latas y derrame")]
@@ -66,7 +66,7 @@ namespace EscapeUNIFRANZ.EditorTools
             var scene=SceneManager.GetSceneByPath("Assets/_Project/Scenes/Zones/Z07_Aula2.unity");
             var machine=scene.GetRootGameObjects().SelectMany(g=>g.GetComponentsInChildren<VendingMachineInteractable>()).Single();
             var label=new GameObject("Prueba_Abril");label.transform.SetParent(machine.transform,false);label.transform.localPosition=Vector3.up*1.1f;
-            var text=label.AddComponent<TMPro.TextMeshPro>();text.text="Abril · Expendedora de prueba";text.fontSize=1.5f;text.alignment=TMPro.TextAlignmentOptions.Center;text.rectTransform.sizeDelta=new Vector2(3.5f,.4f);
+            var text=label.AddComponent<TMPro.TextMeshPro>();text.text="Expendedora de bebidas";text.fontSize=1.5f;text.alignment=TMPro.TextAlignmentOptions.Center;text.rectTransform.sizeDelta=new Vector2(3.5f,.4f);
             text.GetComponent<MeshRenderer>().sortingLayerName="Effects";
             EditorSceneManager.MarkSceneDirty(scene);EditorSceneManager.SaveScene(scene);
         }

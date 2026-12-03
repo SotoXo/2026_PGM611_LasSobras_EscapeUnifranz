@@ -1,0 +1,29 @@
+PC del mapa con escritorio, teclado y silla
+
+Sprite extraído de objetos.png, primera estación de la zona superior izquierda.
+Origen del recorte, x=88,y=137, tamaño de 23 × 33 px.
+El conjunto completo incluye monitor, escritorio, teclado, ratón y silla azul.
+La pantalla animada ocupa x=6,y=2, ancho=10, alto=5 dentro del recorte.
+Se verificó en los 32 cuadros que todos los píxeles fuera de la pantalla coinciden con el sprite del mapa.
+
+pc_virus.ase contiene tres capas editables
+PC escritorio y silla, Pantalla virus, Ojo rojo.
+
+Etiquetas con índices desde cero
+Virus 0–7.
+Abrir ojo 8–13.
+Mirar 14–21.
+Parpadear 22–27.
+Vigilar 28–31.
+
+sprites.png mide 184 × 132 px, ocho columnas y cuatro filas.
+Cada celda mide 23 × 33 px.
+sprites.json conserva posiciones, etiquetas y tiempos.
+animacion.gif conserva el tamaño original.
+vista_previa_12x.gif amplía los píxeles.
+monitor_normal.png, ojo_abierto.png y ojo_cerrado.png son los estados principales.
+
+El tamaño anterior de 23 × 21 correspondía al monitor aislado.
+El sprite completo del mapa requiere 23 × 33 px.
+Los PNG tienen transparencia y mantienen las proporciones del mapa.
+Usar filtro de vecino más cercano al ampliar.

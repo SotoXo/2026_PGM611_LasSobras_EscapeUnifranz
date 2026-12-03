@@ -1,0 +1,64 @@
+{
+  "poses": [
+    {
+      "sprite": "abajo_00.png",
+      "x": 10.0,
+      "y": 11.5
+    },
+    {
+      "sprite": "abajo_01.png",
+      "x": 10.0,
+      "y": 11.5
+    },
+    {
+      "sprite": "abajo_02.png",
+      "x": 10.0,
+      "y": 11.5
+    },
+    {
+      "sprite": "arriba_00.png",
+      "x": 23.0,
+      "y": 18.5
+    },
+    {
+      "sprite": "arriba_01.png",
+      "x": 23.0,
+      "y": 18.5
+    },
+    {
+      "sprite": "arriba_02.png",
+      "x": 23.0,
+      "y": 18.5
+    },
+    {
+      "sprite": "izquierda_00.png",
+      "x": 10.5,
+      "y": 13.0
+    },
+    {
+      "sprite": "izquierda_01.png",
+      "x": 10.5,
+      "y": 13.0
+    },
+    {
+      "sprite": "izquierda_02.png",
+      "x": 10.5,
+      "y": 13.0
+    },
+    {
+      "sprite": "derecha_00.png",
+      "x": 24.5,
+      "y": 13.0
+    },
+    {
+      "sprite": "derecha_01.png",
+      "x": 24.5,
+      "y": 13.0
+    },
+    {
+      "sprite": "derecha_02.png",
+      "x": 24.5,
+      "y": 13.0
+    }
+  ]
+}

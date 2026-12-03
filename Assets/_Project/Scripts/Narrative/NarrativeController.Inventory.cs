@@ -6,10 +6,33 @@ namespace EscapeUNIFRANZ.Narrative
     public sealed partial class NarrativeController
     {
         private string inspectingItem;
+        public void DrinkCoffee()
+        {
+            bool used=state?.TryDrinkCoffee()==true;
+            InventoryPage();
+            view.Feedback(used?"Café consumido: recuperaste una vida.":"No necesitas café con la salud completa. Conservas la taza.",!used);
+            if(used)ProjectAudioHooks.Emit(AudioCue.ObjectUsed);
+        }
+        public void RechargeFlashlight()
+        {
+            bool charged=state?.RechargeFlashlight()==true;
+            InventoryPage();
+            view.Feedback(charged ? "Linterna recargada al 100%." : "Necesitas un repuesto. La última batería del panel de Entrada queda reservada.",!charged);
+            if(charged)ProjectAudioHooks.Emit(AudioCue.ObjectUsed);
+        }
         public void CraftMine()
         {
-            if(EscapeUNIFRANZ.World.MineInventoryController.TryCraft(state)){ProjectAudioHooks.Emit(AudioCue.ObjectUsed);session.ShowMessage("Mina fabricada con una batería y una caja de electrónica.");}
+            bool crafted=EscapeUNIFRANZ.World.MineInventoryController.TryCraft(state);
+            if(crafted)ProjectAudioHooks.Emit(AudioCue.ObjectUsed);
             InventoryPage();
+            view.Feedback(crafted?"Mina fabricada. Colócala en el suelo con Q.":"Faltan materiales. "+state.MineRecipeStatus,!crafted);
+        }
+        public void CraftBomb()
+        {
+            bool crafted=state?.TryCraftBomb()==true;
+            if(crafted)ProjectAudioHooks.Emit(AudioCue.ObjectUsed);
+            InventoryPage();
+            view.Feedback(crafted?"Bomba fabricada. Usa E junto a los escombros del piso 5.":"Faltan materiales. "+state.BombRecipeStatus,!crafted);
         }
         public void PlaceMine()
         {
@@ -38,7 +61,7 @@ namespace EscapeUNIFRANZ.Narrative
         }
         private void ToggleFlashlight()
         {
-            if (state==null || !state.ToggleFlashlight()) { session.ShowMessage("No llevas una linterna."); return; }
+            if (state==null || !state.ToggleFlashlight()) { session.ShowMessage(state?.HasItem("flashlight")==true ? "Batería agotada. Recarga la linterna desde el inventario." : "No llevas una linterna."); return; }
             session.Tutorial?.PracticeFlashlight(state.FlashlightOn);
             session.GetComponent<EscapeUNIFRANZ.UI.EntranceTutorialController>()?.Complete(EscapeUNIFRANZ.UI.TutorialAction.Flashlight);
             ProjectAudioHooks.Emit(state.FlashlightOn ? AudioCue.FlashlightOn : AudioCue.FlashlightOff);

@@ -17,8 +17,8 @@ namespace EscapeUNIFRANZ.EditorTools
 {
     public static class UpperFloorMissionSetup
     {
-        const string Art="Assets/_Project/Art/ajustes_assets/";
-        const string Generated=Art+"Generated/";
+        const string Art="Assets/_Project/Art/";
+        const string Generated=Art+"Shared/Generated/Misiones/";
         [Serializable] class Sheet{public Entry[] frames;}
         [Serializable] class Entry{public Cell frame;public int duration;}
         [Serializable] class Cell{public int x,y,w,h;}
@@ -26,15 +26,15 @@ namespace EscapeUNIFRANZ.EditorTools
         static Material material;
         public static void Build()
         {
-            AssetDatabase.Refresh();if(!AssetDatabase.IsValidFolder(Generated.TrimEnd('/')))AssetDatabase.CreateFolder(Art.TrimEnd('/'),"Generated");
+            Directory.CreateDirectory(Generated);AssetDatabase.Refresh();
             material=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Levels/GroupWorldLit.mat");
-            var mine=Load("mina/sprites.png","mina/sprites.json","mine",64);
-            var fox=Load("zorro/sprites.png","zorro/sprites.json","fox",64);
-            var rescue=Load("persona_liberandose/sprites.png","persona_liberandose/sprites.json","rescue",64);
-            var camera=Load("camara/superior_sprites.png","camara/superior.json","camera",64);
-            var electronics=Load("caja/sprites.png","caja/sprites.json","electronics",64);
-            var boxItem=Item("electronics_box","Caja de electrónica","Componente para fabricar una mina junto con una batería.",electronics.sprites[0]);
-            var mineItem=Item("crafted_mine","Mina","Fabricada con una batería y una caja de electrónica. Colócala desde el inventario; explota al pisarla un robot.",mine.sprites[0]);
+            var mine=Load("Items/Minas/sprites.png","Items/Minas/sprites.json","mine",64);
+            var fox=Load("Characters/NPCs/Zorro/sprites.png","Characters/NPCs/Zorro/sprites.json","fox",64);
+            var rescue=Load("Characters/NPCs/Rescate/sprites.png","Characters/NPCs/Rescate/sprites.json","rescue",64);
+            var camera=Load("Environment/Seguridad/Camaras/superior_sprites.png","Environment/Seguridad/Camaras/superior.json","camera",64);
+            var electronics=Load("Items/Electronica/Caja/sprites.png","Items/Electronica/Caja/sprites.json","electronics",64);
+            var boxItem=Item("electronics_box","Kit de electrónica","Componente para fabricar minas o bombas. Cada objeto tiene su propia receta.",electronics.sprites[0]);
+            var mineItem=Item("crafted_mine","Mina","Fabricada con "+GameState.MineRecipeText+". Q: colocar en el suelo contra robots. No destruye escombros.",mine.sprites[0]);
             var battery=AssetDatabase.LoadAssetAtPath<ItemData>("Assets/_Project/Data/Narrative/Items/battery.asset");
             var obj=new GameObject("Mina_Fabricada");var sr=obj.AddComponent<SpriteRenderer>();sr.sprite=mine.sprites[0];sr.sharedMaterial=material;sr.sortingLayerName="Decals";sr.sortingOrder=35;
             var trigger=obj.AddComponent<CircleCollider2D>();trigger.isTrigger=true;trigger.radius=.24f;
@@ -58,11 +58,11 @@ namespace EscapeUNIFRANZ.EditorTools
                 Vector2[] positions=floor==4?new[]{new Vector2(6.56f,10.5f),new Vector2(24.6f,13.3f),new Vector2(30,9.7f)}:new[]{new Vector2(6.56f,10.5f),new Vector2(15.6f,10),new Vector2(33.7f,9.2f)};
                 for(int i=0;i<robots.Length;i++)SetPatrol(robots[i],positions[i],i==1?Vector2.right:Vector2.up);
                 Vector2[] boxes=floor==4?new[]{new Vector2(12.5f,17.1f),new Vector2(21.1f,16.6f)}:new[]{new Vector2(8.1f,8),new Vector2(21.4f,8.1f)};
-                for(int i=0;i<2;i++)Pickup(mission,zone,boxItem,"piso"+floor+"_electronics_"+i,boxes[i]);
+                for(int i=0;i<(floor==5?1:2);i++)Pickup(mission,zone,boxItem,"piso"+floor+"_electronics_"+i,boxes[i]);
                 Pickup(mission,zone,battery,"piso"+floor+"_battery_0",new Vector2(18.8f,14.9f));Pickup(mission,zone,battery,"piso"+floor+"_battery_1",new Vector2(27.9f,8.2f));
                 if(floor==4)
                 {
-                    var deco=zone.transform.Find("Decoracion_Autor");if(deco==null){var decoration=new GameObject("Decoracion_Autor");decoration.transform.SetParent(zone.transform,false);var image=decoration.AddComponent<SpriteRenderer>();image.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Levels/nivel3_aulas/tercer_piso/DecoracionAutor.asset");image.sharedMaterial=material;image.sortingLayerName="Decals";image.sortingOrder=30;}
+                    var deco=zone.transform.Find("Decoracion_Autor");if(deco==null){var decoration=new GameObject("Decoracion_Autor");decoration.transform.SetParent(zone.transform,false);var image=decoration.AddComponent<SpriteRenderer>();image.sprite=AssetDatabase.LoadAssetAtPath<Sprite>("Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/DecoracionAutor.asset");image.sharedMaterial=material;image.sortingLayerName="Decals";image.sortingOrder=30;}
                     Camera(mission,new Vector2(9.4f,13.75f),camera,0);Camera(mission,new Vector2(21.5f,13.75f),camera,1);Camera(mission,new Vector2(29.85f,12.8f),camera,2);
                 }
                 else Actor(mission,"Zorrito_Unico",(Vector2)zone.GetComponentInChildren<VendingMachineInteractable>().transform.position+Vector2.right*1.4f+Vector2.down*.45f,fox,UpperActorRole.Fox);

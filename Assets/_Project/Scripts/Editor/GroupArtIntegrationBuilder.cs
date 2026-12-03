@@ -34,7 +34,7 @@ namespace EscapeUNIFRANZ.EditorTools
         private static Sprite[] lampFrames;
         private static HashSet<string> originallyLoaded;
         private static readonly string[] LevelNames = {
-            "nivel1_planta_baja", "nivel2_piso1_cocina_simulacion", "nivel3_tecnologia", "nivel4_aulas" };
+            "Piso_1_PlantaBaja", "Extras/Cocina_Simulacion", "Extras/Tecnologia", "Extras/Aulas_Anterior" };
         private static readonly string[] SceneNames = {
             "Z00_Entrada", "Z01_Hall", "Z02_ARCA", "Z03_Piso2", "Z04_Piso3", "Z05_LabSoftware", "Z06_NucleoIA" };
         private static readonly int[] LevelForScene = { 0, 0, 0, 1, 2, 2, 3 };
@@ -75,7 +75,7 @@ namespace EscapeUNIFRANZ.EditorTools
                 if (shader == null) throw new InvalidOperationException("The project's URP sprite-lit shader is missing.");
                 lit = AssetDatabase.LoadAssetAtPath<Material>(MaterialPath);
                 if (lit == null) { lit = new Material(shader); AssetDatabase.CreateAsset(lit, MaterialPath); }
-                shadowFrames = SliceStrip(Art + "Characters/Enemies/Shadow/sombra_spritesheet_12x1.png", 12);
+                shadowFrames = SliceStrip(Art + "Characters/Enemies/Legacy/Shadow/sombra_spritesheet_12x1.png", 12);
                 lampFrames = SliceStrip(Art + "Lighting/luz_parpadeo_spritesheet_4x1.png", 4);
                 var data = LevelNames.Select(ReadLevel).ToArray();
                 var prefabs = data.Select(BuildLevelPrefab).ToArray();
@@ -124,7 +124,7 @@ namespace EscapeUNIFRANZ.EditorTools
                 CloseScene(bootstrap);
                 foreach (string name in LevelNames)
                 {
-                    string path = Art + "Levels/" + name + "/" + name + ".prefab";
+                    string path = Art + "Levels/" + name + "/" + Path.GetFileName(name) + ".prefab";
                     var root = PrefabUtility.LoadPrefabContents(path);
                     try { ConfigureAuthoredLamps(root, name); PrefabUtility.SaveAsPrefabAsset(root,path); }
                     finally { PrefabUtility.UnloadPrefabContents(root); }
@@ -345,7 +345,7 @@ namespace EscapeUNIFRANZ.EditorTools
                     }
                 }
                 ConfigureAuthoredLamps(root, d.level);
-                return PrefabUtility.SaveAsPrefabAsset(root, folder + d.level + ".prefab");
+                return PrefabUtility.SaveAsPrefabAsset(root, folder + Path.GetFileName(d.level) + ".prefab");
             }
             finally { Object.DestroyImmediate(root); EditorSceneManager.ClosePreviewScene(preview); }
         }

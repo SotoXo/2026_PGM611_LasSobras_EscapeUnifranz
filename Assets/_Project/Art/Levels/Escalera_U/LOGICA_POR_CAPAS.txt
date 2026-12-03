@@ -1,0 +1,33 @@
+REFERENCIA: Logica escalera.aseprite (1248 x 736)
+
+Se usan los píxeles y posiciones del archivo del autor, sin estirar ni girar:
+Escalera1: x=862, y=574, 61 x 62.
+Intermedio: x=789, y=635, 134 x 48.
+Escalera2: x=789, y=575, 61 x 62.
+Coordenadas en píxeles desde la esquina superior izquierda; escala 32 px/unidad.
+
+Recorrido de descenso: Mapa5 -> Escalera1 -> Intermedio -> Escalera2 -> Mapa4.
+El mapa actual permanece visible durante el primer tramo. En el intermedio se
+ocultan el mapa anterior y Escalera1, y se muestran el descanso y Escalera2.
+Las colisiones, enemigos y sombras del piso oculto se suspenden temporalmente.
+Retroceder al primer tramo restaura el piso anterior y sus estados originales.
+
+Al entrar en Escalera2 se carga el piso inferior y se continúa el segundo tramo
+alineado con la abertura original de ese mapa. El mapa inferior se revela solo
+al terminar de subir visualmente ese tramo. Esto permite mostrar el mapa al
+otro lado como en la capa Mapa4 sin desplazar sus actores ni sus coordenadas.
+El recorrido 4 -> 3 usa ahora las escaleras centrales junto al ascensor.
+Su primer tramo se conserva a 38 x 68 píxeles (32 px/unidad) y su llegada en
+el piso 3 tiene identificadores independientes de la conexión original 5 -> 4.
+Ambas conexiones permiten regresar: 3 <-> 4 por el centro y 4 <-> 5 por el
+acceso original. Después de terminar el segundo tramo y salir al mapa, volver
+a entrar en esa misma escalera inicia el regreso al piso del que se llegó.
+
+Los mapas base se restauran para eliminar los recortes de las disposiciones
+anteriores. Se conserva el resto de objetos, máquinas, enemigos y referencias.
+La restauración del editor utiliza los respaldos locales de Builds/UStairsBefore;
+el juego utiliza las escenas ya guardadas y no depende de esa carpeta.
+
+Extracción de capas: Tools/read_stair_logic.py.
+Montaje de escenas: EscapeUNIFRANZ.EditorTools.UStairwaySetup.Build.
+Fuentes originales conservadas; PNG de ejecución en Generado/Logica.

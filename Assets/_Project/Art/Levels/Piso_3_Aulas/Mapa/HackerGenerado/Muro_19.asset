@@ -1,0 +1,212 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!213 &21300000
+Sprite:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: Muro_19
+  m_Rect:
+    serializedVersion: 2
+    x: 896
+    y: 0
+    width: 224
+    height: 128
+  m_Offset: {x: -112, y: -64}
+  m_Border: {x: 0, y: 0, z: 0, w: 0}
+  m_PixelsToUnits: 32
+  m_Pivot: {x: 0, y: 0}
+  m_Extrude: 0
+  m_IsPolygon: 0
+  m_PackingTag: 
+  m_RenderDataKey:
+    438295a45b1ee7442be774dab86cfea7: 21300000
+  m_AtlasTags: []
+  m_SpriteAtlas: {fileID: 0}
+  m_RD:
+    serializedVersion: 3
+    texture: {fileID: 2800000, guid: e77bf16759f02fc42ac664116790f579, type: 3}
+    alphaTexture: {fileID: 0}
+    secondaryTextures: []
+    m_SubMeshes:
+    - serializedVersion: 2
+      firstByte: 0
+      indexCount: 93
+      topology: 0
+      baseVertex: 0
+      firstVertex: 0
+      vertexCount: 32
+      localAABB:
+        m_Center: {x: 0, y: 0, z: 0}
+        m_Extent: {x: 0, y: 0, z: 0}
+    m_IndexBuffer: 1f0003001e0001001e0003001c001e0001001d001c0001001b000f001a0019001a000f000d0019000f00170019000d00180017000d001600150013001400130015001000130014001200130010000f00120010000e000f0010000d000e00100011000d0010000f000e000d000c000b0009000a0009000b00040009000a00030009000400000003000400020000000400010002000400080001000400070008000400050007000400060005000400030000000100020001000000
+    m_VertexData:
+      serializedVersion: 3
+      m_VertexCount: 32
+      m_Channels:
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 3
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 1
+        offset: 0
+        format: 0
+        dimension: 2
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      m_DataSize: 640
+      _typelessdata: 0000883f0000603f0000000000009c3f0000483f000000000000983f0000603f000000000000843f0000583f000000000000c43f0000f03f000000000000c83f0000683f000000000000c83f0000dc3f000000000000c03f0000483f000000000000a03f0000483f000000000000203f0000703f000000000000183f0000f03f000000000000103f0000e83f000000000000103f0000803f000000000000c1400000503f000000000000bf400000503f000000000000bf400000503f000000000000ce400000f03f000000000000ce400000603f000000000000bb400000483f000000000000b4400000483f000000000000af400000f03f000000000000ae400000e83f000000000000ae400000703f000000000000c3400000383f000000000000c2400000503f000000000000c1400000283f000000000000be400000283f000000000000bd400000403f000000000000943f0000383f0000000000009c3f0000483f000000000000843f0000383f000000000000803f0000503f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    m_Bindpose: []
+    textureRect:
+      serializedVersion: 2
+      x: 914.0761
+      y: 21.07612
+      width: 187.84775
+      height: 38.897125
+    textureRectOffset: {x: 18.07611, y: 21.07612}
+    atlasRectOffset: {x: -1, y: -1}
+    settingsRaw: 64
+    uvTransform: {x: 32, y: 896, z: 32, w: 0}
+    downscaleMultiplier: 1
+  m_AtlasRD:
+    serializedVersion: 3
+    texture: {fileID: 2800000, guid: e77bf16759f02fc42ac664116790f579, type: 3}
+    alphaTexture: {fileID: 0}
+    secondaryTextures: []
+    m_SubMeshes:
+    - serializedVersion: 2
+      firstByte: 0
+      indexCount: 93
+      topology: 0
+      baseVertex: 0
+      firstVertex: 0
+      vertexCount: 32
+      localAABB:
+        m_Center: {x: 0, y: 0, z: 0}
+        m_Extent: {x: 0, y: 0, z: 0}
+    m_IndexBuffer: 1f0003001e0001001e0003001c001e0001001d001c0001001b000f001a0019001a000f000d0019000f00170019000d00180017000d001600150013001400130015001000130014001200130010000f00120010000e000f0010000d000e00100011000d0010000f000e000d000c000b0009000a0009000b00040009000a00030009000400000003000400020000000400010002000400080001000400070008000400050007000400060005000400030000000100020001000000
+    m_VertexData:
+      serializedVersion: 3
+      m_VertexCount: 32
+      m_Channels:
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 3
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 1
+        offset: 0
+        format: 0
+        dimension: 2
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      - stream: 0
+        offset: 0
+        format: 0
+        dimension: 0
+      m_DataSize: 640
+      _typelessdata: 0000883f0000603f0000000000009c3f0000483f000000000000983f0000603f000000000000843f0000583f000000000000c43f0000f03f000000000000c83f0000683f000000000000c83f0000dc3f000000000000c03f0000483f000000000000a03f0000483f000000000000203f0000703f000000000000183f0000f03f000000000000103f0000e83f000000000000103f0000803f000000000000c1400000503f000000000000bf400000503f000000000000bf400000503f000000000000ce400000f03f000000000000ce400000603f000000000000bb400000483f000000000000b4400000483f000000000000af400000f03f000000000000ae400000e83f000000000000ae400000703f000000000000c3400000383f000000000000c2400000503f000000000000c1400000283f000000000000be400000283f000000000000bd400000403f000000000000943f0000383f0000000000009c3f0000483f000000000000843f0000383f000000000000803f0000503f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+    m_Bindpose: []
+    textureRect:
+      serializedVersion: 2
+      x: 914.0761
+      y: 21.07612
+      width: 187.84775
+      height: 38.897125
+    textureRectOffset: {x: 18.07611, y: 21.07612}
+    atlasRectOffset: {x: -1, y: -1}
+    settingsRaw: 64
+    uvTransform: {x: 32, y: 896, z: 32, w: 0}
+    downscaleMultiplier: 1
+  m_PhysicsShape: []
+  m_Bones: []
+  m_ScriptableObjects: []
+  m_SpriteID: 

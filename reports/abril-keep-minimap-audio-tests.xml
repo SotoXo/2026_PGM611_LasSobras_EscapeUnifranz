@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-26 11:59:42Z" end-time="2026-11-26 11:59:44Z" duration="2,451006">
+  <test-suite type="TestSuite" id="1000" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="280" result="Passed" start-time="2026-11-26 11:59:42Z" end-time="2026-11-26 11:59:44Z" duration="2.451006" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1349" name="EscapeUNIFRANZ.Tests.EditMode.dll" fullname="D:/Unity/EscapeGrupo/Builds/ElevatorSelectorProject/Library/ScriptAssemblies/EscapeUNIFRANZ.Tests.EditMode.dll" runstate="Runnable" testcasecount="280" result="Passed" start-time="2026-11-26 11:59:42Z" end-time="2026-11-26 11:59:44Z" duration="2.428713" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="17892" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1350" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="280" result="Passed" start-time="2026-11-26 11:59:42Z" end-time="2026-11-26 11:59:44Z" duration="2.423431" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1351" name="Tests" fullname="EscapeUNIFRANZ.Tests" runstate="Runnable" testcasecount="280" result="Passed" start-time="2026-11-26 11:59:42Z" end-time="2026-11-26 11:59:44Z" duration="2.418290" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1352" name="EditMode" fullname="EscapeUNIFRANZ.Tests.EditMode" runstate="Runnable" testcasecount="280" result="Passed" start-time="2026-11-26 11:59:42Z" end-time="2026-11-26 11:59:44Z" duration="2.413220" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1270" name="ProjectSceneIntegrityTests" fullname="EscapeUNIFRANZ.Tests.EditMode.ProjectSceneIntegrityTests" classname="EscapeUNIFRANZ.Tests.EditMode.ProjectSceneIntegrityTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-11-26 11:59:42Z" end-time="2026-11-26 11:59:44Z" duration="2.406654" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1271" name="AllScenesHaveValidReferencesAndUniqueGlobalLights" fullname="EscapeUNIFRANZ.Tests.EditMode.ProjectSceneIntegrityTests.AllScenesHaveValidReferencesAndUniqueGlobalLights" methodname="AllScenesHaveValidReferencesAndUniqueGlobalLights" classname="EscapeUNIFRANZ.Tests.EditMode.ProjectSceneIntegrityTests" runstate="Runnable" seed="1719125570" result="Passed" start-time="2026-11-26 11:59:42Z" end-time="2026-11-26 11:59:44Z" duration="2.190859" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1273" name="BuildScenesResolveToTheirProjectAssets" fullname="EscapeUNIFRANZ.Tests.EditMode.ProjectSceneIntegrityTests.BuildScenesResolveToTheirProjectAssets" methodname="BuildScenesResolveToTheirProjectAssets" classname="EscapeUNIFRANZ.Tests.EditMode.ProjectSceneIntegrityTests" runstate="Runnable" seed="671061649" result="Passed" start-time="2026-11-26 11:59:44Z" end-time="2026-11-26 11:59:44Z" duration="0.005061" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1272" name="PrefabsAndScriptableAssetsHaveValidReferences" fullname="EscapeUNIFRANZ.Tests.EditMode.ProjectSceneIntegrityTests.PrefabsAndScriptableAssetsHaveValidReferences" methodname="PrefabsAndScriptableAssetsHaveValidReferences" classname="EscapeUNIFRANZ.Tests.EditMode.ProjectSceneIntegrityTests" runstate="Runnable" seed="1458958896" result="Passed" start-time="2026-11-26 11:59:44Z" end-time="2026-11-26 11:59:44Z" duration="0.184479" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/victus/AppData/LocalLow/UNIFRANZ/EscapeUNIFRANZ\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

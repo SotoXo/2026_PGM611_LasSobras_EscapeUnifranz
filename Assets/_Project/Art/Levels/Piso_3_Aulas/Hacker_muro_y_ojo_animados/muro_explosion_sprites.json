@@ -1,0 +1,191 @@
+{ "frames": [
+   {
+    "filename": "muro_raw 0.ase",
+    "frame": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 650
+   },
+   {
+    "filename": "muro_raw 1.ase",
+    "frame": { "x": 224, "y": 0, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 180
+   },
+   {
+    "filename": "muro_raw 2.ase",
+    "frame": { "x": 448, "y": 0, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 180
+   },
+   {
+    "filename": "muro_raw 3.ase",
+    "frame": { "x": 672, "y": 0, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 180
+   },
+   {
+    "filename": "muro_raw 4.ase",
+    "frame": { "x": 896, "y": 0, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 70
+   },
+   {
+    "filename": "muro_raw 5.ase",
+    "frame": { "x": 0, "y": 128, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 100
+   },
+   {
+    "filename": "muro_raw 6.ase",
+    "frame": { "x": 224, "y": 128, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 100
+   },
+   {
+    "filename": "muro_raw 7.ase",
+    "frame": { "x": 448, "y": 128, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 100
+   },
+   {
+    "filename": "muro_raw 8.ase",
+    "frame": { "x": 672, "y": 128, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 100
+   },
+   {
+    "filename": "muro_raw 9.ase",
+    "frame": { "x": 896, "y": 128, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 100
+   },
+   {
+    "filename": "muro_raw 10.ase",
+    "frame": { "x": 0, "y": 256, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 120
+   },
+   {
+    "filename": "muro_raw 11.ase",
+    "frame": { "x": 224, "y": 256, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 120
+   },
+   {
+    "filename": "muro_raw 12.ase",
+    "frame": { "x": 448, "y": 256, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 120
+   },
+   {
+    "filename": "muro_raw 13.ase",
+    "frame": { "x": 672, "y": 256, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 120
+   },
+   {
+    "filename": "muro_raw 14.ase",
+    "frame": { "x": 896, "y": 256, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 120
+   },
+   {
+    "filename": "muro_raw 15.ase",
+    "frame": { "x": 0, "y": 384, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 120
+   },
+   {
+    "filename": "muro_raw 16.ase",
+    "frame": { "x": 224, "y": 384, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 120
+   },
+   {
+    "filename": "muro_raw 17.ase",
+    "frame": { "x": 448, "y": 384, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 120
+   },
+   {
+    "filename": "muro_raw 18.ase",
+    "frame": { "x": 672, "y": 384, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 650
+   },
+   {
+    "filename": "muro_raw 19.ase",
+    "frame": { "x": 896, "y": 384, "w": 224, "h": 128 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 224, "h": 128 },
+    "sourceSize": { "w": 224, "h": 128 },
+    "duration": 650
+   }
+ ],
+ "meta": {
+  "app": "https://github.com/LibreSprite/LibreSprite/",
+  "version": "1.1-dev",
+  "image": "C:\\Users\\victus\\Documents\\Codex\\2026-10-20\\di\\outputs\\Piso 3\\Hacker_muro_y_ojo_animados\\muro_explosion_sprites.png",
+  "format": "RGBA8888",
+  "size": { "w": 1120, "h": 512 },
+  "scale": "1"
+ }
+}

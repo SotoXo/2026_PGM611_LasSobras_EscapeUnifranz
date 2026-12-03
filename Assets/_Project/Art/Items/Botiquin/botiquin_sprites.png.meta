@@ -1,0 +1,520 @@
+fileFormatVersion: 2
+guid: 6d1fae2ba1f959b43af2805b2a427ff9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3151085074093472252
+    second: botiquin_sprites_0
+  - first:
+      213: 9201083147284597158
+    second: botiquin_sprites_1
+  - first:
+      213: 4796971264631282440
+    second: botiquin_sprites_2
+  - first:
+      213: 5136591155083429108
+    second: botiquin_sprites_3
+  - first:
+      213: 1737777611558619734
+    second: botiquin_sprites_4
+  - first:
+      213: -961355031499076468
+    second: botiquin_sprites_5
+  - first:
+      213: -1090289739514144208
+    second: botiquin_sprites_6
+  - first:
+      213: -6998582124399975757
+    second: botiquin_sprites_7
+  - first:
+      213: -4924470564784563886
+    second: botiquin_sprites_8
+  - first:
+      213: 2756819807786053505
+    second: botiquin_sprites_9
+  - first:
+      213: -3039748381074974893
+    second: botiquin_sprites_10
+  - first:
+      213: 8660472766324409894
+    second: botiquin_sprites_11
+  - first:
+      213: 4067481928308383543
+    second: botiquin_sprites_12
+  - first:
+      213: -359257203331712930
+    second: botiquin_sprites_13
+  - first:
+      213: -6058117218304442949
+    second: botiquin_sprites_14
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: botiquin_sprites_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 137
+        width: 28
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4068f9df1d81544d0800000000000000
+      internalID: -3151085074093472252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botiquin_sprites_1
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 137
+        width: 28
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a94bbe7f50d0bf70800000000000000
+      internalID: 9201083147284597158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botiquin_sprites_2
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 137
+        width: 28
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80b9a1223f3429240800000000000000
+      internalID: 4796971264631282440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botiquin_sprites_3
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 135
+        width: 28
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f44923d076d84740800000000000000
+      internalID: 5136591155083429108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botiquin_sprites_4
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 134
+        width: 28
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65a0493d783dd1810800000000000000
+      internalID: 1737777611558619734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botiquin_sprites_5
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 68
+        width: 28
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8c867c31b498a2f0800000000000000
+      internalID: -961355031499076468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botiquin_sprites_6
+      rect:
+        serializedVersion: 2
+        x: 85
+        y: 68
+        width: 29
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a910e22438ed0f0800000000000000
+      internalID: -1090289739514144208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botiquin_sprites_7
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 69
+        width: 38
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b2adbf43aa00ee90800000000000000
+      internalID: -6998582124399975757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botiquin_sprites_8
+      rect:
+        serializedVersion: 2
+        x: 197
+        y: 70
+        width: 45
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 259162fbc14c8abb0800000000000000
+      internalID: -4924470564784563886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botiquin_sprites_9
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 71
+        width: 48
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18f29d84201324620800000000000000
+      internalID: 2756819807786053505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botiquin_sprites_10
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 7
+        width: 48
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3571573e3f4a0d5d0800000000000000
+      internalID: -3039748381074974893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botiquin_sprites_11
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 7
+        width: 48
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62606b7881e203870800000000000000
+      internalID: 8660472766324409894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botiquin_sprites_12
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 7
+        width: 48
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f542b6349927830800000000000000
+      internalID: 4067481928308383543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botiquin_sprites_13
+      rect:
+        serializedVersion: 2
+        x: 194
+        y: 7
+        width: 48
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e58b96c1a79a30bf0800000000000000
+      internalID: -359257203331712930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: botiquin_sprites_14
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 7
+        width: 48
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbd394bbc7e3deba0800000000000000
+      internalID: -6058117218304442949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      botiquin_sprites_0: -3151085074093472252
+      botiquin_sprites_1: 9201083147284597158
+      botiquin_sprites_10: -3039748381074974893
+      botiquin_sprites_11: 8660472766324409894
+      botiquin_sprites_12: 4067481928308383543
+      botiquin_sprites_13: -359257203331712930
+      botiquin_sprites_14: -6058117218304442949
+      botiquin_sprites_2: 4796971264631282440
+      botiquin_sprites_3: 5136591155083429108
+      botiquin_sprites_4: 1737777611558619734
+      botiquin_sprites_5: -961355031499076468
+      botiquin_sprites_6: -1090289739514144208
+      botiquin_sprites_7: -6998582124399975757
+      botiquin_sprites_8: -4924470564784563886
+      botiquin_sprites_9: 2756819807786053505
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

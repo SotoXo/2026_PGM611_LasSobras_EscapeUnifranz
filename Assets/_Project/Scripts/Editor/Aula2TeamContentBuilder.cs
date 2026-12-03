@@ -54,7 +54,7 @@ namespace EscapeUNIFRANZ.EditorTools
                 data.Update();data.FindProperty("maxHits").intValue=3;data.FindProperty("chaseSpeed").floatValue=1.6f+i*.15f;data.ApplyModifiedPropertiesWithoutUndo();
                 CampaignReleaseSetup.ConfigureMiniAuto(robot,styles[i],i);
                 var visual=obj.transform.Find("CarPixelArt").GetComponent<SpriteRenderer>();
-                string asset="Assets/_Project/Art/Levels/nivel2_aulas/NuevoMapa/Generated/Robot_"+styles[i]+".asset";
+                string asset="Assets/_Project/Art/Levels/Piso_2_Aulas/Mapa/Generated/Robot_"+styles[i]+".asset";
                 var texture=AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/_Project/Art/Characters/Enemies/MiniAutos/"+styles[i]+"_movimiento.png");
                 var sprite=Sprite.Create(texture,new Rect(0,64,64,64),new Vector2(.5f,0),64,0,SpriteMeshType.FullRect);
                 var existing=AssetDatabase.LoadAssetAtPath<Sprite>(asset);

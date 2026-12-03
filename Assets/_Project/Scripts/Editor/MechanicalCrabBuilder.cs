@@ -9,7 +9,7 @@ namespace EscapeUNIFRANZ.EditorTools
 {
     public static class MechanicalCrabBuilder
     {
-        const string Root="Assets/_Project/Art/Characters/Enemies/Cangrejo/cangrejo_acciones/";
+        const string Root="Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/";
         [Serializable] class Sheet{public Frame[] frames;}
         [Serializable] class Frame{public Rectangle frame;public int duration;}
         [Serializable] class Rectangle{public int x,y,w,h;}

@@ -17,10 +17,9 @@ namespace EscapeUNIFRANZ.Tests.EditMode
             {
                 var zone=inspection.Scene.GetRootGameObjects().SelectMany(o=>o.GetComponentsInChildren<ZoneContext>()).Single();
                 Assert.That(zone.ZoneId,Is.EqualTo("piso"+floor+"_aulas"));
-                Assert.That(zone.transform.Find("Decoracion_Autor")!=null,Is.EqualTo(floor<=4));
+                Assert.That(zone.transform.Find("Decoracion_Autor")!=null,Is.EqualTo(floor==3||floor==5));
                 var effect=zone.GetComponentInChildren<CrabRoomRupture>();
-                if(floor==3){Assert.That(effect,Is.Not.Null);Assert.That(effect.frames.Length,Is.EqualTo(24));Assert.That(effect.frames.All(f=>f!=null),Is.True);Assert.That(effect.crab,Is.Not.Null);Assert.That(effect.transform.position.x,Is.EqualTo(968f/32));Assert.That(effect.transform.position.y,Is.EqualTo(228f/32));}
-                else Assert.That(effect,Is.Null);
+                Assert.That(effect,Is.Null);
                 var bins=zone.GetComponentsInChildren<TrashBinInteractable>();Assert.That(bins.Length,Is.EqualTo(floor==3?3:2));
                 Physics2D.SyncTransforms();
                 foreach(var bin in bins)

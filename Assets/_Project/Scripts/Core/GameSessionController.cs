@@ -82,6 +82,16 @@ namespace EscapeUNIFRANZ.Core
         public bool RequestContactDamage(EncounterContext encounter, string reason) =>
             RequestContactDamage(encounter, reason, out _);
 
+        public bool RequestExplosionDamage(int hearts, string reason)
+        {
+            if(state==null||(sceneFlow!=null&&!sceneFlow.ModeController.AllowsMovement)||!state.LoseLives(hearts))return false;
+            nextContactDamageAt=Time.time+1.5f;
+            EscapeUNIFRANZ.Narrative.ProjectAudioHooks.Emit(EscapeUNIFRANZ.Narrative.AudioCue.AttackImpact);
+            if(state.Lives==0)RequestDefeat(null,reason);
+            else ShowMessage("EXPLOSIÓN: -"+hearts+" CORAZONES · VIDAS: "+state.Lives+" / 5");
+            return true;
+        }
+
         internal bool RequestContactDamage(EncounterContext encounter, string reason, out bool lifeLost)
         {
             lifeLost = state != null && Time.time >= nextContactDamageAt &&

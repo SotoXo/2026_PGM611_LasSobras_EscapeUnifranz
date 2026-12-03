@@ -1,0 +1,26 @@
+ESCALERA GRANDE Y AUTO AMARILLO EXPLOSIVO
+
+Primer tramo de escalera: se mantienen los 61 x 62 píxeles del dibujo original,
+a 32 píxeles por unidad (ancho comparable con la escalera del mapa original).
+No se estira ni se altera el archivo ASEPRITE. El acceso superior lleva al
+descanso/pasillo gris; después se gira a la izquierda y se baja por el segundo
+tramo hacia el mapa adyacente. Se conservan la orientación de entrada, las
+llegadas seguras y la prevención de viajes repetidos. La cuarta capa de puerta
+y chatarra del piso 5 se excluye de las máscaras para conservarla completa.
+
+Los autos amarillos de pisos 3 y 4 explotan a 0,85 unidades del jugador, con
+línea de visión y estando operativos. El daño es de 4 corazones una sola vez.
+Se deshabilita su daño normal de contacto para no sumar un quinto corazón.
+La lata llena los paraliza y evita que detonen mientras están inmovilizados;
+siguen recibiendo daño por latas vacías y minas. Los demás autos no cambian.
+
+Se usan las cuatro animaciones direccionales explotar_*_sprites (16 cuadros).
+La explosión comienza en el primer cuadro de impacto, sin espera adicional;
+el auto desaparece y el efecto permanece en un objeto separado hasta terminar.
+
+Respaldo previo: Builds/LargeStairsYellowBefore.
+Vista del recorrido: reports/Escalera_Entrada_Superior.png.
+Pruebas finales: reports/large-stairs-yellow-verified-tests.xml — 416 aprobadas,
+0 fallidas. Incluyen el recorrido completo con la hitbox real del personaje,
+la puerta original, la explosión única de cuatro corazones, la inmovilización
+con lata y la conservación de los otros tipos de auto.

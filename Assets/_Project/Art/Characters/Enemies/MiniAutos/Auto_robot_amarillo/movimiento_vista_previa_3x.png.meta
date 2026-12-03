@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: 48f4cd572ab99c34381e3352c19530df
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9207455570529461738
+    second: movimiento_vista_previa_3x_0
+  - first:
+      213: 7597013030991847926
+    second: movimiento_vista_previa_3x_1
+  - first:
+      213: -3718856126341288276
+    second: movimiento_vista_previa_3x_2
+  - first:
+      213: -6202301634734141725
+    second: movimiento_vista_previa_3x_3
+  - first:
+      213: -3028489924585678693
+    second: movimiento_vista_previa_3x_4
+  - first:
+      213: 1606287291233554334
+    second: movimiento_vista_previa_3x_5
+  - first:
+      213: 8353330059177315282
+    second: movimiento_vista_previa_3x_6
+  - first:
+      213: 953044727481203748
+    second: movimiento_vista_previa_3x_7
+  - first:
+      213: -8539170390628786406
+    second: movimiento_vista_previa_3x_8
+  - first:
+      213: 677635624068752556
+    second: movimiento_vista_previa_3x_9
+  - first:
+      213: -1259730550112354998
+    second: movimiento_vista_previa_3x_10
+  - first:
+      213: 4655127360117732016
+    second: movimiento_vista_previa_3x_11
+  - first:
+      213: -2080592053905387768
+    second: movimiento_vista_previa_3x_12
+  - first:
+      213: 9217308400117524343
+    second: movimiento_vista_previa_3x_13
+  - first:
+      213: 7681481921478026801
+    second: movimiento_vista_previa_3x_14
+  - first:
+      213: 5024542998494109231
+    second: movimiento_vista_previa_3x_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimiento_vista_previa_3x_0
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 593
+        width: 134
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae5a996ee0477cf70800000000000000
+      internalID: 9207455570529461738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_vista_previa_3x_1
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 593
+        width: 134
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f1684ad9130e6960800000000000000
+      internalID: 7597013030991847926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_vista_previa_3x_2
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 593
+        width: 134
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cae64a27e08f36cc0800000000000000
+      internalID: -3718856126341288276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_vista_previa_3x_3
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 593
+        width: 134
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eec8df368ffce9a0800000000000000
+      internalID: -6202301634734141725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_vista_previa_3x_4
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 401
+        width: 134
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b98983f8574a8f5d0800000000000000
+      internalID: -3028489924585678693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_vista_previa_3x_5
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 401
+        width: 134
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9f4339e7cdaa4610800000000000000
+      internalID: 1606287291233554334
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_vista_previa_3x_6
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 401
+        width: 134
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2db4bd45e6dfce370800000000000000
+      internalID: 8353330059177315282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_vista_previa_3x_7
+      rect:
+        serializedVersion: 2
+        x: 623
+        y: 401
+        width: 134
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42c73945125e93d00800000000000000
+      internalID: 953044727481203748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_vista_previa_3x_8
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 212
+        width: 167
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1f990ea5c5ce7980800000000000000
+      internalID: -8539170390628786406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_vista_previa_3x_9
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 212
+        width: 164
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca4a4c38202776900800000000000000
+      internalID: 677635624068752556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_vista_previa_3x_10
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 212
+        width: 167
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4d78df2db9848ee0800000000000000
+      internalID: -1259730550112354998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_vista_previa_3x_11
+      rect:
+        serializedVersion: 2
+        x: 587
+        y: 215
+        width: 167
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b2f40c8ba55a9040800000000000000
+      internalID: 4655127360117732016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_vista_previa_3x_12
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 23
+        width: 149
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80f0878ec804023e0800000000000000
+      internalID: -2080592053905387768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_vista_previa_3x_13
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 23
+        width: 146
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 777aa3e87257aef70800000000000000
+      internalID: 9217308400117524343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_vista_previa_3x_14
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 23
+        width: 149
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 136684efb1b1a9a60800000000000000
+      internalID: 7681481921478026801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_vista_previa_3x_15
+      rect:
+        serializedVersion: 2
+        x: 596
+        y: 20
+        width: 149
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2edae76c33cab540800000000000000
+      internalID: 5024542998494109231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimiento_vista_previa_3x_0: 9207455570529461738
+      movimiento_vista_previa_3x_1: 7597013030991847926
+      movimiento_vista_previa_3x_10: -1259730550112354998
+      movimiento_vista_previa_3x_11: 4655127360117732016
+      movimiento_vista_previa_3x_12: -2080592053905387768
+      movimiento_vista_previa_3x_13: 9217308400117524343
+      movimiento_vista_previa_3x_14: 7681481921478026801
+      movimiento_vista_previa_3x_15: 5024542998494109231
+      movimiento_vista_previa_3x_2: -3718856126341288276
+      movimiento_vista_previa_3x_3: -6202301634734141725
+      movimiento_vista_previa_3x_4: -3028489924585678693
+      movimiento_vista_previa_3x_5: 1606287291233554334
+      movimiento_vista_previa_3x_6: 8353330059177315282
+      movimiento_vista_previa_3x_7: 953044727481203748
+      movimiento_vista_previa_3x_8: -8539170390628786406
+      movimiento_vista_previa_3x_9: 677635624068752556
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

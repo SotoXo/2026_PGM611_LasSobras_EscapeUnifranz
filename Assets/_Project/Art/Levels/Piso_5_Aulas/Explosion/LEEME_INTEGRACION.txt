@@ -1,0 +1,25 @@
+La bomba del inventario usa bomba.png (8 x 8, filtro Point, 32 px/unidad).
+El muro del piso 3 muestra la animación de bomba_sprites.png con sus tiempos JSON.
+
+En los escombros del piso 5 se usa chatarra_explosion_sprites.png completa:
+20 fotogramas de 64 x 64. Incluye la bomba encajada, su parpadeo, la explosión
+y los restos. Se conservan las duraciones del JSON, sin duplicar por encima
+el efecto de explosion_efecto_sprites.png, que ya está incluido en la secuencia.
+
+La bomba espera 5 segundos con una cuenta visible. Durante la espera se repiten
+los cuatro fotogramas de parpadeo. A los 5 segundos comienza el fotograma 4 de
+explosión, conservando los tiempos originales de los cuadros restantes.
+En ese momento se desactiva la colisión de la chatarra y la explosión quita
+4 corazones una sola vez al jugador si está dentro de 2 unidades de distancia.
+Al terminar aparece chatarra_destruida.png, sin hitbox. El estado y el tiempo
+transcurrido se conservan al guardar/cargar y se detienen al pausar el juego.
+La colisión pertenece al objeto interactuable para que no bloquee su propio
+raycast de interacción con E; otros muros siguen bloqueando la interacción.
+
+Los cuadros de 64 x 64 tienen margen transparente. La animación se alinea por
+los pies del dibujo original: desplazamiento de -16, -12 píxeles respecto a
+la esquina inferior izquierda del sprite original; no por el centro del lienzo.
+
+Generado contiene los sprites de Unity. Para regenerar después de exportar los
+PNG/JSON desde LibreSprite: EscapeUNIFRANZ.EditorTools.BombArtSetup.Build.
+Se conservan las fuentes ASEPRITE y los PNG originales del autor.

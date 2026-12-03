@@ -1,0 +1,962 @@
+fileFormatVersion: 2
+guid: 3bbabf145dc0f664a8be69dd81118395
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4522672344566033462
+    second: explotar_abajo_sprites_0
+  - first:
+      213: 4498275992468046261
+    second: explotar_abajo_sprites_1
+  - first:
+      213: 7301269616585101239
+    second: explotar_abajo_sprites_2
+  - first:
+      213: 5961797651207214604
+    second: explotar_abajo_sprites_3
+  - first:
+      213: -113832892001163982
+    second: explotar_abajo_sprites_4
+  - first:
+      213: 6985335217902832711
+    second: explotar_abajo_sprites_5
+  - first:
+      213: -588465929351507430
+    second: explotar_abajo_sprites_6
+  - first:
+      213: -2591273235349902439
+    second: explotar_abajo_sprites_7
+  - first:
+      213: 5812153807035743066
+    second: explotar_abajo_sprites_8
+  - first:
+      213: -8734498854261637459
+    second: explotar_abajo_sprites_9
+  - first:
+      213: -2271308938310914130
+    second: explotar_abajo_sprites_10
+  - first:
+      213: -3933497330889664385
+    second: explotar_abajo_sprites_11
+  - first:
+      213: 7104928008478996645
+    second: explotar_abajo_sprites_12
+  - first:
+      213: 5934059533502761683
+    second: explotar_abajo_sprites_13
+  - first:
+      213: 2096310459353937441
+    second: explotar_abajo_sprites_14
+  - first:
+      213: -375736693512358665
+    second: explotar_abajo_sprites_15
+  - first:
+      213: -2171945839468043014
+    second: explotar_abajo_sprites_16
+  - first:
+      213: 6012686798369205822
+    second: explotar_abajo_sprites_17
+  - first:
+      213: -7294026423030191804
+    second: explotar_abajo_sprites_18
+  - first:
+      213: -1454129465503971808
+    second: explotar_abajo_sprites_19
+  - first:
+      213: -8446863624823030700
+    second: explotar_abajo_sprites_20
+  - first:
+      213: -631976293596179205
+    second: explotar_abajo_sprites_21
+  - first:
+      213: 567474335665178464
+    second: explotar_abajo_sprites_22
+  - first:
+      213: 4715306948268302713
+    second: explotar_abajo_sprites_23
+  - first:
+      213: 8703272819033764322
+    second: explotar_abajo_sprites_24
+  - first:
+      213: 1856651276793842445
+    second: explotar_abajo_sprites_25
+  - first:
+      213: -4921652173530631736
+    second: explotar_abajo_sprites_26
+  - first:
+      213: -6299321956850998787
+    second: explotar_abajo_sprites_27
+  - first:
+      213: -5169094371461195202
+    second: explotar_abajo_sprites_28
+  - first:
+      213: 5105525211777702005
+    second: explotar_abajo_sprites_29
+  - first:
+      213: -482575400957478266
+    second: explotar_abajo_sprites_30
+  - first:
+      213: 3945353556072361473
+    second: explotar_abajo_sprites_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_0
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 110
+        width: 57
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac398aaf67d3c31c0800000000000000
+      internalID: -4522672344566033462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_1
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 110
+        width: 57
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b1c9b8ae261d6e30800000000000000
+      internalID: 4498275992468046261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_2
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 108
+        width: 50
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bf48e15802535560800000000000000
+      internalID: 7301269616585101239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_3
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 108
+        width: 50
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c06d6f6706f8cb250800000000000000
+      internalID: 5961797651207214604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_4
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 100
+        width: 51
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 235e38c76959b6ef0800000000000000
+      internalID: -113832892001163982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_5
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 98
+        width: 54
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74ccf1cee55e0f060800000000000000
+      internalID: 6985335217902832711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_6
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 102
+        width: 51
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a125596ea5955d7f0800000000000000
+      internalID: -588465929351507430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_7
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 108
+        width: 54
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99bedfab8b2f90cd0800000000000000
+      internalID: -2591273235349902439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_8
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 12
+        width: 56
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5bbc48e71be8a050800000000000000
+      internalID: 5812153807035743066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_9
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 12
+        width: 60
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daebda4c193d8c680800000000000000
+      internalID: -8734498854261637459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_10
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 12
+        width: 62
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eafeec4fd80ba70e0800000000000000
+      internalID: -2271308938310914130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_11
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 12
+        width: 58
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f78df53a4096969c0800000000000000
+      internalID: -3933497330889664385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_12
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 53
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a83d145166c99260800000000000000
+      internalID: 7104928008478996645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_13
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 34
+        width: 37
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dac37aa4b30a5250800000000000000
+      internalID: 5934059533502761683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_14
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 32
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1263abc8147971d10800000000000000
+      internalID: 2096310459353937441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_15
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 54
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f4bd1ec77d19caf0800000000000000
+      internalID: -375736693512358665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_16
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 54
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af4ae1734c2bbd1e0800000000000000
+      internalID: -2171945839468043014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_17
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 52
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3e2a7a59ca517350800000000000000
+      internalID: 6012686798369205822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_18
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 52
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 449e8f81d9966ca90800000000000000
+      internalID: -7294026423030191804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_19
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 54
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 026053794f4e1dbe0800000000000000
+      internalID: -1454129465503971808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_20
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 56
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45c31406946b6ca80800000000000000
+      internalID: -8446863624823030700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_21
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 39
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf45bb9c8e4ca37f0800000000000000
+      internalID: -631976293596179205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_22
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 42
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0674974d6e210e700800000000000000
+      internalID: 567474335665178464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_23
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 43
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 971a67acfa2207140800000000000000
+      internalID: 4715306948268302713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_24
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 46
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e1f1d9548c38c870800000000000000
+      internalID: 8703272819033764322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_25
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 36
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0b8211df7624c910800000000000000
+      internalID: 1856651276793842445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_26
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 28
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c17da89c67c2bbb0800000000000000
+      internalID: -4921652173530631736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_27
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 12
+        width: 56
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df1e3143e005498a0800000000000000
+      internalID: -6299321956850998787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_28
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 24
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3a95926e00b348b0800000000000000
+      internalID: -5169094371461195202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_29
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 12
+        width: 50
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5789fcf31287ad640800000000000000
+      internalID: 5105525211777702005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_30
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 12
+        width: 50
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68a7698ca3c8d49f0800000000000000
+      internalID: -482575400957478266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_abajo_sprites_31
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 12
+        width: 50
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10e6407e726b0c630800000000000000
+      internalID: 3945353556072361473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      explotar_abajo_sprites_0: -4522672344566033462
+      explotar_abajo_sprites_1: 4498275992468046261
+      explotar_abajo_sprites_10: -2271308938310914130
+      explotar_abajo_sprites_11: -3933497330889664385
+      explotar_abajo_sprites_12: 7104928008478996645
+      explotar_abajo_sprites_13: 5934059533502761683
+      explotar_abajo_sprites_14: 2096310459353937441
+      explotar_abajo_sprites_15: -375736693512358665
+      explotar_abajo_sprites_16: -2171945839468043014
+      explotar_abajo_sprites_17: 6012686798369205822
+      explotar_abajo_sprites_18: -7294026423030191804
+      explotar_abajo_sprites_19: -1454129465503971808
+      explotar_abajo_sprites_2: 7301269616585101239
+      explotar_abajo_sprites_20: -8446863624823030700
+      explotar_abajo_sprites_21: -631976293596179205
+      explotar_abajo_sprites_22: 567474335665178464
+      explotar_abajo_sprites_23: 4715306948268302713
+      explotar_abajo_sprites_24: 8703272819033764322
+      explotar_abajo_sprites_25: 1856651276793842445
+      explotar_abajo_sprites_26: -4921652173530631736
+      explotar_abajo_sprites_27: -6299321956850998787
+      explotar_abajo_sprites_28: -5169094371461195202
+      explotar_abajo_sprites_29: 5105525211777702005
+      explotar_abajo_sprites_3: 5961797651207214604
+      explotar_abajo_sprites_30: -482575400957478266
+      explotar_abajo_sprites_31: 3945353556072361473
+      explotar_abajo_sprites_4: -113832892001163982
+      explotar_abajo_sprites_5: 6985335217902832711
+      explotar_abajo_sprites_6: -588465929351507430
+      explotar_abajo_sprites_7: -2591273235349902439
+      explotar_abajo_sprites_8: 5812153807035743066
+      explotar_abajo_sprites_9: -8734498854261637459
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

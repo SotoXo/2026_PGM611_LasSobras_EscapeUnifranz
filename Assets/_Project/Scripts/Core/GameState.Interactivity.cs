@@ -22,7 +22,7 @@ namespace EscapeUNIFRANZ.Core
             knownMapPoints != null && !knownMapPoints.Contains(null) && HasValidMapExploration();
         public string SelectedItemId => selectedItemId;
         public bool FlashlightOn => flashlightOn;
-        public bool HasActiveFlashlight => HasItem("flashlight") && flashlightOn;
+        public bool HasActiveFlashlight => HasItem("flashlight") && flashlightOn && FlashlightChargeSeconds > 0f;
         public IReadOnlyList<string> DiscoveredZones => discoveredZones;
         public IReadOnlyList<KnownMapPoint> KnownMapPoints => knownMapPoints;
         public bool SelectItem(string id)
@@ -38,7 +38,7 @@ namespace EscapeUNIFRANZ.Core
         public bool ApplyContextItem(string expected,bool consume)
         { return CheckContextItem(expected)==ContextItemResult.Ready && (!consume || TryUseItem(expected)); }
         public bool ToggleFlashlight()
-        { if (!HasItem("flashlight")) return false; flashlightOn=!flashlightOn; InventoryChanged?.Invoke(); return true; }
+        { if (!HasItem("flashlight") || (!flashlightOn && FlashlightChargeSeconds<=0f)) return false; flashlightOn=!flashlightOn; InventoryChanged?.Invoke(); return true; }
         public bool DiscoverZone(string id)
         { if (string.IsNullOrWhiteSpace(id) || discoveredZones.Contains(id)) return false; discoveredZones.Add(id); MapKnowledgeChanged?.Invoke(); return true; }
         public bool IsZoneDiscovered(string id)=>discoveredZones.Contains(id);

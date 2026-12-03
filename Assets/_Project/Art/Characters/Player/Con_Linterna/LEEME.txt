@@ -1,0 +1,29 @@
+PERSONAJE PRINCIPAL CON LINTERNA
+
+Basado en los cuatro archivos originales de outputs/Personaje y en Linterna/linterna.png.
+Cuatro direcciones: abajo, izquierda, derecha y arriba.
+Tres fotogramas por dirección, conservando los pasos del personaje original.
+Tamaño de todos los fotogramas: 32 × 32 píxeles, con transparencia.
+
+Editables
+*_linterna.aseprite: tres capas (Personaje original, Mano sujetando, Linterna).
+Linterna compacta de 4 × 4 píxeles, con cuerpo gris y lente clara. La mano se dibuja encima del mango para mostrar el agarre. Se ajustó su posición en las cuatro direcciones.
+
+Exportaciones
+personaje_linterna_4_direcciones.png: hoja de 96 × 128, tres columnas y cuatro filas.
+Orden de filas: abajo, izquierda, derecha, arriba.
+*_sprites.png y *_sprites.json: hojas y tiempos por dirección.
+*_00.png a *_02.png: fotogramas individuales.
+*_caminar.gif: caminata por dirección.
+vista_previa_6x.png: ampliación de la hoja.
+vista_previa_animada_6x.gif: vista animada conjunta.
+
+El sprite frontal original mide 23 × 25. Se colocó dentro del lienzo 32 × 32 con desplazamiento x=4, y=0, conservando sus píxeles originales.
+Los demás originales mantienen su posición en el lienzo 32 × 32.
+
+Unity
+Usar Sprite Mode Multiple, celdas de 32 × 32, Filter Mode Point y Compression None.
+Las animaciones exportadas usan 140 ms por fotograma.
+La linterna está integrada como objeto sostenido; el haz de iluminación del escenario se puede añadir en el motor.
+
+

@@ -2208,6 +2208,33 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 855ebf1c961a4a8ba7c95f960da2c49c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: EscapeUNIFRANZ.Runtime::EscapeUNIFRANZ.Player.PlayerVisualController
+  flashlightController: {fileID: 22100000, guid: b92d6bb799997dc4fbf558052ccd023c, type: 2}
+  flashlightSprites:
+  - {fileID: 21300000, guid: 8afdc69d2a2c6e84b8dc77f01d5c76be, type: 3}
+  - {fileID: 21300000, guid: 6bd1f7400cfbce1478d7ee7ad210efb2, type: 3}
+  - {fileID: 21300000, guid: 662f0908b2869094394cddf14dcc8d6b, type: 3}
+  - {fileID: 21300000, guid: 39aacf412ce5a9f47a8a2ad221c87f0f, type: 3}
+  - {fileID: 21300000, guid: 2e032ae217341c14aada8d8a75e8df6d, type: 3}
+  - {fileID: 21300000, guid: 1c53cc9dbf18bfb4a9f3379a2a0b3d0a, type: 3}
+  - {fileID: 21300000, guid: 72992c73abcc7214882f352617e90f71, type: 3}
+  - {fileID: 21300000, guid: faab2c6543b5f554480226abf3d6a61b, type: 3}
+  - {fileID: 21300000, guid: 1165ff6fab37f174fb833aeede527513, type: 3}
+  - {fileID: 21300000, guid: 69a031fffc128da43923b67a8fe531db, type: 3}
+  - {fileID: 21300000, guid: 0482b66fa73bde648baa9bfe71a19312, type: 3}
+  - {fileID: 21300000, guid: ab77b0bacfb579a42b5cc0751fc4bed4, type: 3}
+  flashlightLensPixels:
+  - {x: 10, y: 11.5}
+  - {x: 10, y: 11.5}
+  - {x: 10, y: 11.5}
+  - {x: 23, y: 18.5}
+  - {x: 23, y: 18.5}
+  - {x: 23, y: 18.5}
+  - {x: 10.5, y: 13}
+  - {x: 10.5, y: 13}
+  - {x: 10.5, y: 13}
+  - {x: 24.5, y: 13}
+  - {x: 24.5, y: 13}
+  - {x: 24.5, y: 13}
   movement: {fileID: 168605709}
   spriteRenderer: {fileID: 280045155}
   animator: {fileID: 280045154}
@@ -2311,6 +2338,7 @@ MonoBehaviour:
   immediateLight: {fileID: 1468901011}
   forwardLight: {fileID: 440215217}
   immediateRadius: 1.1
+  flashlightPeripheralRadius: 2.2
   immediateIntensity: 0.38
   immediateFalloff: 0.72
   forwardRange: 6.8
@@ -9384,6 +9412,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: a0a2381a6b8f48247b0dd16c4ba62205, type: 2}
   - {fileID: 11400000, guid: 560d4ba9395413a4fb50bb8c7ca31f33, type: 2}
   - {fileID: 11400000, guid: f0f1747405354574884ef95160e2b401, type: 2}
+  - {fileID: 11400000, guid: c12fa7e8d0f705140b7467fb19d569f3, type: 2}
+  - {fileID: 11400000, guid: b0e909f145a5c914ea2efb1afbc3f441, type: 2}
+  - {fileID: 11400000, guid: 27882e2073a55dd42ab3f8720a8e87a8, type: 2}
+  - {fileID: 0}
   equipmentLabel: {fileID: 1574550789}
   pickupLabel: {fileID: 1851398429}
   pickupIcon: {fileID: 1302547172}
@@ -9405,237 +9437,315 @@ MonoBehaviour:
   bindings:
   - cue: 0
     clip: {fileID: 8300000, guid: 73a0579c04fcafc4fbd729bd5ec11525, type: 3}
+    variations: []
     volume: 0.12
   - cue: 1
     clip: {fileID: 8300000, guid: 546b67f03ac3b4e48b9e7aa7bf19f61b, type: 3}
+    variations: []
     volume: 0.12
   - cue: 2
     clip: {fileID: 8300000, guid: fc9940bf08b64404fa19db96099470ee, type: 3}
+    variations: []
     volume: 0.086
   - cue: 3
     clip: {fileID: 8300000, guid: 58c20b7f360dcd64e8b11b462e101c34, type: 3}
+    variations: []
     volume: 0.28
   - cue: 4
     clip: {fileID: 8300000, guid: 85564035550c80347a97a934cdd144fd, type: 3}
+    variations: []
     volume: 0.45
   - cue: 5
     clip: {fileID: 8300000, guid: b63440faeb7c8444f9474abd12fcf96f, type: 3}
+    variations: []
     volume: 0.27
   - cue: 6
     clip: {fileID: 8300000, guid: ea93c95e25234204ab37da0fcec6b8d8, type: 3}
+    variations: []
     volume: 0.24
   - cue: 7
     clip: {fileID: 8300000, guid: cd60b8e91f5d9fa4d91bb3a10460ae23, type: 3}
+    variations: []
     volume: 0.19
   - cue: 8
     clip: {fileID: 8300000, guid: 7cf2929098aa42d459dd1e96fb75716e, type: 3}
+    variations: []
     volume: 0.28
   - cue: 9
     clip: {fileID: 8300000, guid: 15c112085e2d60c4fb32cfa3f37b0ebc, type: 3}
+    variations: []
     volume: 0.23
   - cue: 10
     clip: {fileID: 8300000, guid: 11e2018483ee6c64d8fc60994b1c5e68, type: 3}
+    variations: []
     volume: 0.37
   - cue: 11
     clip: {fileID: 8300000, guid: 804f21a7fb2c90e429dd5187d04aca6a, type: 3}
+    variations: []
     volume: 0.2
   - cue: 12
     clip: {fileID: 8300000, guid: 59be7ebd2a7694846b42bec079d22be5, type: 3}
+    variations: []
     volume: 0.35
   - cue: 13
     clip: {fileID: 8300000, guid: 11e2018483ee6c64d8fc60994b1c5e68, type: 3}
+    variations: []
     volume: 0.37
   - cue: 14
     clip: {fileID: 8300000, guid: 90082e4a9a7eef24ba93856cf9772c59, type: 3}
+    variations: []
     volume: 0.48
   - cue: 15
     clip: {fileID: 8300000, guid: 301e0f9d767812947855b4b910f8401d, type: 3}
+    variations: []
     volume: 0.25
   - cue: 16
     clip: {fileID: 8300000, guid: a0ab2e16e8fb90c40a6132d9ceabe7f8, type: 3}
+    variations: []
     volume: 0.43
   - cue: 17
     clip: {fileID: 8300000, guid: a0ab2e16e8fb90c40a6132d9ceabe7f8, type: 3}
+    variations: []
     volume: 0.43
   - cue: 18
     clip: {fileID: 8300000, guid: a0ab2e16e8fb90c40a6132d9ceabe7f8, type: 3}
+    variations: []
     volume: 0.43
   - cue: 19
     clip: {fileID: 8300000, guid: 467b7b99e782fd14b9ec0d958997133e, type: 3}
+    variations: []
     volume: 0.43
   - cue: 20
     clip: {fileID: 8300000, guid: 467b7b99e782fd14b9ec0d958997133e, type: 3}
+    variations: []
     volume: 0.43
   - cue: 21
     clip: {fileID: 8300000, guid: 467b7b99e782fd14b9ec0d958997133e, type: 3}
+    variations: []
     volume: 0.43
   - cue: 22
     clip: {fileID: 8300000, guid: a16d1d07b137b9d479eeca20d4b31ac4, type: 3}
+    variations: []
     volume: 0.52
   - cue: 23
     clip: {fileID: 8300000, guid: a16d1d07b137b9d479eeca20d4b31ac4, type: 3}
+    variations: []
     volume: 0.52
   - cue: 24
     clip: {fileID: 8300000, guid: cf75c0b77e7a6fb4da668577f560caf5, type: 3}
+    variations: []
     volume: 0.58
   - cue: 25
     clip: {fileID: 8300000, guid: 59be7ebd2a7694846b42bec079d22be5, type: 3}
+    variations: []
     volume: 0.35
   - cue: 26
     clip: {fileID: 8300000, guid: 467b7b99e782fd14b9ec0d958997133e, type: 3}
+    variations: []
     volume: 0.43
   - cue: 27
     clip: {fileID: 8300000, guid: 467b7b99e782fd14b9ec0d958997133e, type: 3}
+    variations: []
     volume: 0.43
   - cue: 28
     clip: {fileID: 8300000, guid: 58c20b7f360dcd64e8b11b462e101c34, type: 3}
+    variations: []
     volume: 0.28
   - cue: 29
     clip: {fileID: 8300000, guid: a16d1d07b137b9d479eeca20d4b31ac4, type: 3}
+    variations: []
     volume: 0.52
   - cue: 30
     clip: {fileID: 8300000, guid: 58c20b7f360dcd64e8b11b462e101c34, type: 3}
+    variations: []
     volume: 0.28
   - cue: 31
     clip: {fileID: 8300000, guid: 59de785a8ef99444d98bfeeb339cf576, type: 3}
+    variations: []
     volume: 0.23
   - cue: 32
     clip: {fileID: 8300000, guid: e05b97da260b2bc4fa0dbde707f0e014, type: 3}
+    variations: []
     volume: 0.33
   - cue: 33
     clip: {fileID: 8300000, guid: 301e0f9d767812947855b4b910f8401d, type: 3}
+    variations: []
     volume: 0.25
   - cue: 34
     clip: {fileID: 8300000, guid: cd60b8e91f5d9fa4d91bb3a10460ae23, type: 3}
+    variations: []
     volume: 0.19
   - cue: 35
     clip: {fileID: 8300000, guid: 59de785a8ef99444d98bfeeb339cf576, type: 3}
+    variations: []
     volume: 0.23
   - cue: 36
     clip: {fileID: 8300000, guid: 11e2018483ee6c64d8fc60994b1c5e68, type: 3}
+    variations: []
     volume: 0.37
   - cue: 37
     clip: {fileID: 8300000, guid: e05b97da260b2bc4fa0dbde707f0e014, type: 3}
+    variations: []
     volume: 0.33
   - cue: 38
     clip: {fileID: 8300000, guid: 85564035550c80347a97a934cdd144fd, type: 3}
+    variations: []
     volume: 0.45
   - cue: 39
     clip: {fileID: 8300000, guid: 85564035550c80347a97a934cdd144fd, type: 3}
+    variations: []
     volume: 0.45
   - cue: 40
     clip: {fileID: 8300000, guid: 58c20b7f360dcd64e8b11b462e101c34, type: 3}
+    variations: []
     volume: 0.28
   - cue: 41
     clip: {fileID: 8300000, guid: e7d703a250e26fa4a98a3c39f7f41a68, type: 3}
+    variations: []
     volume: 0.53
   - cue: 42
     clip: {fileID: 8300000, guid: 85564035550c80347a97a934cdd144fd, type: 3}
+    variations: []
     volume: 0.45
   - cue: 43
     clip: {fileID: 8300000, guid: 0bbc511eb7b306b41ab9b3c3c116f3ec, type: 3}
+    variations: []
     volume: 0.72
   - cue: 44
     clip: {fileID: 8300000, guid: ee96e78123290fb42b49d51a16c4bd96, type: 3}
+    variations: []
     volume: 0.49
   - cue: 45
     clip: {fileID: 8300000, guid: b4e58fc672c68a74692af32d17c23376, type: 3}
+    variations: []
     volume: 0.42
   - cue: 46
     clip: {fileID: 8300000, guid: 84e16047020e29c4b8a0a29e7050e7ac, type: 3}
+    variations: []
     volume: 0.5
   - cue: 47
     clip: {fileID: 8300000, guid: 5bc3eec065c934844b503ee10d255a1b, type: 3}
+    variations: []
     volume: 0.58
   - cue: 48
     clip: {fileID: 8300000, guid: fe2d10eb105dd5446a921fc94bca9d3e, type: 3}
+    variations: []
     volume: 0.26
   - cue: 49
     clip: {fileID: 8300000, guid: fe2d10eb105dd5446a921fc94bca9d3e, type: 3}
+    variations: []
     volume: 0.26
   - cue: 50
     clip: {fileID: 8300000, guid: cd60b8e91f5d9fa4d91bb3a10460ae23, type: 3}
+    variations: []
     volume: 0.19
   - cue: 51
     clip: {fileID: 8300000, guid: cd60b8e91f5d9fa4d91bb3a10460ae23, type: 3}
+    variations: []
     volume: 0.19
   - cue: 52
     clip: {fileID: 8300000, guid: 59de785a8ef99444d98bfeeb339cf576, type: 3}
+    variations: []
     volume: 0.23
   - cue: 53
     clip: {fileID: 8300000, guid: 59de785a8ef99444d98bfeeb339cf576, type: 3}
+    variations: []
     volume: 0.23
   - cue: 54
     clip: {fileID: 8300000, guid: 7cf2929098aa42d459dd1e96fb75716e, type: 3}
+    variations: []
     volume: 0.28
   - cue: 55
     clip: {fileID: 8300000, guid: e05b97da260b2bc4fa0dbde707f0e014, type: 3}
+    variations: []
     volume: 0.33
   - cue: 56
     clip: {fileID: 8300000, guid: 301e0f9d767812947855b4b910f8401d, type: 3}
+    variations: []
     volume: 0.25
   - cue: 57
     clip: {fileID: 8300000, guid: 804f21a7fb2c90e429dd5187d04aca6a, type: 3}
+    variations: []
     volume: 0.2
   - cue: 58
     clip: {fileID: 8300000, guid: 11e2018483ee6c64d8fc60994b1c5e68, type: 3}
+    variations: []
     volume: 0.37
   - cue: 59
     clip: {fileID: 8300000, guid: 301e0f9d767812947855b4b910f8401d, type: 3}
+    variations: []
     volume: 0.25
   - cue: 60
     clip: {fileID: 8300000, guid: 15c112085e2d60c4fb32cfa3f37b0ebc, type: 3}
+    variations: []
     volume: 0.23
   - cue: 61
     clip: {fileID: 8300000, guid: a24414dc52abd974bb9e383f501ef908, type: 3}
+    variations: []
     volume: 0.58
   - cue: 62
     clip: {fileID: 8300000, guid: f11945a49c8b95c41aba68dcdc23beb1, type: 3}
+    variations: []
     volume: 0.46
   - cue: 63
     clip: {fileID: 8300000, guid: 09098eb5b12b06e44b6249b6b87fad69, type: 3}
+    variations: []
     volume: 0.55
   - cue: 64
     clip: {fileID: 8300000, guid: 0c49874b429445243a9f9d23b09239b6, type: 3}
+    variations: []
     volume: 0.26
   - cue: 65
     clip: {fileID: 8300000, guid: 748d8e3f537764d43af0a33547921328, type: 3}
+    variations: []
     volume: 0.35
   - cue: 66
     clip: {fileID: 8300000, guid: 29f6a290d15cdd445bfaf5d977c130fc, type: 3}
+    variations: []
     volume: 0.35
   - cue: 67
     clip: {fileID: 8300000, guid: cb683622e596a114bbafdeb5264a3478, type: 3}
+    variations: []
     volume: 0.48
   - cue: 68
     clip: {fileID: 8300000, guid: a9801ed5a4f2a7a4ca2aaafb6a78404d, type: 3}
+    variations: []
     volume: 0.42
   - cue: 69
     clip: {fileID: 8300000, guid: 849e42693ab15c9408d27cc07b5615da, type: 3}
+    variations: []
     volume: 0.56
   - cue: 70
     clip: {fileID: 8300000, guid: 6053d704cffc1274eb3d83d34c08e797, type: 3}
+    variations: []
     volume: 0.53
   - cue: 71
     clip: {fileID: 8300000, guid: a6e1c37732cd40e7a30994d367894fe5, type: 3}
+    variations: []
     volume: 0.7
   - cue: 72
     clip: {fileID: 8300000, guid: ea0b5b46f132433a9f21405f192bff8f, type: 3}
+    variations: []
     volume: 0.5
   - cue: 73
     clip: {fileID: 8300000, guid: a78c77eb57394d69be1cb9ee082479e6, type: 3}
+    variations: []
     volume: 0.6
   - cue: 74
     clip: {fileID: 8300000, guid: ca6667c69591406fab5bffeff65f1cd5, type: 3}
+    variations: []
     volume: 0.7
   - cue: 75
     clip: {fileID: 8300000, guid: e808137ae2f8468d88498da29488f8fa, type: 3}
+    variations: []
     volume: 0.35
   - cue: 76
     clip: {fileID: 8300000, guid: 3f0b7e5add8841ba98f652381f63171e, type: 3}
+    variations: []
     volume: 0.35
   - cue: 77
     clip: {fileID: 8300000, guid: 91db809b85de4e51af739348caac6260, type: 3}
+    variations: []
     volume: 0.35
   effects: {fileID: 1409467493}
   ambience: {fileID: 944393606}
@@ -26906,9 +27016,6 @@ MonoBehaviour:
   playerMarker: {fileID: 441337764}
   markerTemplate: {fileID: 1051731383}
   zoneLabel: {fileID: 2074878466}
-  floorPlan: {fileID: 0}
-  nearbyLabel: {fileID: 0}
-  playerSmoothTime: 0.08
 --- !u!114 &1595020294
 MonoBehaviour:
   m_ObjectHideFlags: 0

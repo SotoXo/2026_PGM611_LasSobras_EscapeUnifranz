@@ -224,7 +224,7 @@ namespace EscapeUNIFRANZ.Narrative
                 liftButtons[index].interactable = available;
                 liftIndicators[index].color = available || here ? liftGreen : liftRed;
                 liftIndicators[index].text = here ? "PISO ACTUAL" : index == liftSelection ? "SELECCIONADO" :
-                    available ? "AUTORIZADO" : "BLOQUEADO";
+                    available ? "AUTORIZADO" : index==2||index==3 ? "FUERA DE SERVICIO" : "BLOQUEADO";
             }
         }
 

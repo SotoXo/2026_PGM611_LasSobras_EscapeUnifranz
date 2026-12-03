@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26e033ca2e1ffe44b9fb37f935b843e0, type: 3}
+  m_Name: MapaDelPiso
+  m_EditorClassIdentifier: EscapeUNIFRANZ.Runtime::EscapeUNIFRANZ.World.FloorMapArt
+  floor: 5
+  ground: {fileID: 2800000, guid: 4d5504663b0540819583a1e9f7f1eba1, type: 3}
+  walls: {fileID: 2800000, guid: 69282365a08248f594cbe51982947d49, type: 3}
+  objects: {fileID: 2800000, guid: f74c66f3df25497994efa33df3f6e67b, type: 3}
+  decoration: {fileID: 0}
+  chatarraPuerta: {fileID: 2800000, guid: 9246239b23817a24aac7332611b3fbd7, type: 3}
+  preview: {fileID: 2800000, guid: 3af9bf7b86e4446abf5e852d0b2f886d, type: 3}
+  editablePath: Assets/_Project/Art/Levels/Piso_5_Aulas/Piso_5_editable.ase
+  scenePath: Assets/_Project/Scenes/Zones/Z10_Piso5Aulas.unity

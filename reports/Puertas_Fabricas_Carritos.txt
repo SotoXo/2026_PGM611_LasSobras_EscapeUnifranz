@@ -1,0 +1,45 @@
+Puertas metálicas y producción de carritos
+
+Piso 4:
+- Puerta animada del taller alineada al hueco de la guía del asset.
+- Dos carritos patrullan dentro del taller desde el inicio.
+- Cada 40 segundos de juego sale un carrito; 6 autos totales como máximo,
+  contando los 4 originales y 2 nuevos. La fábrica después deja de producir.
+- La apertura automática permite pasar a los robots, pero bloquea al jugador.
+- Tarjeta de seguridad recogible en el pasillo exterior del taller.
+- E con la tarjeta autoriza la entrada y mantiene la puerta abierta.
+- Memoria USB recogible dentro del taller.
+- Las máquinas ensamblan con el contenedor cerrado. La apertura ocurre
+  únicamente al entregar un carrito: fotogramas 17-21, espera en el 21
+  completamente abierto y cierre después de que sale el auto.
+- Los autos nuevos salen desde cada máquina y recorren el taller hasta
+  atravesar la puerta metálica, antes de empezar su patrulla exterior.
+
+Piso 5:
+- Salida de carritos en la puerta ya dibujada junto a las escaleras derechas.
+- Un carrito cada 40 segundos, hasta 6 autos contando los 3 originales.
+- Aparecen a mitad de la primera escalera, suben y atraviesan la puerta.
+- Se utiliza la animación nativa de la puerta del piso 5 sin girarla.
+- Puerta automática exclusiva para autos: el jugador no puede entrar por ella.
+- La escalera de conexión entre pisos permanece transitable.
+
+Los registros de producción y autorización persisten en la partida guardada.
+No se reinicia la producción al volver al piso. Se espera si la salida está
+ocupada. Los relojes se detienen cuando el juego está pausado.
+
+La navegación de los carritos permite atravesar las puertas exclusivas
+de robots mientras su barrera sigue bloqueando al jugador.
+Los carritos salen usando su propio PatrolMover2D y Rigidbody2D, con dirección
+y animación según el movimiento real. La fábrica no arrastra sus transforms.
+Las puertas se activan al acercarse el carrito. Se eliminó el espejo duplicado
+de los sprites laterales y el fondo gris del interior de la puerta de salida.
+Se abrió el hueco de colisión y sombras que faltaba detrás de la puerta del
+piso 5; la barrera específica continúa impidiendo el ingreso del jugador.
+Los registros de producción anteriores a esta corrección se reinician
+una vez, para permitir ver la salida corregida en partidas existentes.
+
+Validación: 429 pruebas EditMode aprobadas, 0 fallos.
+Resultados: reports/autonomous-factory-verified-tests.xml.
+Prueba de salida con simulación física completa hasta el pasillo en ambos pisos.
+Transparencia del centro de la puerta abierta verificada (alfa 0).
+Respaldo de escenas anterior: Builds/AutonomousFactoryBefore.

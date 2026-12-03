@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!221 &22100000
+AnimatorOverrideController:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: PlayerFlashlight
+  m_Controller: {fileID: 9100000, guid: 31455720346c372449a0337cf2235282, type: 2}
+  m_Clips:
+  - m_OriginalClip: {fileID: 7400000, guid: 1cc57ccf381a20c41abfdc08dae72685, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 14e49a1bebd642442a2679f27cd12dab, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: cf6caf2fcb3f09b4b932554018ab7dc5, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: fd52fdfd16ade33479608d8a526f0949, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 593b1f3033c053841b43d434972af519, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e89ef589a0343554c9edcb77a6ca7c07, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 3edbad87ca299224e870ec86e770c941, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: e14e6c095f3ff6e4290a52d53484197b, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 8fa8db4f30b2cf946b17e914eb8a14d6, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 03708b8cbf052dd4ca2c867014e3a1e7, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 85c1e9c1acb558c4d94fdec03fca3d7b, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 67260c367d10fac489bac91ad62f5f0f, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: 7b2a9ac381267b2478d07025ec568824, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 40a843b85a534e44bb0e83f201f3a179, type: 2}
+  - m_OriginalClip: {fileID: 7400000, guid: a776ccfe11f0922459c7100cfac6dc5e, type: 2}
+    m_OverrideClip: {fileID: 7400000, guid: 9133f41efd68b73418caec58274b64b1, type: 2}

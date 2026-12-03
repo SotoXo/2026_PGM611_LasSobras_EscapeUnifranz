@@ -1,0 +1,6 @@
+PISO 4
+Abre Piso_4_editable.ase en LibreSprite. Las imágenes PNG y sus assets de Unity están en Mapa.
+Exporta cada capa manteniendo el nombre, tamaño y posición originales. Si cambias paredes o mueves muebles, actualiza también las colisiones de su escena en Unity.
+Los pisos 4 y 5 tienen texturas, sprites y GUID independientes del piso 3.
+
+Taller de mecánica y electrónica: aula grande de la derecha. Las dos estaciones animadas usan Taller_Mecanica_Electronica/montaje_sprites.png y sus tiempos originales. El editable del piso incluye el estado estático. Para reconstruir la escena con las animaciones, ejecutar EscapeUNIFRANZ.EditorTools.Floor4WorkshopSetup.Build en Unity. Se conserva el acceso al piso según la progresión actual del ascensor.

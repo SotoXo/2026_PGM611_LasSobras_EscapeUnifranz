@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="7" result="Passed" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-11-26 13:56:13Z" end-time="2026-11-26 13:56:14Z" duration="0,8099082">
+  <test-suite type="TestSuite" id="1000" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="300" result="Passed" start-time="2026-11-26 13:56:13Z" end-time="2026-11-26 13:56:14Z" duration="0.809908" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1376" name="EscapeUNIFRANZ.Tests.EditMode.dll" fullname="D:/Unity/EscapeGrupo/Builds/ElevatorSelectorProject/Library/ScriptAssemblies/EscapeUNIFRANZ.Tests.EditMode.dll" runstate="Runnable" testcasecount="300" result="Passed" start-time="2026-11-26 13:56:13Z" end-time="2026-11-26 13:56:14Z" duration="0.793834" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="10732" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1377" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="300" result="Passed" start-time="2026-11-26 13:56:13Z" end-time="2026-11-26 13:56:14Z" duration="0.785281" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1378" name="Tests" fullname="EscapeUNIFRANZ.Tests" runstate="Runnable" testcasecount="300" result="Passed" start-time="2026-11-26 13:56:13Z" end-time="2026-11-26 13:56:14Z" duration="0.774917" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1379" name="EditMode" fullname="EscapeUNIFRANZ.Tests.EditMode" runstate="Runnable" testcasecount="300" result="Passed" start-time="2026-11-26 13:56:13Z" end-time="2026-11-26 13:56:14Z" duration="0.764825" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1363" name="UpperFloorMissionTests" fullname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests" classname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-11-26 13:56:13Z" end-time="2026-11-26 13:56:14Z" duration="0.755348" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1370" name="CameraAlertSendsTheNearestRobotAndTurnsItsLightRed" fullname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests.CameraAlertSendsTheNearestRobotAndTurnsItsLightRed" methodname="CameraAlertSendsTheNearestRobotAndTurnsItsLightRed" classname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests" runstate="Runnable" seed="1936002465" result="Passed" start-time="2026-11-26 13:56:13Z" end-time="2026-11-26 13:56:13Z" duration="0.369978" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1364" name="CraftingConsumesExactlyOneBatteryAndElectronicsBox" fullname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests.CraftingConsumesExactlyOneBatteryAndElectronicsBox" methodname="CraftingConsumesExactlyOneBatteryAndElectronicsBox" classname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests" runstate="Runnable" seed="1285035261" result="Passed" start-time="2026-11-26 13:56:13Z" end-time="2026-11-26 13:56:13Z" duration="0.003068" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1369" name="FoxAppearsOnlyOnceAndHasNoNearbyEnemies" fullname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests.FoxAppearsOnlyOnceAndHasNoNearbyEnemies" methodname="FoxAppearsOnlyOnceAndHasNoNearbyEnemies" classname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests" runstate="Runnable" seed="1547974714" result="Passed" start-time="2026-11-26 13:56:13Z" end-time="2026-11-26 13:56:14Z" duration="0.097504" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1371" name="MineIgnoresThePlayerAndDestroysAnEnemyThatStepsOnIt" fullname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests.MineIgnoresThePlayerAndDestroysAnEnemyThatStepsOnIt" methodname="MineIgnoresThePlayerAndDestroysAnEnemyThatStepsOnIt" classname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests" runstate="Runnable" seed="1196883333" result="Passed" start-time="2026-11-26 13:56:14Z" end-time="2026-11-26 13:56:14Z" duration="0.017551" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1368" name="RescueWaitsForBothCrabsToBeDefeated" fullname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests.RescueWaitsForBothCrabsToBeDefeated" methodname="RescueWaitsForBothCrabsToBeDefeated" classname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests" runstate="Runnable" seed="150046146" result="Passed" start-time="2026-11-26 13:56:14Z" end-time="2026-11-26 13:56:14Z" duration="0.118052" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1367" name="UpperFloorsHaveSuppliesAndSeparatedPatrols" fullname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests.UpperFloorsHaveSuppliesAndSeparatedPatrols" classname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-11-26 13:56:14Z" end-time="2026-11-26 13:56:14Z" duration="0.118618" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1365" name="UpperFloorsHaveSuppliesAndSeparatedPatrols(&quot;Z09_Piso4Aulas&quot;,4)" fullname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests.UpperFloorsHaveSuppliesAndSeparatedPatrols(&quot;Z09_Piso4Aulas&quot;,4)" methodname="UpperFloorsHaveSuppliesAndSeparatedPatrols" classname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests" runstate="Runnable" seed="1717193741" result="Passed" start-time="2026-11-26 13:56:14Z" end-time="2026-11-26 13:56:14Z" duration="0.063341" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1366" name="UpperFloorsHaveSuppliesAndSeparatedPatrols(&quot;Z10_Piso5Aulas&quot;,5)" fullname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests.UpperFloorsHaveSuppliesAndSeparatedPatrols(&quot;Z10_Piso5Aulas&quot;,5)" methodname="UpperFloorsHaveSuppliesAndSeparatedPatrols" classname="EscapeUNIFRANZ.Tests.EditMode.UpperFloorMissionTests" runstate="Runnable" seed="454238160" result="Passed" start-time="2026-11-26 13:56:14Z" end-time="2026-11-26 13:56:14Z" duration="0.049403" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/victus/AppData/LocalLow/UNIFRANZ/EscapeUNIFRANZ\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

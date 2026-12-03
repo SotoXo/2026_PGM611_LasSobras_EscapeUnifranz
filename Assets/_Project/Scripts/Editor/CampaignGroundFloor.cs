@@ -18,7 +18,7 @@ namespace EscapeUNIFRANZ.EditorTools
 {
     public static class CampaignGroundFloor
     {
-        private const string MapPath = "Assets/_Project/Art/Levels/nivel1_planta_baja/nivel1_planta_baja.prefab";
+        private const string MapPath = "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Piso_1_PlantaBaja.prefab";
         private const string MaterialPath = "Assets/_Project/Art/Levels/GroupWorldLit.mat";
 
         [MenuItem("Escape UNIFRANZ/Campaña/Reconectar planta baja")]

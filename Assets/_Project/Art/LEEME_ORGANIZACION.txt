@@ -1,0 +1,36 @@
+GUÍA DE ART
+
+Characters: personaje principal, enemigos y NPCs. Player/Official conserva el
+personaje original; Player/Con_Linterna contiene sus poses con linterna.
+NPCs/Rescate y NPCs/Zorro contienen los personajes secundarios.
+Enemies/Legacy conserva un sprite todavía usado por las escenas antiguas.
+
+Environment: muebles, basureros y expendedoras en Props; cámaras en Seguridad.
+Items: baterías, carnet, computadoras, electrónica, minas, latas y linterna.
+Los efectos de lanzamiento están en Items/Latas/Efectos.
+UI: menú, inventario, pausa, victoria, derrota, marcos, objetivos y HUD/Vidas.
+Puzzles: arte de los minijuegos. Lighting: animaciones y recursos de luz.
+Shared/Generated/Misiones: sprites, ítems y prefabs generados que comparten
+las cámaras, minas y personajes de los pisos superiores.
+
+MAPAS
+Levels contiene una carpeta independiente para cada uno de los cinco pisos.
+Cada carpeta conserva Piso_X_editable.ase y MapaDelPiso.asset.
+En Mapa, las capas base se llaman piso.png, muros.png y objetos.png.
+MapaCompleto.png es la vista compuesta. El piso 5 añade chatarra_puerta.png.
+El taller del piso 4 está en Taller_Mecanica_Electronica.
+Generated, Generados, RefreshGenerated y TallerGenerado son recursos derivados:
+edita las fuentes PNG/ASE, no estos assets generados.
+Referencias, Anterior y Extras conservan material previo o de consulta.
+
+CRITERIOS DE LIMPIEZA
+Se trasladan siempre el archivo y su .meta juntos para conservar el GUID.
+Los pisos mantienen texturas privadas aunque algunas sean visualmente iguales.
+Los sprites.json de varias direcciones y fotogramas idénticos dentro de una
+animación se conservan: forman parte de la secuencia, no son copias sobrantes.
+Se conservan editables, exportaciones y vistas previas junto a sus recursos.
+Los duplicados exactos sin referencias, el ZIP de entrega y el registro de
+herramienta se archivaron fuera de Assets, en Builds/ArtCleanupBefore/Archived.
+La copia anterior completa y el manifiesto de movimientos están en esa carpeta
+de respaldo. No recrees las antiguas carpetas ajustes_assets ni archivos UI
+sueltos en la raíz de Art.

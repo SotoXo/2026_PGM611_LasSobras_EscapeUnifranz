@@ -1,0 +1,15 @@
+Muerte y taller del piso 4
+
+Al perder la última vida, el juego congela al jugador y al mundo y mantiene
+el mapa visible durante 2 segundos reales. Después muestra Perdiste.
+La animación de explosión puede terminar durante esta espera.
+
+La habitación derecha del piso 4 contiene dos carritos nuevos, uno por
+máquina de montaje. Cuando el jugador está cerca, la puerta se abre y
+queda abierta mientras sale el carrito. Después empieza a patrullar
+en un espacio libre del taller. Cada máquina entrega uno por visita al piso.
+
+Validación: 427 pruebas EditMode aprobadas, 0 fallos.
+Resultados: reports/death-workshop-verified-tests.xml
+Escena y código del proyecto principal comparados con la copia validada.
+Respaldo anterior: Builds/DeathWorkshopBefore.

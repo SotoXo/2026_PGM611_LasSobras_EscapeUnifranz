@@ -1,0 +1,21 @@
+ESCALERAS CENTRALES: PISO 4 -> PISO 3
+
+Se aplica el recorrido por capas a las escaleras centrales junto al ascensor:
+Mapa4 -> primer tramo central -> intermedio gris -> segundo tramo -> Mapa3.
+El mapa del piso 4 se oculta en el intermedio y el del piso 3 aparece al terminar
+el segundo tramo. Se conservan la suspensión de colisiones/enemigos del piso
+oculto, el retroceso por el primer tramo y la llegada sin rebotes.
+
+La conexión 5 -> 4 sigue por el acceso anterior. Su llegada en el piso 4
+permanece independiente; el descenso al 3 se inicia en el centro del piso 4.
+Cada recorrido tiene sus propios identificadores de llegada para que no se
+seleccione por error la escalera de la esquina al cargar el piso 3.
+
+El primer tramo usa los 38 x 68 píxeles de la escalera central del mapa, a
+32 px/unidad, sin deformarlo. Se ajustaron únicamente las colisiones y los
+sprites de esa zona; las puertas del ascensor y los demás objetos se conservan.
+
+Pruebas: reports/middle-stairs-tests.xml — 419 aprobadas, 0 fallidas.
+Incluyen la ruta central con la hitbox real, destinos y spawns únicos,
+conservación de la ruta 5 -> 4 y las demás pruebas del juego.
+Respaldo previo: Builds/MiddleStairsBefore.

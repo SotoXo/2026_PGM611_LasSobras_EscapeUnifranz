@@ -1,0 +1,546 @@
+fileFormatVersion: 2
+guid: 7d16a416e20d652449f5648cc393dfd2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6860509545886447823
+    second: movimiento_4_direcciones_0
+  - first:
+      213: -2316407090033900467
+    second: movimiento_4_direcciones_1
+  - first:
+      213: 1746264692063330006
+    second: movimiento_4_direcciones_2
+  - first:
+      213: -4590498836547062743
+    second: movimiento_4_direcciones_3
+  - first:
+      213: -5427003958412407099
+    second: movimiento_4_direcciones_4
+  - first:
+      213: 2446401042785937883
+    second: movimiento_4_direcciones_5
+  - first:
+      213: 1952149973467470857
+    second: movimiento_4_direcciones_6
+  - first:
+      213: 7542287900347038459
+    second: movimiento_4_direcciones_7
+  - first:
+      213: 1488052779920820149
+    second: movimiento_4_direcciones_8
+  - first:
+      213: -2792438994343651174
+    second: movimiento_4_direcciones_9
+  - first:
+      213: -1551852026466216413
+    second: movimiento_4_direcciones_10
+  - first:
+      213: -1488884359853689288
+    second: movimiento_4_direcciones_11
+  - first:
+      213: -3113327799868876634
+    second: movimiento_4_direcciones_12
+  - first:
+      213: 8909606578596024780
+    second: movimiento_4_direcciones_13
+  - first:
+      213: 7478263220684574755
+    second: movimiento_4_direcciones_14
+  - first:
+      213: -5841933465789745187
+    second: movimiento_4_direcciones_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: movimiento_4_direcciones_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 197
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc8fcbc551d653f50800000000000000
+      internalID: 6860509545886447823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_4_direcciones_1
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 197
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d44455346087adfd0800000000000000
+      internalID: -2316407090033900467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_4_direcciones_2
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 197
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dedd3e3c7afb3810800000000000000
+      internalID: 1746264692063330006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_4_direcciones_3
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 197
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 924b4c131a54b40c0800000000000000
+      internalID: -4590498836547062743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_4_direcciones_4
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 133
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce803047a86fa4b0800000000000000
+      internalID: -5427003958412407099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_4_direcciones_5
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 133
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd9a66d69cc53f120800000000000000
+      internalID: 2446401042785937883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_4_direcciones_6
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 133
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90c11d4de0e671b10800000000000000
+      internalID: 1952149973467470857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_4_direcciones_7
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 133
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfa79e572e69ba860800000000000000
+      internalID: 7542287900347038459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_4_direcciones_8
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 70
+        width: 57
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b7863a8e10a6a410800000000000000
+      internalID: 1488052779920820149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_4_direcciones_9
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 70
+        width: 56
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a98923597834f39d0800000000000000
+      internalID: -2792438994343651174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_4_direcciones_10
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 70
+        width: 57
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 326d282ddc6b67ae0800000000000000
+      internalID: -1551852026466216413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_4_direcciones_11
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 71
+        width: 57
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 836394b209b665be0800000000000000
+      internalID: -1488884359853689288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_4_direcciones_12
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 7
+        width: 51
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a897737cdc3bc4d0800000000000000
+      internalID: -3113327799868876634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_4_direcciones_13
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 7
+        width: 50
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc113b56af745ab70800000000000000
+      internalID: 8909606578596024780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_4_direcciones_14
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 7
+        width: 51
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 320d5c517c028c760800000000000000
+      internalID: 7478263220684574755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: movimiento_4_direcciones_15
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 6
+        width: 51
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd7b22af6784deea0800000000000000
+      internalID: -5841933465789745187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      movimiento_4_direcciones_0: 6860509545886447823
+      movimiento_4_direcciones_1: -2316407090033900467
+      movimiento_4_direcciones_10: -1551852026466216413
+      movimiento_4_direcciones_11: -1488884359853689288
+      movimiento_4_direcciones_12: -3113327799868876634
+      movimiento_4_direcciones_13: 8909606578596024780
+      movimiento_4_direcciones_14: 7478263220684574755
+      movimiento_4_direcciones_15: -5841933465789745187
+      movimiento_4_direcciones_2: 1746264692063330006
+      movimiento_4_direcciones_3: -4590498836547062743
+      movimiento_4_direcciones_4: -5427003958412407099
+      movimiento_4_direcciones_5: 2446401042785937883
+      movimiento_4_direcciones_6: 1952149973467470857
+      movimiento_4_direcciones_7: 7542287900347038459
+      movimiento_4_direcciones_8: 1488052779920820149
+      movimiento_4_direcciones_9: -2792438994343651174
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -78,16 +78,22 @@ namespace EscapeUNIFRANZ.Narrative
                 InvLabel(inventoryRoot, "State", info, 596, 286, 296, 24, 17);
                 string details = current.description;
                 if (flashlight) details += Application.isMobilePlatform ? "\nEn juego, toca el botón Linterna." : "\nEn juego, pulsa F.";
-                var description = InvLabel(inventoryRoot, "Description", details, 596, 310, 296, 106, 20);
+                var description = InvLabel(inventoryRoot, "Description", details, 596, 310, 296, 84, 20);
                 description.fontSizeMin = 15;
                 InvButton(inventoryRoot, "Select", "boton_menu_seleccionado", 590, 432, 152, 44,
                     selected ? "DESELECCIONAR" : "SELECCIONAR", selected ? clear : select, 16);
                 InvButton(inventoryRoot, "Examine", "boton_menu_normal", 748, 432, 152, 44, "EXAMINAR", examine, 18);
             }
             else InvLabel(inventoryRoot, "Empty", "No llevas objetos en esta categoría.", 606, 230, 276, 130, 22);
-            if(EscapeUNIFRANZ.World.MineInventoryController.CanCraft(state))InvButton(inventoryRoot,"CraftMine","boton_menu_normal",592,470,146,26,"FABRICAR MINA",()=>controller.CraftMine(),16);
-            if(current!=null&&current.id=="crafted_mine")InvButton(inventoryRoot,"PlaceMine","boton_menu_normal",750,470,146,26,"COLOCAR MINA",()=>controller.PlaceMine(),16);
-            inventoryFeedback = InvLabel(inventoryRoot, "Feedback", Application.isMobilePlatform ? "Toca una casilla para revisar su contenido" : "Selecciona un objeto · Esc para cerrar", 100, 500, 816, 30, 15);
+            var craftBombButton=InvButton(inventoryRoot,"CraftBomb","boton_menu_normal",592,470,146,26,"FABRICAR BOMBA",()=>controller.CraftBomb(),16).GetComponent<Button>();
+            craftBombButton.interactable=state.CanCraftBomb;
+            var craftColors=craftBombButton.colors;craftColors.disabledColor=new Color(.45f,.45f,.45f,1);craftBombButton.colors=craftColors;
+            var craftMineButton=InvButton(inventoryRoot,"CraftMine","boton_menu_normal",750,470,146,26,"FABRICAR MINA",()=>controller.CraftMine(),16).GetComponent<Button>();
+            craftMineButton.interactable=state.CanCraftMine;craftMineButton.colors=craftColors;
+            if(current!=null&&current.id==GameState.MineItemId)InvButton(inventoryRoot,"PlaceMine","boton_menu_normal",750,401,146,26,"[Q] COLOCAR MINA",()=>controller.PlaceMine(),15);
+            if(current!=null&&current.id=="coffee")InvButton(inventoryRoot,"DrinkCoffee","boton_menu_normal",750,401,146,26,"BEBER (+1 VIDA)",()=>controller.DrinkCoffee(),15);
+            if(current!=null&&(current.id=="battery"||current.id=="flashlight")&&state.CanRechargeFlashlight)InvButton(inventoryRoot,"RechargeFlashlight","boton_menu_normal",750,401,146,26,"RECARGAR",()=>controller.RechargeFlashlight(),16);
+            inventoryFeedback = InvLabel(inventoryRoot, "Feedback", state.BombRecipeStatus+"\n"+state.MineRecipeStatus, 100, 500, 816, 40, 14);
             if (pages > 1)
             {
                 InvButton(inventoryRoot, "Previous", "boton_menu_normal", 118, 468, 80, 24, "<", () => { inventoryPage = (inventoryPage + pages - 1) % pages; redraw(); });

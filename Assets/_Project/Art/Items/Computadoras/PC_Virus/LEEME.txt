@@ -1,0 +1,28 @@
+Monitor gris con virus y ojo rojo
+
+El monitor mide exactamente 23 × 21 píxeles por cuadro.
+32 cuadros con fondo transparente.
+pc_virus.ase contiene Monitor gris, Pantalla virus y Ojo rojo.
+
+Etiquetas con índices desde cero
+Virus 0–7, pantalla normal que se corrompe y muestra el virus.
+Abrir ojo 8–13.
+Mirar 14–21.
+Parpadear 22–27.
+Vigilar 28–31.
+
+sprites.png mide 184 × 84 px, ocho columnas y cuatro filas.
+Cada celda mide 23 × 21.
+sprites.json conserva coordenadas, tiempos y etiquetas.
+animacion.gif tiene el tamaño nativo.
+vista_previa_12x.gif amplía los píxeles.
+Los PNG de estados también conservan 23 × 21 px.
+
+Batería independiente
+bateria_AA.png, 8 × 16 píxeles con transparencia.
+bateria_AA.ase, editable de LibreSprite.
+vista_previa_8x.png, ampliación de la batería.
+
+El GIF repite toda la secuencia para revisarla.
+En el juego, pueden activarse las etiquetas por separado.
+Usar filtro de vecino más cercano al ampliar.

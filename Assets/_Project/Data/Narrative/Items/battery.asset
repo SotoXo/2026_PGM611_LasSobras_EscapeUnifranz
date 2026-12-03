@@ -14,13 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: EscapeUNIFRANZ.Runtime::EscapeUNIFRANZ.Narrative.ItemData
   id: battery
   displayName: "Bater\xEDa port\xE1til"
-  description: "Alimentaci\xF3n auxiliar para el panel de Entrada."
-  examineText: "Bater\xEDa de respaldo. Sus contactos encajan en el panel de acceso.
-    Inst\xE1lala primero; despu\xE9s tendr\xE1s que reparar ENERG\xCDA y DATOS."
-  icon: {fileID: -8131423462172128821, guid: 1eb3204f997c9404ab37e29dba8b8777, type: 3}
+  description: "Repuesto para la linterna, el panel de Entrada o la fabricaci\xF3n
+    de minas."
+  examineText: "Repuesto para la linterna: 3 minutos por carga. Se encuentra en basureros:
+    una por basurero y dos por piso. Tambi\xE9n sirve para el panel y para fabricar
+    minas."
+  icon: {fileID: 21300000, guid: 4921275db65d428439cb8a304405a087, type: 3}
   fallbackIcon: BAT
   consumable: 1
-  stackable: 0
+  stackable: 1
   placeholderIcon: 0
   category: 2
   immediateUse: 0

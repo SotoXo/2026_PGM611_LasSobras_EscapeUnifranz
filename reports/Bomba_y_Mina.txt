@@ -1,0 +1,24 @@
+BOMBA Y MINA — OBJETOS SEPARADOS
+
+Bomba: crafted_bomb. Receta: 2 pilas + 1 kit de electrónica + 1 botón.
+Usar E junto a los escombros del piso 5; consume una bomba y reproduce la secuencia,
+retira el sprite y su colisión. El paso permanece abierto al guardar/cargar.
+La puerta de la cuarta capa conserva su dibujo y colisión.
+Se conserva el uso de bomba para el muro del piso 3 y el retraso del ojo.
+Hay un botón adicional, de una sola recogida, en el basurero derecho del piso 4
+para permitir fabricar otra bomba para ese muro.
+
+Mina: crafted_mine. Receta: 1 pila + 1 kit de electrónica.
+Q o botón del inventario: colocar en el suelo. Se arma tras 1 segundo y explota
+al contacto con robots/cangrejos. No destruye muros ni escombros y no consume
+el botón de la receta de bomba. La bomba no se puede colocar como mina con Q.
+
+El inventario tiene dos botones de fabricación, cantidades y descripciones
+independientes. La mina conserva su sprite; la bomba usa bomba.png de
+Art/Levels/Piso_5_Aulas/Explosion, sin reutilizar la imagen de mina.
+
+Verificación: reports/bomb-mine-separation-tests.xml — 405 aprobadas, 0 fallidas.
+Incluye recetas atómicas, guardado/carga, rechazo de minas como bomba, explosión
+de mina sin romper muro, colisión despejada con la hitbox real del personaje,
+conservación de la puerta y las conexiones de la escalera entre pisos 5/4/3.
+Respaldo previo: Builds/BombMineBefore.

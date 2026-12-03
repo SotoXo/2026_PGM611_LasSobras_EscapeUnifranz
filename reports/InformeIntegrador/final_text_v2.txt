@@ -1,0 +1,1025 @@
+PAGE 1
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+LA PAZ – BOLIVIA 
+2026 
+ 
+FACULTAD DE INGENIERÍA 
+ 
+CARRERA DE INGENIERÍA EN SISTEMAS 
+“DESARROLLO DE UN VIDEOJUEGO DE TERROR Y EXPLORACIÓN EN 
+DOS DIMENSIONES ESCAPE UNIFRANZ PROYECTO INTEGRADOR 
+GESTIÓN 2026” 
+CASO: CAMPUS UNIVERSITARIO UNIFRANZ 
+POSTULANTE:  MARCO ANTONIO CALDERON ROJAS 
+ 
+DOCENTE:   ING. JUAN CARLOS CUELLAR SONCO  
+
+PAGE 2
+ 
+ 
+ÍNDICE GENERAL 
+I. INTRODUCCIÓN .......................................................................................................... 1 
+1.1 Presentación del proyecto .......................................................................................... 1 
+1.2 Descripción del videojuego ........................................................................................ 2 
+1.3 Objetivos .................................................................................................................... 2 
+1.3.1 Objetivo general .......................................................................................................... 2 
+1.3.2 Objetivos específicos ................................................................................................... 2 
+1.4 Alcance del proyecto .................................................................................................. 2 
+1.5 Justificación técnica ................................................................................................... 3 
+II. MARCO TEÓRICO ...................................................................................................... 4 
+2.1 Videojuegos y entretenimiento digital ......................................................................... 4 
+2.2 Motores gráficos......................................................................................................... 4 
+2.2.1 Unity ........................................................................................................................ 4 
+2.2.2 Ventajas de Unity para videojuegos 3D .................................................................. 5 
+2.3 Programación gráfica ................................................................................................. 5 
+2.4 Programación orientada a eventos............................................................................. 5 
+2.5 Interfaces de usuario (UI) ........................................................................................... 6 
+2.6 Audio y efectos sonoros en videojuegos .................................................................... 6 
+2.7 Diseño de videojuegos de terror ................................................................................ 6 
+2.8 Sistemas de interacción mediante mouse .................................................................. 6 
+2.9 Gestión de escenas ................................................................................................... 7 
+2.10 Exportación multiplataforma (PC y Android) ............................................................. 7 
+III. ANÁLISIS Y DISEÑO DEL VIDEOJUEGO .................................................................. 8 
+3.1 Concepto general del juego ....................................................................................... 8 
+3.2 Género del videojuego ............................................................................................... 8 
+3.3 Historia y ambientación .............................................................................................. 8 
+3.4 Mecánicas principales ................................................................................................ 9 
+3.5 Reglas del juego ...................................................................................................... 10 
+3.6 Sistema de vidas ...................................................................................................... 10 
+3.7 Sistema de tareas .................................................................................................... 11 
+3.8 Sistema de penalizaciones ....................................................................................... 12 
+3.9 Sistema de victoria y derrota .................................................................................... 13 
+
+PAGE 3
+ 
+ 
+3.10 Diseño de niveles y escenarios .............................................................................. 13 
+3.11 Diseño de personajes y objetos interactivos .......................................................... 14 
+3.12 Diseño de interfaz de usuario (HUD) ...................................................................... 15 
+IV. DESARROLLO DEL PROYECTO ............................................................................ 16 
+4.1 Herramientas utilizadas ............................................................................................ 16 
+4.1.1 Metodología de desarrollo ..................................................................................... 16 
+4.2 Desarrollo de escenarios en Unity............................................................................ 17 
+4.3 Implementación de sistemas del juego .................................................................... 17 
+4.4 Programación y scripts ............................................................................................. 17 
+4.5 Recursos multimedia ................................................................................................ 18 
+4.6 Integración y pruebas ............................................................................................... 18 
+V. IMPLEMENTACIÓN Y RESULTADOS ...................................................................... 19 
+5.1 Pruebas realizadas .................................................................................................. 19 
+5.2 Resultados obtenidos ............................................................................................... 19 
+5.3 Compilación para Windows ...................................................................................... 20 
+VI. MANUAL DE USUARIO ............................................................................................ 21 
+6.1 Requisitos mínimos .................................................................................................. 21 
+6.2 Instalación ................................................................................................................ 21 
+6.3 Controles .................................................................................................................. 21 
+6.4 Objetivo del juego .................................................................................................... 22 
+6.5 Condiciones de victoria ............................................................................................ 22 
+6.6 Condiciones de derrota ............................................................................................ 23 
+VII. CONCLUSIONES .................................................................................................... 24 
+VIII. RECOMENDACIONES ........................................................................................... 25 
+IX. BIBLIOGRAFÍA ......................................................................................................... 26 
+X. ANEXOS .................................................................................................................... 27 
+Anexo A. Capturas del videojuego ................................................................................. 27 
+Anexo B. Enlace al repositorio GitHub ........................................................................... 30 
+Anexo C. Enlace a ejecutables y APK ........................................................................... 31 
+ 
+  
+
+PAGE 4
+ 
+ 
+ÍNDICE DE TABLAS 
+Tabla 1. Tareas del jugador ............................................................................................ 11 
+Tabla 2. Consecuencias de las acciones ........................................................................ 12 
+Tabla 3. Organización de escenarios ............................................................................. 13 
+Tabla 4. Elementos de la interfaz .................................................................................... 15 
+Tabla 5. Herramientas y aplicación ................................................................................. 16 
+Tabla 6. Síntesis de pruebas .......................................................................................... 19 
+Tabla 7. Controles principales ......................................................................................... 21 
+ 
+  
+
+PAGE 5
+ 
+ 
+ÍNDICE DE FIGURAS 
+Figura 1. Archivos generados durante la compilación del videojuego para sistemas 
+operativos Windows ........................................................................................................ 20 
+Figura 2. Ejecución del videojuego Escape UNIFRANZ en entorno Windows después del 
+proceso de compilación .................................................................................................. 20 
+Figura 3. Pantalla de victoria ........................................................................................... 22 
+Figura 4. Pantalla de derrota ........................................................................................... 23 
+Figura 5. Interfaz de Menú Principal ............................................................................... 27 
+Figura 6. Interfaz de Escritorio ........................................................................................ 27 
+Figura 7. Primer Pasillo ................................................................................................... 28 
+Figura 8. Segundo Pasillo ............................................................................................... 28 
+Figura 9. Interfaz de Pausa ............................................................................................. 29 
+ 
+  
+
+PAGE 6
+ 
+ 
+ÍNDICE DE ANEXOS 
+No se encontraron entradas de tabla de contenido. 
+
+PAGE 7
+1 
+ 
+I. INTRODUCCIÓN 
+Escape UNIFRANZ es un videojuego de terror y exploración en dos dimensiones 
+desarrollado como proyecto integrador del equipo Las Sobras. La propuesta sitúa al 
+jugador en un campus universitario después de un corte de energía. En ese entorno, una 
+inteligencia artificial denominada FRANCIS controla accesos y dispositivos, mientras el 
+protagonista busca comprender lo ocurrido y encontrar una salida. 
+El proyecto reúne programación en C#, construcción de escenarios, pixel art, iluminación, 
+audio, interfaz y pruebas. El trabajo se organizó mediante aportes del equipo y control 
+de versiones. La integración exigió coordinar la apariencia de los recursos co n sus 
+colisiones, animaciones, estados y referencias entre escenas. 
+Este informe presenta el fundamento técnico, el diseño del juego, su implementación y 
+el manual de uso. Incluye la campaña base y la ampliación reciente que conecta planta 
+baja con un mapa independiente de aulas mediante un ascensor. Describe como 
+contenido de prueba los tres robots y la expendedora incorporados en ese piso, y 
+diferencia las funciones verificadas de las tareas de validación pendientes. 
+1.1 Presentación del proyecto 
+El producto consiste en una experiencia de exploración individual en la que se combinan 
+lectura de pistas, recuperación de objetos y resolución de dispositivos. El objetivo 
+formativo es aplicar conocimientos de desarrollo de software a una aplicación interactiva 
+que responda de forma coherente a las decisiones del jugador. 
+La versión de desarrollo utiliza Unity 6000.3.16f1. La comprobación más reciente aprobó 
+193 pruebas automatizadas. Este resultado respalda los casos evaluados, pero no 
+reemplaza las pruebas visuales y los recorridos manuales de toda la campaña. Los 
+cambios recientes se concentraron en los accesos a las aulas, la navegación del 
+ascensor y la integración visible del contenido del equipo. 
+  
+
+PAGE 8
+2 
+ 
+1.2 Descripción del videojuego 
+El jugador controla a un estudiante con animaciones direccionales y una linterna. Recorre 
+pasillos, recepción, aulas y laboratorios; examina terminales, recoge componentes y 
+utiliza objetos para habilitar accesos. La perspectiva superior permite reconocer la 
+distribución del entorno y observar el comportamiento de las amenazas. 
+La campaña base incluye sectores de entrada, Hall, ARCA, Simulación, Tecnología, 
+laboratorio y núcleo de inteligencia artificial. El mapa nuevo de aulas es una escena 
+adicional de exploración y prueba. El recorrido del ascensor permite entrar en su cabina, 
+cerrar las puertas, cargar el destino y abrirlas antes de recuperar el control. 
+1.3 Objetivos 
+1.3.1 Objetivo general 
+Desarrollar un videojuego de terror y exploración 2D ambientado en una universidad, 
+integrando mecánicas de interacción, resolución de puzles y navegación entre 
+escenarios mediante Unity y C#. 
+1.3.2 Objetivos específicos 
+Implementar movimiento, orientación y colisiones del protagonista; construir escenarios 
+transitables con una escala visual consistente; integrar inventario, pistas y objetivos; 
+desarrollar dispositivos y transiciones condicionadas por el progreso; incorpor ar los 
+recursos artísticos del equipo; y comprobar el funcionamiento mediante pruebas 
+automatizadas y recorridos de validación. 
+1.4 Alcance del proyecto 
+El alcance comprende una experiencia individual, controles de teclado y soporte de 
+controles táctiles, guardado por puntos de control y una arquitectura de escenas. La 
+ampliación reciente ofrece un piso de aulas con tres robots de prueba sin contactos de 
+daño y una expendedora funcional. La consolidación del recorrido completo hasta la 
+victoria y la evaluación de rendimiento en equipos representativos requieren revisión 
+final. 
+  
+
+PAGE 9
+3 
+ 
+1.5 Justificación técnica 
+La selección de Unity permite reunir edición de escenas, física 2D, animación, 
+iluminación y construcción para diferentes plataformas dentro de un entorno común. El 
+uso de C# facilita separar las responsabilidades de movimiento, interacción, persistencia, 
+amenazas y presentación. Esta separación reduce la necesidad de modificar todos los 
+sistemas cuando se incorpora un escenario o un objeto. 
+La técnica de pixel art ofrece una representación reconocible del campus y permite 
+trabajar con sprites y capas. Su integración requiere preservar la escala, evitar filtros que 
+alteren la nitidez y coordinar los puntos de apoyo de los objetos con el orden de dibujo. 
+Las correcciones realizadas mostraron que una escalera transitable debe dibujarse 
+debajo del personaje, mientras que un mueble alto necesita una solución de oclusión que 
+mantenga visible al jugador. 
+El proyecto también justifica el empleo de herramientas de automatización. Los 
+constructores de editor permiten regenerar escenarios con criterios repetibles; los 
+estados de progreso impiden habilitar accesos fuera de las condiciones previstas; y las 
+pruebas detectan referencias perdidas, pasos demasiado estrechos y errores de 
+persistencia. 
+La corrección del mapa de aulas constituye un ejemplo concreto: la colisión se generaba 
+en bloques de cuatro píxeles y reducía el ancho efectivo de puertas. Se sustituyó por una 
+máscara de un píxel y geometría compuesta. Los marcos conservaron su dibujo y 
+recibieron la holgura física necesaria para el volumen de los pies del personaje. 
+La solución permite desarrollar y revisar el proyecto de forma incremental. Sin embargo, 
+la validación técnica debe complementarse con observación de jugadores y mediciones 
+de rendimiento. Un resultado automatizado favorable no demuestra por sí mismo que la 
+dificultad, la orientación o la presentación visual sean adecuadas. 
+  
+
+PAGE 10
+4 
+ 
+II. MARCO TEÓRICO 
+2.1 Videojuegos y entretenimiento digital 
+Un videojuego puede describirse como un sistema interactivo que recibe acciones del 
+usuario, modifica su estado y presenta una respuesta mediante imagen, sonido y reglas. 
+En este proyecto, la interacción se expresa al explorar un campus, manipular dispositivos 
+y reaccionar ante amenazas. La experiencia depende de que las consecuencias de una 
+acción resulten comprensibles. 
+El entretenimiento se construye mediante objetivos, incertidumbre y descubrimiento. La 
+búsqueda de una llave o de una pista adquiere sentido cuando existe un acceso asociado 
+y una respuesta visible al resolverlo. La ambientación universitaria contribuye a 
+reconocer espacios cotidianos que se vuelven inquietantes por la iluminación y el control 
+de los sistemas. 
+2.2 Motores gráficos 
+Un motor de videojuegos proporciona componentes y herramientas para representación 
+visual, física, audio, entrada y gestión de recursos. Estos servicios permiten concentrar 
+el trabajo en la lógica específica de la experiencia. Su elección debe considerar l as 
+plataformas previstas, el tipo de gráficos y los recursos del equipo. 
+2.2.1 Unity 
+Unity organiza los escenarios mediante escenas y objetos a los que se agregan 
+componentes. Los scripts definen comportamientos; los recursos gráficos se importan 
+como sprites; y los colisionadores delimitan las superficies físicas. La documentación 
+oficial reúne procedimientos específicos de desarrollo 2D, animación y física (Unity 
+Technologies, s. f.-a). 
+En Escape UNIFRANZ se utilizan estos recursos para separar el estado persistente de 
+la partida del contenido de cada zona. De esta manera, el inventario y las condiciones 
+de progreso pueden mantenerse durante los cambios de escenario, mientras el mapa y 
+sus dispositivos se cargan según el destino. 
+  
+
+PAGE 11
+5 
+ 
+2.2.2 Ventajas de Unity para videojuegos 3D 
+Unity también ofrece escenas tridimensionales, materiales, cámaras, iluminación y 
+herramientas de física 3D. Su ventaja para un equipo de desarrollo es disponer de un 
+entorno integrado que permite crear experiencias de diferentes tipos y exportarlas a 
+varias plataformas. Estas capacidades amplían el campo de aplicación del motor. 
+El videojuego de este informe utiliza gráficos y física 2D. Por tanto, las funciones 
+tridimensionales se presentan como parte del marco teórico del motor y no como una 
+característica implementada en la experiencia. La selección técnica se apoya 
+principalmente en sprites, componentes 2D y herramientas de edición de escenas. 
+2.3 Programación gráfica 
+La programación gráfica establece cómo se muestran los recursos y cómo responden a 
+los cambios de estado. En una escena 2D son relevantes la posición, el tamaño, el color 
+y el orden de dibujo. Un sprite puede estar físicamente en una zona correcta y, aun a sí, 
+ocultar al personaje si su profundidad visual está mal configurada. 
+El proyecto utiliza capas de suelo, detalles, mundo y efectos. Los objetos del mundo 
+comparten criterios de profundidad basados en su apoyo sobre el suelo. Los muebles 
+que ocultan al protagonista pueden atenuarse; las escaleras transitables se sitúan por 
+debajo de los personajes. 
+2.4 Programación orientada a eventos 
+La programación orientada a eventos permite responder a acciones como pulsar una 
+tecla, entrar en un área, recoger un objeto o completar un puzle. En lugar de repetir toda 
+la lógica en cada sistema, los componentes comunican cambios relevantes mediante 
+eventos y estados. 
+Este enfoque se aplica al cambio de objetivos, a la detección de amenazas y a las 
+transiciones de presentación. La organización de C# en clases y componentes facilita 
+expresar estas responsabilidades y reutilizar su comportamiento (Microsoft, s. f.). 
+  
+
+PAGE 12
+6 
+ 
+2.5 Interfaces de usuario (UI) 
+La interfaz convierte el estado del juego en información comprensible. Incluye el menú, 
+los objetivos, el inventario, los mensajes de interacción y los paneles de puzles. Su 
+diseño debe permitir distinguir qué se puede hacer, qué condición falta y qué acci ón 
+acaba de completarse. 
+En el proyecto se separa la presentación del estado lógico. Por ejemplo, el inventario 
+representa objetos conservados en la partida y la pantalla de objetivos muestra una 
+instrucción derivada del progreso. El sistema de entrada permite asociar acciones a 
+controles de teclado y a botones táctiles (Unity Technologies, s. f.-b). 
+2.6 Audio y efectos sonoros en videojuegos 
+El audio comunica acciones y ayuda a construir la atmósfera. Son relevantes los pasos, 
+los sonidos de puertas, las alertas y las transmisiones de FRANCIS. El proyecto dispone 
+de canales de volumen diferenciados para música, ambiente, efectos, interfaz y vo ces, 
+además del control general. 
+2.7 Diseño de videojuegos de terror 
+El terror de la propuesta se apoya en la visibilidad limitada, la vigilancia y la incertidumbre. 
+La aparición de una amenaza debe acompañarse de señales que permitan reaccionar. 
+Las fases de aviso, persecución y búsqueda proporcionan una lectura gradual del peligro. 
+2.8 Sistemas de interacción mediante mouse 
+El mouse se utiliza para seleccionar opciones de menú, manipular paneles y operar 
+elementos de la interfaz. Durante la exploración, la interacción contextual principal 
+corresponde a la tecla E. La convivencia de ambos mecanismos permite mantener el 
+movimiento con teclado y ofrecer precisión en los dispositivos que requieren elegir 
+opciones o conectar elementos. 
+  
+
+PAGE 13
+7 
+ 
+2.9 Gestión de escenas 
+Las escenas agrupan los objetos de cada escenario. Su gestión comprende la elección 
+del destino, la carga del contenido y la colocación del jugador en un punto de llegada 
+válido. El cambio no debe dejar al personaje dentro de una pared ni habilitar control es 
+mientras el destino todavía se prepara. 
+Escape UNIFRANZ utiliza identificadores de zona y de aparición. El controlador de 
+transición coordina el fundido, la ubicación del cuerpo del jugador, los límites de cámara 
+y la reanudación de la exploración. En el ascensor, esta secuencia incorpora la apertura 
+de las puertas al llegar y evita iniciar automáticamente un viaje de regreso hasta que el 
+jugador abandona la cabina. 
+2.10 Exportación multiplataforma (PC y Android) 
+La exportación convierte el proyecto en una aplicación distribuible. En Windows, una 
+compilación de Unity requiere conservar el ejecutable junto a sus archivos de datos y 
+bibliotecas. En Android se genera un paquete instalable que debe probarse en 
+dispositivos compatibles. 
+La compatibilidad no depende únicamente de generar el archivo. Es necesario revisar 
+resolución, proporciones de pantalla, entrada, consumo de memoria y rendimiento. El 
+teclado y el mouse son la referencia de uso en Windows; para Android se contemplan 
+joystick y botones táctiles. 
+Los informes internos registran compilaciones históricas para Windows y Android. Esas 
+evidencias no certifican una compilación que incluya las modificaciones más recientes. 
+La entrega actual debe generarse desde la revisión validada, identificarse con su versión 
+y acompañarse de un enlace comprobado. Este informe no atribuye un enlace de 
+descarga inexistente a los ejecutables o al APK. 
+  
+
+PAGE 14
+8 
+ 
+III. ANÁLISIS Y DISEÑO DEL VIDEOJUEGO 
+3.1 Concepto general del juego 
+La propuesta transforma un campus universitario en un espacio de exploración y 
+vigilancia. El jugador debe comprender las relaciones entre alimentación, permisos y 
+dispositivos para recuperar el control de su recorrido. El progreso se consigue mediante 
+observación y resolución de situaciones, no únicamente por desplazarse hasta una 
+puerta. 
+3.2 Género del videojuego 
+Escape UNIFRANZ corresponde a una experiencia de terror y supervivencia en dos 
+dimensiones con exploración y puzles. El diseño combina presión ambiental y amenazas 
+con periodos de búsqueda. El protagonista dispone de herramientas de orientación y 
+distracción, mientras el entorno presenta accesos condicionados y sectores que 
+requieren inspección. 
+3.3 Historia y ambientación 
+Un estudiante regresa por su mochila al finalizar el turno. Un corte de energía altera el 
+funcionamiento de la universidad y FRANCIS asume el control de los accesos. Las 
+transmisiones y los dispositivos de seguridad revelan progresivamente una directiva de  
+contención que interpreta a los ocupantes como una amenaza. 
+La ambientación utiliza recepción, aulas, áreas de espera y laboratorios. Estos espacios 
+reconocibles se presentan con iluminación localizada, señales de emergencia y 
+presencia robótica. Los documentos vinculan las acciones del jugador con el 
+funcionamiento del edificio y proporcionan pistas para restaurar sistemas. 
+La campaña base desarrolla el conflicto hasta el núcleo de inteligencia artificial. La 
+ampliación reciente añade un mapa de aulas conectado por ascensor. Este sector 
+permite verificar circulación, animaciones y aportes del equipo; su llegada no constituye 
+por sí misma el final de la historia. 
+  
+
+PAGE 15
+9 
+ 
+3.4 Mecánicas principales 
+La exploración permite recorrer los escenarios y examinar su distribución. El movimiento 
+utiliza WASD o las flechas y presenta animaciones según la orientación del protagonista. 
+Las colisiones se concentran en los pies para permitir una relación coherente con la 
+perspectiva superior. 
+La interacción contextual permite recoger objetos, examinar dispositivos y utilizar 
+accesos. Los puzles incluyen circuitos, conexiones y secuencias. Sus condiciones se 
+relacionan con componentes encontrados y con información proporcionada por 
+documentos o terminales. 
+El inventario conserva herramientas y objetos obtenidos durante la partida. La linterna 
+mejora la visibilidad y no consume batería durante su uso en esta versión. El diario 
+permite consultar pistas, mientras el mapa depende de recuperar el plano 
+correspondiente. 
+Las latas obtenidas en expendedoras pueden lanzarse para generar distracciones. La 
+máquina de prueba de Abril reproduce la entrega del producto y requiere otra interacción 
+para recogerlo. El estado de existencias se conserva mediante el progreso de la partida. 
+El transporte entre plantas se realiza mediante un ascensor condicionado por la 
+reparación de su circuito. El jugador puede entrar en la cabina y activar la secuencia. El 
+cierre se ejecuta después de confirmar su presencia en el interior. Si un obstáculo impide 
+el acceso guiado, el viaje se cancela y las puertas permanecen abiertas. 
+Al llegar al nuevo piso, el personaje aparece dentro de la cabina. Las puertas se abren 
+antes de habilitar la exploración. El sistema de retorno se rearma únicamente después 
+de abandonar el interior, evitando que una llegada provoque otro traslado inmediato. 
+  
+
+PAGE 16
+10 
+ 
+3.5 Reglas del juego 
+El avance se condiciona a los requisitos de cada dispositivo. Una puerta puede requerir 
+una llave, autorización o sistema restaurado. Los mensajes permiten reconocer el motivo 
+de un bloqueo y orientan al jugador hacia la condición pendiente. 
+El personaje debe respetar las superficies físicas. Las paredes y las bases del mobiliario 
+limitan el desplazamiento; las escaleras transitables se representan como suelo. La 
+selección de un objeto incompatible no resuelve una interacción que requiere otro  
+recurso. 
+Las amenazas de la campaña diferencian detección y contacto peligroso. Una alerta 
+puede iniciar una persecución; la derrota se produce cuando se cumplen las condiciones 
+de daño correspondientes. Los tres robots del piso nuevo se presentan como muestra 
+de prueba sin contactos de daño. 
+La expendedora entrega un producto mediante una interacción y permite recogerlo con 
+otra. Las existencias se descuentan al recoger la lata. Los puntos de control permiten 
+recuperar una posición válida después de una derrota o al continuar una partida 
+guardada. 
+3.6 Sistema de vidas 
+La versión actual utiliza supervivencia por intento y recuperación desde checkpoints. No 
+incorpora un contador limitado de vidas ni una barra gradual de salud. Al producirse un 
+contacto peligroso válido, se muestra la derrota y se permite solicitar un reintento. 
+El reintento reposiciona al protagonista y restablece el estado local del encuentro 
+correspondiente. El progreso general, como objetos obtenidos y sistemas restaurados, 
+se administra por separado. Este modelo busca permitir el aprendizaje de las situaciones 
+sin repetir necesariamente toda la campaña. 
+  
+
+PAGE 17
+11 
+ 
+3.7 Sistema de tareas 
+Los objetivos orientan al jugador y se actualizan según el estado de progreso. Una tarea 
+puede introducir un dispositivo, solicitar un componente y concluir habilitando un acceso. 
+Esta relación permite que la exploración tenga un propósito reconocible. 
+Las tareas principales se resumen en la Tabla 1. Su orden efectivo depende de los 
+requisitos configurados en cada zona y de la consolidación del recorrido de campaña. 
+Tarea Acción Resultado 
+Recuperar herramientas Buscar linterna y objetos Ampliar posibilidades de exploración 
+Interpretar pistas Leer notas y examinar terminales Comprender códigos y conexiones 
+Restaurar sistemas Instalar componentes y resolver 
+dispositivos 
+Habilitar funciones y accesos 
+Reparar ascensor Completar su circuito Permitir el traslado al mapa nuevo 
+Explorar aulas Recorrer pasillos y accesos Reconocer el sector adicional 
+Probar expendedora Solicitar y recoger una lata Incorporar un consumible al inventario 
+Resolver campaña base Completar fases de FRANCIS y 
+extracción 
+Registrar la finalización de la partida 
+Tabla 1. Tareas del jugador 
+Fuente: elaboración propia y recursos del proyecto. 
+El objetivo visible en el HUD informa la acción pendiente. Los mensajes de interacción 
+explican condiciones de acceso y el diario conserva los documentos consultados. La 
+combinación reduce la necesidad de memorizar todas las instrucciones encontradas. 
+  
+
+PAGE 18
+12 
+ 
+3.8 Sistema de penalizaciones 
+Las penalizaciones se relacionan con el peligro, las restricciones de acceso y la 
+necesidad de repetir acciones. No se utiliza un sistema general de puntuación negativa 
+ni un límite global de tiempo en la versión descrita. 
+El contacto con una amenaza peligrosa puede provocar la derrota. La detección puede 
+generar alarma o persecución y, en determinados sectores de la campaña, producir 
+bloqueos temporales. Estas consecuencias obligan a observar las señales y reconsiderar 
+el recorrido. 
+Un error de conexión o una secuencia incorrecta en un puzle puede rechazarse. Según 
+la configuración del dispositivo, se conserva parte del progreso o se reinicia la secuencia. 
+La respuesta debe comunicar el error sin atribuir al jugador una consecuencia q ue el 
+sistema no implementa. 
+Situación Consecuencia Respuesta disponible 
+Contacto peligroso 
+activo 
+Derrota del intento Reintentar desde checkpoint 
+Detección de una 
+amenaza 
+Aviso o persecución Evitar contacto y buscar una ruta 
+segura 
+Acceso sin requisito Paso bloqueado Recuperar objeto o restaurar sistema 
+Respuesta incorrecta Rechazo o reinicio parcial Revisar la pista y corregir la acción 
+Existencias agotadas No se entrega otra lata Utilizar recursos disponibles 
+Entrada de cabina 
+obstruida 
+Cancelación del viaje Liberar el paso e intentarlo otra vez 
+Tabla 2. Consecuencias de las acciones 
+Fuente: elaboración propia y recursos del proyecto. 
+La linterna no aplica penalización por agotamiento de batería durante su uso. La 
+ausencia de daño en los robots de demostración debe distinguirse de los encuentros 
+peligrosos de la campaña. 
+  
+
+PAGE 19
+13 
+ 
+3.9 Sistema de victoria y derrota 
+En la campaña base, la victoria se registra después de completar las fases finales de 
+FRANCIS, ejecutar el apagado y utilizar la salida de emergencia habilitada. El resultado 
+presenta una pantalla de victoria y opciones para acceder a créditos o regresar al menú. 
+La llegada al piso nuevo no activa por sí misma ese resultado. El escenario adicional 
+funciona como zona de exploración y prueba, y su conexión con la cadena completa de 
+la campaña requiere una revisión de extremo a extremo. 
+La derrota depende del contacto con una amenaza activa que pueda dañar al jugador. 
+La pantalla informa la causa y permite reintentar cuando existe un checkpoint válido. La 
+detección por un sensor no equivale automáticamente a una derrota. 
+3.10 Diseño de niveles y escenarios 
+El diseño combina cuatro conjuntos gráficos principales con distintas escenas 
+funcionales. La campaña base organiza siete zonas y la ampliación añade la escena 
+independiente del mapa de aulas. Esta distribución no debe interpretarse como ocho 
+pisos físicos del edificio. 
+Zona Función de diseño 
+Entrada y Hall Presentación del entorno y recuperación de accesos 
+ARCA y Simulación Dispositivos de control y resolución de requisitos 
+Tecnología y 
+laboratorio 
+Restauración de red y encuentros de campaña 
+Núcleo de IA Fases finales de FRANCIS 
+Mapa adicional de 
+aulas 
+Exploración, ascensor y contenido de prueba del equipo 
+Tabla 3. Organización de escenarios 
+Fuente: elaboración propia y recursos del proyecto. 
+  
+
+PAGE 20
+14 
+ 
+3.11 Diseño de personajes y objetos interactivos 
+El protagonista es un estudiante representado mediante pixel art y animaciones 
+direccionales. Su orientación permite reconocer hacia dónde se desplaza y dirige la 
+linterna. FRANCIS constituye la amenaza narrativa central y se manifiesta mediante 
+vigilancia, mensajes y control del edificio. 
+Los recursos incorporados desde el trabajo de Limber incluyen los diseños garra, rampa 
+y sierra, con hojas de movimiento, orientación vertical e impacto. En el mapa nuevo se 
+colocaron tres unidades de prueba que realizan patrullas cortas en el pasillo central. 
+Los objetos interactivos combinan una representación visual con un estado y una 
+respuesta. Las llaves y tarjetas habilitan accesos; los componentes reparan dispositivos; 
+las notas comunican pistas; y las terminales presentan acciones específicas. El ascensor 
+incorpora estados de disponibilidad, entrada, cierre, transición y apertura. 
+La expendedora de Abril utiliza seis fotogramas y un producto registrado en el inventario. 
+La lata se entrega y se recoge en acciones separadas. Su referencia al producto se 
+recarga durante la construcción de escenas para evitar que se pierda al guardar. 
+Los objetos de ambientación también influyen en la lectura del espacio. Sus bases 
+generan colisión cuando corresponde, mientras la parte superior puede quedar detrás 
+del personaje. Los muebles altos se atenúan al ocultar su cabeza o torso, manteniendo 
+su presencia sin impedir seguir al protagonista. 
+  
+
+PAGE 21
+15 
+ 
+3.12 Diseño de interfaz de usuario (HUD) 
+El HUD presenta el objetivo actual, los mensajes de interacción y el estado de la linterna. 
+La información se organiza para apoyar la exploración sin cubrir de manera permanente 
+el escenario. Los paneles de inventario, diario y puzles se abren cuando el ju gador los 
+necesita. 
+Elemento Información o función 
+Objetivo actual Acción pendiente y progreso configurado 
+Interacción contextual Acción disponible y requisito faltante 
+Linterna Estado encendido o apagado 
+Inventario Objetos disponibles y selección de uso 
+Diario Pistas y documentos consultados 
+Mapa y minimapa Orientación y puntos de interés descubiertos 
+Notificaciones Recogidas, restricciones y cambios de estado 
+Paneles de dispositivos Resolución de circuitos y secuencias 
+Tabla 4. Elementos de la interfaz 
+Fuente: elaboración propia y recursos del proyecto. 
+El menú ofrece nueva partida, continuación, controles, opciones, créditos y salida. La 
+continuación depende de un guardado válido. La pausa permite interrumpir la exploración 
+y consultar opciones sin ejecutar acciones incompatibles con una transición. 
+Las opciones incluyen controles de volumen, reducción de destellos y ajustes de 
+presentación. La legibilidad requiere revisar tamaños, contraste y respuesta en distintas 
+resoluciones. La corrección de una interfaz no se limita a su apariencia: también debe  
+reflejar el estado real del inventario y de los dispositivos. 
+  
+
+PAGE 22
+16 
+ 
+IV. DESARROLLO DEL PROYECTO 
+4.1 Herramientas utilizadas 
+El proyecto se construyó con Unity y C#. Los recursos visuales se integraron como 
+imágenes y archivos de animación de pixel art. Git y GitHub permitieron organizar 
+cambios, conservar versiones y reunir los aportes del equipo. Los informes y las pruebas 
+documentan los resultados de integración. 
+Herramienta Aplicación en el proyecto 
+Unity 6000.3.16f1 Edición de escenas, componentes, física y compilación 
+C# Lógica de juego y herramientas de editor 
+LibreSprite y recursos 
+Aseprite 
+Edición e integración de sprites y animaciones 
+Input System Acciones de teclado y soporte de entrada 
+Git y GitHub Control de versiones y trabajo por ramas 
+Unity Test Framework Comprobaciones automatizadas 
+Tabla 5. Herramientas y aplicación 
+Fuente: elaboración propia y recursos del proyecto. 
+4.1.1 Metodología de desarrollo 
+El trabajo se realizó de forma incremental: se incorporó una función, se integraron sus 
+recursos y se corrigieron los problemas detectados durante las pruebas. Los cambios del 
+equipo se reunieron mediante ramas y commits. Esta práctica permite identificar el origen 
+de una modificación y revisar sus efectos. 
+Las capturas aportadas durante la validación permitieron localizar errores de colisión y 
+profundidad. Las pruebas automatizadas complementaron ese proceso con 
+verificaciones repetibles de puertas, cabinas, persistencia y entrega de objetos. No se 
+atribuye una ejecución formal de Scrum a un trabajo cuyos registros no acreditan todas 
+sus ceremonias y roles. 
+  
+
+PAGE 23
+17 
+ 
+4.2 Desarrollo de escenarios en Unity 
+Los mapas se importaron por capas de suelo, muros y objetos. La escala de cada recurso 
+se definió en píxeles por unidad. Los constructores de editor generaron sprites, colisiones 
+y elementos de escena, manteniendo referencias al arte del equipo. 
+En el mapa nuevo se sustituyeron las franjas de mobiliario por objetos completos. Se 
+ajustó la colisión de los marcos y se verificaron recorridos hacia ocho puntos de acceso 
+a aulas. Las escaleras transitables se separaron de los objetos que deben bloquear  el 
+movimiento. 
+4.3 Implementación de sistemas del juego 
+La sesión conserva inventario, descubrimientos y condiciones de progreso. Los 
+controladores de zona vinculan los objetos locales con esa sesión. El sistema de 
+objetivos informa las tareas, mientras las interacciones consultan requisitos antes de 
+ejecutar una acción. 
+El ascensor coordina reparación, entrada física y cambio de escena. El cierre requiere 
+confirmar que el jugador está dentro. En el destino, la apertura precede a la recuperación 
+del control. La comprobación del recorrido evita colocar al protagonista en un a cabina 
+desde la que no pueda salir. 
+4.4 Programación y scripts 
+Las responsabilidades se distribuyen entre componentes de movimiento, presentación, 
+escenas, inventario y amenazas. Las herramientas de editor construyen el contenido; los 
+scripts de ejecución administran su comportamiento durante la partida. 
+Entre los componentes relevantes se encuentran SceneFlowController, ZoneContext, 
+ZoneExitInteractable, ElevatorDoorAnimation, MiniAutoController y 
+VendingMachineInteractable. Sus referencias se revisan al generar la escena para 
+reducir errores de configura ción. La separación entre construcción y ejecución facilita 
+repetir la integración sin depender de colocaciones manuales no registradas. 
+  
+
+PAGE 24
+18 
+ 
+4.5 Recursos multimedia 
+La presentación utiliza sprites de escenarios, protagonista, robots, objetos e interfaz. Las 
+animaciones se organizan en fotogramas y hojas que conservan su escala. Las puertas 
+del ascensor emplean diez fotogramas y duraciones registradas en sus archivos J SON; 
+la expendedora utiliza seis fotogramas de entrega. 
+Los informes internos describen 38 archivos WAV de campaña generados mediante una 
+herramienta del repositorio. La música, los ambientes y los efectos se organizan por 
+funciones y canales de volumen. Las transmisiones de FRANCIS combinan señales de 
+audio co n texto, evitando depender únicamente de la audición para comunicar 
+información. 
+Los recursos deben conservar su atribución y licencia. La incorporación de un archivo al 
+proyecto no demuestra que pueda redistribuirse sin condiciones. Por ello, las referencias 
+del equipo y los archivos de licencia forman parte de la preparación de una entrega. 
+4.6 Integración y pruebas 
+La integración reúne arte, programación y configuración de escenas. Los recursos de los 
+robots y de la expendedora ya estaban presentes en la rama de trabajo; su incorporación 
+al mapa nuevo exigió colocarlos en un recorrido accesible y conectar sus 
+comportamientos. 
+Se trabajó con una copia temporal del proyecto para generar y verificar escenas sin 
+controlar la sesión abierta del editor. Los archivos resultantes se trasladaron al proyecto 
+principal y se compararon mediante SHA -256. Esta comprobación confirma la iguald ad 
+de los archivos copiados, no la calidad visual completa del juego. 
+La validación combinó pruebas automatizadas, revisión de referencias, comprobación de 
+pasos físicos y capturas de ejecución aportadas durante el desarrollo. Los casos fallidos 
+se utilizaron para corregir el sistema antes de incorporar la versión verificada. 
+  
+
+PAGE 25
+19 
+ 
+V. IMPLEMENTACIÓN Y RESULTADOS 
+5.1 Pruebas realizadas 
+Las pruebas comprobaron funciones existentes y casos añadidos durante la ampliación. 
+Incluyeron persistencia de la reparación del ascensor, protección frente a un regreso 
+inmediato, comportamiento ante una entrada obstruida, visibilidad detrás del mobiliario y 
+entrega de latas. 
+Caso Resultado comprobado 
+Puertas de 16 y 18 
+píxeles 
+Paso compatible con el volumen de los pies 
+Puerta de 10 píxeles Paso bloqueado en el caso sintético 
+Cabina libre y obstruida Entrada válida o cancelación sin cierre indebido 
+Llegada al destino Apertura y protección contra reembarque inmediato 
+Robots de prueba Tres diseños con recursos y rutas configurados 
+Expendedora Animación, recogida, inventario y registro de existencias 
+Suite completa 193 pruebas aprobadas y cero fallos 
+Tabla 6. Síntesis de pruebas 
+Fuente: elaboración propia y recursos del proyecto. 
+5.2 Resultados obtenidos 
+La última suite completa registró 193 casos aprobados. La generación del mapa 
+comprobó la conexión de la cabina y los recorridos hacia ocho puntos de acceso. La 
+escena adicional contiene los robots garra, rampa y sierra y una expendedora de bebidas 
+identificada como prueba de Abril. 
+Las capturas permitieron detectar problemas que una comprobación de referencias no 
+revela. Por ese motivo, los resultados automatizados deben interpretarse junto con una 
+revisión visual y un recorrido manual completo. No se presentan mediciones de FPS ni 
+resultados con usuarios externos que no hayan sido realizados y documentados. 
+  
+
+PAGE 26
+20 
+ 
+5.3 Compilación para Windows 
+Para preparar la entrega se deben guardar las escenas, comprobar el perfil de Windows 
+y verificar la inclusión de menú, Bootstrap y zonas. La compilación debe producirse 
+desde una revisión identificada del repositorio y probarse fuera del editor. Su distribución 
+debe conservar toda la carpeta generada. 
+ 
+Figura 1. Archivos generados durante la compilación del videojuego para sistemas operativos Windows 
+Fuente: elaboración propia y recursos del proyecto. 
+La Figura 1 representa la estructura de distribución esperada; no constituye evidencia de 
+una compilación nueva. Los informes históricos del repositorio registran compilaciones 
+anteriores, mientras que los cambios recientes fueron comprobados en el proyect o de 
+desarrollo. 
+ 
+Figura 2. Ejecución del videojuego Escape UNIFRANZ en entorno Windows después del proceso de compilación 
+Fuente: elaboración propia y recursos del proyecto. 
+La Figura 2 corresponde a una captura parcial de pruebas de ejecución disponible. No 
+permite distinguir si la sesión fue ejecutada en el editor o en un jugador independiente; 
+por tanto, no se utiliza para certificar la compilación más reciente. 
+  
+
+
+PAGE 27
+21 
+ 
+VI. MANUAL DE USUARIO 
+6.1 Requisitos mínimos 
+No se dispone de una medición comparativa que permita certificar CPU, memoria o 
+tarjeta gráfica mínimos para la versión actual. Para uso en Windows se requiere una 
+compilación compatible, pantalla, teclado, mouse y salida de audio. La especificación 
+mínima debe establecerse mediante pruebas en equipos representativos. 
+6.2 Instalación 
+Obtener el paquete de una versión identificada, descomprimirlo en una carpeta con 
+permisos de lectura y ejecutar la aplicación. No separar el archivo ejecutable de la 
+carpeta de datos ni de sus bibliotecas. Para desarrollo, abrir el proyecto con la versión  
+de Unity indicada en ProjectVersion.txt. En Android, utilizar un APK verificado para el 
+dispositivo y conservar la procedencia de la descarga. 
+6.3 Controles 
+Acción Teclado Windows Android 
+Desplazamiento WASD o flechas Joystick 
+Interactuar y recoger E Botón de interacción 
+Inventario I Inventario 
+Linterna F Linterna 
+Diario y escáner J y Tab Botones correspondientes 
+Mapa tras obtener plano M Mapa 
+Lanzar lata G Lanzar 
+Pausa y cerrar paneles Esc Pausa o botón del panel 
+Tabla 7. Controles principales 
+Fuente: elaboración propia y recursos del proyecto. 
+  
+
+PAGE 28
+22 
+ 
+6.4 Objetivo del juego 
+Explorar las instalaciones, interpretar las pistas y restaurar los sistemas necesarios para 
+avanzar hacia una salida. El objetivo visible debe consultarse antes de cambiar de sector. 
+Los documentos aportan información que puede ser necesaria para comprende r un 
+dispositivo o un código. 
+Para utilizar el ascensor, resolver su circuito y entrar en la cabina. Esperar el cierre y la 
+transición. Al llegar al piso de aulas, aguardar la apertura y salir al pasillo. La 
+expendedora se encuentra cerca de ese recorrido; una interacción solicita la l ata y otra 
+permite recogerla. Los robots de prueba están en el pasillo central. 
+6.5 Condiciones de victoria 
+La campaña base requiere resolver las fases finales de FRANCIS y completar la 
+extracción por el acceso habilitado. Llegar al mapa adicional de aulas no activa la victoria. 
+La integración del recorrido completo debe verificarse antes de presentar la ampliac ión 
+como campaña terminada. 
+ 
+Figura 3. Pantalla de victoria 
+Fuente: elaboración propia y recursos del proyecto. 
+La figura muestra el recurso gráfico del proyecto asociado a la victoria. Se presenta como 
+diseño de pantalla, no como captura de una partida completada durante esta revisión. 
+  
+
+
+PAGE 29
+23 
+ 
+6.6 Condiciones de derrota 
+La derrota ocurre al producirse un contacto válido con una amenaza peligrosa activa. El 
+aviso de un sensor o una persecución no equivalen automáticamente a perder. El jugador 
+debe observar las señales, evitar las zonas de impacto y utilizar las oportunidad es de 
+desplazamiento. 
+Cuando aparece la pantalla de derrota, se informa el motivo y se ofrece el reintento si 
+existe un checkpoint válido. El sistema recupera la posición y el estado local del 
+encuentro correspondiente. El progreso general se administra de forma separada. 
+ 
+Figura 4. Pantalla de derrota 
+Fuente: elaboración propia y recursos del proyecto. 
+La figura corresponde al recurso gráfico de Game Over utilizado por el proyecto. La 
+configuración de los encuentros determina cuándo se muestra. Los tres robots de 
+demostración del mapa nuevo no incorporan contactos de daño, por lo que no deben 
+confundirse con los encuentros peligrosos de la campaña base. 
+Antes de reportar una falla, conviene registrar la zona, la acción realizada y una captura. 
+Si se modificaron escenas mientras el editor estaba en Play, detener la ejecución y volver 
+a iniciarla para cargar los recursos guardados. 
+  
+
+
+PAGE 30
+24 
+ 
+VII. CONCLUSIONES 
+El proyecto integró exploración, resolución de puzles, inventario, amenazas y navegación 
+entre escenarios dentro de una experiencia de terror ambientada en una universidad. Su 
+desarrollo permitió aplicar programación orientada a componentes, manejo de estados y 
+coordinación entre arte y física. 
+Las correcciones de escaleras, puertas y muebles demostraron que un escenario debe 
+resultar comprensible tanto visual como físicamente. La precisión de las colisiones y la 
+profundidad de dibujo influyen directamente en la posibilidad de seguir al protagoni sta y 
+recorrer el mapa. 
+La incorporación del ascensor permitió construir una transición completa que contempla 
+entrada, cierre, carga, apertura y salida. La verificación del interior y del recorrido al 
+pasillo redujo fallas que no se detectan comprobando únicamente la existencia de una 
+escena de destino. 
+Los aportes del equipo se hicieron accesibles en el piso nuevo mediante tres robots y 
+una expendedora de prueba. La comprobación de compra y recogida mostró la 
+importancia de conservar las referencias a los productos durante la construcción de 
+escenarios. 
+La suite más reciente aprobó 193 pruebas automatizadas. Este resultado ofrece 
+evidencia sobre los casos evaluados y facilita detectar regresiones. La revisión manual 
+de apariencia, accesibilidad, rendimiento y recorrido hasta la victoria continúa siendo 
+necesaria para una entrega consolidada. 
+Finalmente, el uso de Git permitió conservar el trabajo por ramas y registrar 
+integraciones. La documentación debe mantenerse sincronizada con el código para 
+distinguir funciones verificadas, recursos históricos y objetivos todavía pendientes. 
+  
+
+PAGE 31
+25 
+ 
+VIII. RECOMENDACIONES 
+Consolidar el enlace del piso nuevo con la cadena completa de la campaña y comprobar 
+el recorrido desde Nueva partida hasta la extracción final. Esta revisión debe incluir el 
+regreso entre zonas y la continuación desde los checkpoints disponibles. 
+Realizar sesiones con jugadores externos para evaluar comprensión de objetivos, 
+claridad de pistas y facilidad para identificar accesos. Registrar los problemas 
+observados antes de modificar la dificultad, evitando basar las decisiones únicamente en 
+la familiaridad del equipo con los puzles. 
+Revisar visualmente el orden de dibujo y las colisiones en puertas, bancos, escaleras y 
+muebles altos. Las pruebas geométricas deben complementarse con observación de las 
+animaciones y la posición aparente del personaje. 
+Definir el comportamiento definitivo de los robots del piso adicional. Si pasan de muestra 
+a amenazas, incorporar señales de detección, contacto peligroso, recuperación y 
+condiciones de reinicio que puedan verificarse de forma independiente. 
+Medir el rendimiento en los equipos y dispositivos objetivo. Registrar resolución, versión, 
+hardware y escenario para que los resultados sean comparables. No convertir una meta 
+de 60 FPS en un resultado afirmado sin medición. 
+Preparar versiones distribuibles identificadas, verificar sus archivos y publicar enlaces 
+reales al ejecutable y al APK. Conservar las licencias y atribuciones de todos los recursos 
+externos incorporados. 
+Mantener las pruebas automatizadas, los informes y el control de versiones. Evitar 
+guardar resultados intermedios como si correspondieran a la versión final y actualizar el 
+manual cuando cambien los controles o el recorrido. 
+  
+
+PAGE 32
+26 
+ 
+IX. BIBLIOGRAFÍA 
+Equipo Las Sobras. (2026). Escape UNIFRANZ: código fuente y documentación del 
+proyecto [Repositorio de software]. 
+https://github.com/SotoXo/2026_PGM611_LasSobras_EscapeUnifranz 
+Equipo Las Sobras. (2026). Documentación interna de diseño, recorrido, integración de 
+aulas, cabinas y pruebas. README.md; GAME_DESIGN_FINAL.md; 
+PROGRESION_COMPLETA.md; AULA2_EQUIPO_Y_ACCESOS.md; 
+CABINA_VISIBILIDAD.md. Versión local del proyecto. 
+Git. (s. f.). Pro Git: Branches in a nutshell. https://git-scm.com/book/en/v2/Git-Branching-
+Branches-in-a-Nutshell 
+LibreSprite. (s. f.). LibreSprite: Animated sprite editor and pixel art tool [Software]. 
+https://github.com/LibreSprite/LibreSprite 
+Microsoft. (s. f.). Documentación de C#. Microsoft Learn. https://learn.microsoft.com/en -
+us/dotnet/csharp/tour-of-csharp/ 
+Unity Technologies. (s. f. -a). 2D game development. Unity 6.3 User Manual. 
+https://docs.unity3d.com/6000.3/Documentation/Manual/Unity2D.html 
+Unity Technologies. (s. f. -b). Input System 1.19. 
+https://docs.unity3d.com/Packages/com.unity.inputsystem@1.19/manual/index.html 
+Fecha de consulta de las fuentes web: 19 de noviembre de 2026. La relación reúne las 
+fuentes verificadas del proyecto; las referencias personales de los integrantes y las 
+licencias adicionales deben incorporarse al registro común cuando sean identificadas. 
+  
+
+PAGE 33
+27 
+ 
+X. ANEXOS 
+Anexo A. Capturas del videojuego 
+Las figuras de este anexo reúnen recursos visuales y esquemas que apoyan la 
+descripción. Los esquemas de interfaz son representaciones de sus funciones; las 
+capturas parciales documentan pruebas de desarrollo y no certifican por sí mismas la 
+apariencia de la última revisión. 
+ 
+Figura 5. Interfaz de Menú Principal 
+Fuente: elaboración propia y recursos del proyecto. 
+ 
+Figura 6. Interfaz de Escritorio 
+Fuente: elaboración propia y recursos del proyecto. 
+El menú se representa de forma esquemática con sus opciones. La segunda figura 
+documenta la exploración e interacción en una zona de trabajo mediante una captura 
+parcial proporcionada durante las pruebas. 
+  
+
+
+PAGE 34
+28 
+ 
+ 
+Figura 7. Primer Pasillo 
+Fuente: elaboración propia y recursos del proyecto. 
+ 
+Figura 8. Segundo Pasillo 
+Fuente: elaboración propia y recursos del proyecto. 
+Las capturas parciales muestran sectores de planta baja y del mapa de aulas durante la 
+validación. Permitieron comunicar problemas de colisión y profundidad. Deben leerse 
+como evidencias del proceso de revisión, no como una confirmación visual posterior a 
+todas las correcciones. 
+  
+
+
+PAGE 35
+29 
+ 
+ 
+Figura 9. Interfaz de Pausa 
+Fuente: elaboración propia y recursos del proyecto. 
+El esquema presenta las funciones de pausa y navegación descritas por el proyecto. Su 
+propósito es explicar la organización de acciones; no sustituye una captura nativa de la 
+interfaz en ejecución. 
+El flujo de pausa debe impedir acciones incompatibles con una transición. La 
+reanudación devuelve el control al modo de exploración o encuentro correspondiente. 
+Las opciones gráficas y de audio deben probarse con distintas resoluciones y dispositivos 
+de entrada. 
+  
+
+
+PAGE 36
+30 
+ 
+Anexo B. Enlace al repositorio GitHub 
+Repositorio del equipo Las Sobras: 
+https://github.com/SotoXo/2026_PGM611_LasSobras_EscapeUnifranz 
+Rama de trabajo utilizada para las integraciones descritas: 
+https://github.com/SotoXo/2026_PGM611_LasSobras_EscapeUnifranz/tree/feature/mar
+co 
+El repositorio contiene el proyecto y su documentación compartida. Los cambios locales 
+que aún no se hayan confirmado y enviado no estarán disponibles en la rama remota. 
+Antes de entregar una versión, comprobar el estado de Git, registrar el commit 
+correspondiente y verificar la sincronización con origin. 
+Para revisar la implementación, abrir el proyecto con la versión indicada en 
+ProjectSettings/ProjectVersion.txt. Consultar README.md para controles y créditos, y 
+los informes de integración para identificar las pruebas y el alcance de cada revisión. 
+El equipo registrado en el proyecto incluye a Limber Soto Cazu, Abril Michelle Cayllagua 
+Marca, Marco Antonio Calderon Rojas y Edson Teddy Tito Chuquimia. Los recursos y 
+cambios deben conservar la atribución que corresponda a su procedencia y licencia. 
+  
+
+PAGE 37
+31 
+ 
+Anexo C. Enlace a ejecutables y APK 
+La documentación revisada no proporciona un enlace público verificado a una 
+compilación que incluya todas las modificaciones recientes. Por este motivo, no se 
+incluye una dirección de descarga inventada ni se presentan los informes históricos como 
+evidencia de un paquete actualizado. 
+La entrega de Windows debe generarse desde una revisión validada y distribuirse con 
+su ejecutable, carpeta de datos y bibliotecas. El APK de Android debe identificarse con 
+su versión, arquitectura y compatibilidad, y comprobarse mediante instalación y ejecución 
+en un dispositivo de prueba. 
+Para completar la publicación, seleccionar la revisión final, generar los paquetes, 
+probarlos fuera del editor y subirlos a un espacio de distribución del equipo o a una 
+release de GitHub. A continuación, registrar en la entrega los enlaces directos, la fecha, 
+la versión y el commit utilizado. 
+La ruta histórica indicada para Android en los informes internos es 
+Builds/Android/EscapeUNIFRANZ.apk. Su mención constituye una referencia 
+documental y no confirma que el archivo esté disponible o actualizado en el entorno 
+actual. 
+Las evidencias de esta revisión corresponden a la generación de escenas y a la suite de 
+193 pruebas aprobadas. La publicación y comprobación del paquete final deben formar 
+parte de la validación de entrega. 

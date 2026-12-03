@@ -1,0 +1,30 @@
+ESCALERA EN U — PISOS 5, 4 Y 3
+
+ACTUALIZACIÓN: la disposición vigente se define en Logica escalera.aseprite.
+Consultar LOGICA_POR_CAPAS.txt para las posiciones y transiciones actuales.
+Las indicaciones siguientes describen la preparación anterior de los sprites.
+
+Fuente editable: escalera_U.aseprite. Se conservan sus tres capas originales.
+Generado/01_Escalera_Entrada.png: fuente del primer tramo.
+Generado/02_Descanso.png: descanso superior.
+Generado/03_Escalera_Salida.png: fuente del segundo tramo.
+Los PNG usan un lienzo compartido de 150 x 150. El primer tramo conserva sus
+61 x 62 píxeles a 32 píxeles por unidad, sin estiramiento, con el ancho de la
+escalera del mapa original. El descanso y el segundo tramo usan 64 px/unidad.
+
+Ubicación: hueco de escalera de la esquina inferior derecha de cada mapa.
+Acceso desde el pasillo superior, donde está el primer tramo derecho, orientado
+hacia el personaje. Ese tramo conduce al descanso gris; girar a la izquierda
+y bajar por el segundo tramo para conectar con el mapa del piso inferior.
+En el descanso se ocultan el mapa anterior y el primer tramo. Al entrar al otro
+tramo se carga el piso inferior, manteniendo visible el jugador. No se pulsa E.
+También se puede regresar recorriendo el camino inverso en los pisos 3 y 4.
+Tras llegar hay que salir de la escalera antes de iniciar otro recorrido.
+
+Los peldaños y el descanso no bloquean al jugador. Solo los bordes y la baranda
+central tienen colisión. Retroceder desde el descanso restaura el mapa anterior.
+Estos accesos no habilitan los botones de los pisos 3 y 4 del ascensor.
+
+Generado contiene las máscaras y sprites de ejecución; los mapas editables de
+cada piso conservan el dibujo fuente. Para regenerar: Tools/prepare_u_stairs.py
+y después EscapeUNIFRANZ.EditorTools.UStairwaySetup.Build en Unity.

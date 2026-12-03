@@ -78,7 +78,7 @@ namespace EscapeUNIFRANZ.EditorTools
             AddWall(root, "Separador del rincón oscuro", new Vector2(-1.1f, 2.55f), new Vector2(.45f, 2.4f));
 
             var flashlight = Draw(root, "Linterna de práctica", new Vector2(-3.4f, 0), new Vector2(.65f, .65f),
-                "Assets/_Project/Art/Items/linterna.png", "World");
+                "Assets/_Project/Art/Items/Linterna/linterna.png", "World");
             var pickup = flashlight.gameObject.AddComponent<ItemPickupInteractable>();
             pickup.pickupId = "practica_linterna";
             pickup.item = AssetDatabase.LoadAssetAtPath<ItemData>(Items + "flashlight.asset");
@@ -86,7 +86,7 @@ namespace EscapeUNIFRANZ.EditorTools
 
             var target = CreateRobot(root);
             var supplies = Draw(root, "Bandeja de latas", new Vector2(.1f, -.95f), new Vector2(.65f, .65f),
-                "Assets/_Project/Art/Items/lata_naranja.png", "World");
+                "Assets/_Project/Art/Items/Latas/lata_naranja.png", "World");
             supplies.gameObject.AddComponent<PracticeStation>().target = target;
             AddInteractionCollider(supplies);
             var console = Draw(root, "Terminal de emergencia", new Vector2(5.3f, 2.3f), new Vector2(1.2f, .85f),
@@ -161,7 +161,7 @@ namespace EscapeUNIFRANZ.EditorTools
             data.ApplyModifiedPropertiesWithoutUndo();
             CampaignReleaseSetup.ConfigureMiniAuto(robot, "garra", 0);
             robot.GetComponentInChildren<SpriteRenderer>().sprite = AssetDatabase.LoadAssetAtPath<Sprite>(
-                "Assets/_Project/Art/Levels/nivel2_aulas/NuevoMapa/Generated/Robot_garra.asset");
+                "Assets/_Project/Art/Levels/Piso_2_Aulas/Mapa/Generated/Robot_garra.asset");
             return robot;
         }
 

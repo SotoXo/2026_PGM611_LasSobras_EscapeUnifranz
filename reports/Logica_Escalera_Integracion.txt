@@ -1,0 +1,24 @@
+LÓGICA DE ESCALERA POR CAPAS
+
+Referencia leída: Art/Levels/Escalera_U/Logica escalera.aseprite.
+Extracción verificada de las cinco capas: Mapa4, Escalera2, Mapa5, Escalera1,
+Intermedio. Los sprites se colocan en las coordenadas originales a 32 px/unidad.
+No se reutiliza la disposición anterior en forma de Z.
+
+Mapa5 visible -> Escalera1 -> Intermedio con mapa anterior oculto -> Escalera2
+con carga del siguiente piso -> Mapa4 visible al terminar el segundo tramo.
+El recorrido se repite de 4 a 3. No se desplazan todos los actores del nuevo
+mapa: la llegada y la cámara alinean el segundo tramo con su acceso original.
+
+Durante el paso sin mapa se suspenden colisiones, enemigos, interacciones y
+sombras del piso oculto, manteniendo los límites físicos de la escalera. Al
+retroceder se restauran los estados originales. Las llegadas no se repiten.
+
+Se restauraron únicamente sprites base y geometría de los mapas para retirar
+los recortes anteriores; se conservaron personajes, bombas, cafeteras, robots,
+patrullas y los demás objetos del estado actual de las escenas.
+
+Validación: reports/layered-stairs-tests.xml — 416 aprobadas, 0 fallidas.
+Incluye coordenadas del ASEPRITE, recorrido con hitbox real, fases, retroceso,
+mapa inferior oculto hasta el final del segundo tramo y todas las pruebas previas.
+Respaldo previo a esta modificación: Builds/LayeredStairsBefore.

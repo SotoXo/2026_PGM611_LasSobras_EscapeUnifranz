@@ -38,6 +38,14 @@ namespace EscapeUNIFRANZ.Narrative
         private void Start() { view.Bind(this); Bind(session.State); }
         private void Update()
         {
+            if(state!=null&&mode.AllowsMovement&&!mode.IsPlayerInputBlocked)state.AdvanceWorldTime(Time.deltaTime);
+            if(!modalOpen && mode.AllowsPlayerInput && !mode.IsPlayerInputBlocked && Keyboard.current?.qKey.wasPressedThisFrame==true)
+            {
+                if(state?.HasItem("crafted_mine")==true)EscapeUNIFRANZ.World.MineInventoryController.Instance?.TryPlace(session,session.GetComponent<SceneFlowController>());
+                else session.ShowMessage("Q coloca minas en el suelo. Receta: "+GameState.MineRecipeText+". La bomba se usa con E junto a los escombros.");
+            }
+            if(state!=null && mode.AllowsMovement && !mode.IsPlayerInputBlocked && !session.IsPractice && state.DrainFlashlight(Time.deltaTime))
+                session.ShowMessage("Batería agotada. Abre el inventario y usa un repuesto para recargar la linterna.");
             if (modalOpen && Keyboard.current?.escapeKey.wasPressedThisFrame==true) HandleClose();
             else if (!modalOpen && Keyboard.current!=null)
             { if (Keyboard.current.jKey.wasPressedThisFrame) ShowJournal(); else if (Keyboard.current.iKey.wasPressedThisFrame) ShowInventory(); else if (mode.AllowsPlayerInput && Keyboard.current.fKey.wasPressedThisFrame) ToggleFlashlight(); }
@@ -76,15 +84,15 @@ namespace EscapeUNIFRANZ.Narrative
         private void ApplyEquipment()
         {
             bool hasFlashlight = state?.HasItem("flashlight") == true;
-            bool lightOn = hasFlashlight && state.FlashlightOn;
+            bool lightOn = state?.HasActiveFlashlight == true;
             vision?.SetFlashlightState(hasFlashlight, lightOn);
             if (equipmentLabel == null) return;
 
             string status = string.IsNullOrEmpty(state?.SelectedItemId) ? "" : "OBJETO: " + ItemData.Label(state.SelectedItemId);
-            if (hasFlashlight && !Application.isMobilePlatform)
+            if (hasFlashlight)
             {
                 if (status.Length > 0) status += "   •   ";
-                status += lightOn ? "<color=#FFE0A6>[F] LINTERNA · ENCENDIDA</color>" : "[F] LINTERNA · APAGADA";
+                status += (Application.isMobilePlatform ? "" : "[F] ") + "LINTERNA · " + state.FlashlightBatteryPercent + "% · " + (lightOn ? "ENCENDIDA" : "APAGADA");
             }
             equipmentLabel.text = status;
             equipmentLabel.gameObject.SetActive(status.Length > 0);

@@ -1,0 +1,137 @@
+{ "frames": [
+   {
+    "filename": "puerta_raw 0.ase",
+    "frame": { "x": 0, "y": 0, "w": 20, "h": 32 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 32 },
+    "sourceSize": { "w": 20, "h": 32 },
+    "duration": 600
+   },
+   {
+    "filename": "puerta_raw 1.ase",
+    "frame": { "x": 20, "y": 0, "w": 20, "h": 32 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 32 },
+    "sourceSize": { "w": 20, "h": 32 },
+    "duration": 180
+   },
+   {
+    "filename": "puerta_raw 2.ase",
+    "frame": { "x": 40, "y": 0, "w": 20, "h": 32 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 32 },
+    "sourceSize": { "w": 20, "h": 32 },
+    "duration": 180
+   },
+   {
+    "filename": "puerta_raw 3.ase",
+    "frame": { "x": 60, "y": 0, "w": 20, "h": 32 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 32 },
+    "sourceSize": { "w": 20, "h": 32 },
+    "duration": 100
+   },
+   {
+    "filename": "puerta_raw 4.ase",
+    "frame": { "x": 80, "y": 0, "w": 20, "h": 32 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 32 },
+    "sourceSize": { "w": 20, "h": 32 },
+    "duration": 100
+   },
+   {
+    "filename": "puerta_raw 5.ase",
+    "frame": { "x": 100, "y": 0, "w": 20, "h": 32 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 32 },
+    "sourceSize": { "w": 20, "h": 32 },
+    "duration": 100
+   },
+   {
+    "filename": "puerta_raw 6.ase",
+    "frame": { "x": 120, "y": 0, "w": 20, "h": 32 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 32 },
+    "sourceSize": { "w": 20, "h": 32 },
+    "duration": 100
+   },
+   {
+    "filename": "puerta_raw 7.ase",
+    "frame": { "x": 0, "y": 32, "w": 20, "h": 32 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 32 },
+    "sourceSize": { "w": 20, "h": 32 },
+    "duration": 120
+   },
+   {
+    "filename": "puerta_raw 8.ase",
+    "frame": { "x": 20, "y": 32, "w": 20, "h": 32 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 32 },
+    "sourceSize": { "w": 20, "h": 32 },
+    "duration": 150
+   },
+   {
+    "filename": "puerta_raw 9.ase",
+    "frame": { "x": 40, "y": 32, "w": 20, "h": 32 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 32 },
+    "sourceSize": { "w": 20, "h": 32 },
+    "duration": 200
+   },
+   {
+    "filename": "puerta_raw 10.ase",
+    "frame": { "x": 60, "y": 32, "w": 20, "h": 32 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 32 },
+    "sourceSize": { "w": 20, "h": 32 },
+    "duration": 200
+   },
+   {
+    "filename": "puerta_raw 11.ase",
+    "frame": { "x": 80, "y": 32, "w": 20, "h": 32 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 32 },
+    "sourceSize": { "w": 20, "h": 32 },
+    "duration": 200
+   },
+   {
+    "filename": "puerta_raw 12.ase",
+    "frame": { "x": 100, "y": 32, "w": 20, "h": 32 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 32 },
+    "sourceSize": { "w": 20, "h": 32 },
+    "duration": 250
+   },
+   {
+    "filename": "puerta_raw 13.ase",
+    "frame": { "x": 120, "y": 32, "w": 20, "h": 32 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 20, "h": 32 },
+    "sourceSize": { "w": 20, "h": 32 },
+    "duration": 1000
+   }
+ ],
+ "meta": {
+  "app": "https://github.com/LibreSprite/LibreSprite/",
+  "version": "1.1-dev",
+  "image": "C:\\Users\\victus\\Documents\\Codex\\2026-10-20\\di\\outputs\\piso 4\\Taller_mecanica_electronica_v4\\Puerta_metalica\\puerta_sprites.png",
+  "format": "RGBA8888",
+  "size": { "w": 140, "h": 64 },
+  "scale": "1"
+ }
+}

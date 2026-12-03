@@ -44,8 +44,8 @@ namespace EscapeUNIFRANZ.World
         public int CurrentElevatorFloor => ElevatorAccess.FloorIndex(session?.ActiveZone?.ZoneId);
         public bool CanSelectFloor(int index) => index != CurrentElevatorFloor && sceneFlow != null &&
             ElevatorAccess.IsAuthorized(session?.State, index) && sceneFlow.CanLoadZone(ElevatorAccess.Floors[index].Zone);
-        public string NextFloorRequirement => ElevatorAccess.Floors.Select(floor => ElevatorAccess.ExplainBlock(session?.State, floor.Zone))
-            .FirstOrDefault(reason => reason != null) ?? "Accesos del ascensor autorizados.";
+        public string NextFloorRequirement => !ElevatorAccess.CircuitSolved(session?.State) ? "Repara el circuito de planta baja." :
+            !ElevatorAccess.ExpressRepaired(session?.State) ? "Busca el kit del piso 2 e instálalo en su ascensor para subir al piso 5." : "Pisos 3 y 4 fuera de servicio. Piso 5 habilitado.";
         public override bool CanInteract => sceneFlow?.IsTransitioning != true && base.CanInteract;
         private ElevatorCircuit circuit;
         private GameState circuitState;
@@ -233,6 +233,8 @@ namespace EscapeUNIFRANZ.World
         private void OpenFloorMenu()
         {
             if (floorMenuOpen) return;
+            if(CurrentElevatorFloor==1&&ElevatorAccess.TryRepairExpress(session?.State))
+                session.ShowMessage("KIT INSTALADO. Piso 5 habilitado. Los pisos 3 y 4 están fuera de servicio.");
             floorMenuOpen = session?.GetComponent<NarrativeController>()?.ShowElevatorFloors(this) == true;
         }
 

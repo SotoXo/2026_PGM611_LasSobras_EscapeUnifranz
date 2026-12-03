@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: key
   m_EditorClassIdentifier: EscapeUNIFRANZ.Runtime::EscapeUNIFRANZ.Narrative.ItemData
   id: key
-  displayName: Llave de ARCA
-  description: "Abre el acceso mec\xE1nico desde el Hall."
-  examineText: Llave del gabinete de control. La etiqueta dice ARCA. Puede usarse
-    varias veces; no se consume al abrir el acceso.
-  icon: {fileID: 4898770598671448810, guid: d71bdfe0ad8c1064bb32c835d73b6b79, type: 3}
+  displayName: Carnet de acceso
+  description: Permite pasar por el torniquete de planta baja.
+  examineText: "Carnet universitario. Ll\xE9valo contigo para habilitar el torniquete;
+    no se consume."
+  icon: {fileID: 21300000, guid: bb312944021ada44d9a24c87c73da5cc, type: 3}
   fallbackIcon: KEY
   consumable: 0
   stackable: 0

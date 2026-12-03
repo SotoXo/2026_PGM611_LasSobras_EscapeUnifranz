@@ -18,7 +18,7 @@ namespace EscapeUNIFRANZ.EditorTools
     /// <summary>Imports the authored Aula 2 annex without replacing the shared four-room floor.</summary>
     public static class Aula2MapBuilder
     {
-        private const string Source = "Assets/_Project/Art/Levels/nivel2_aulas/NuevoMapa/";
+        private const string Source = "Assets/_Project/Art/Levels/Piso_2_Aulas/Mapa/";
         private const string ScenePath = "Assets/_Project/Scenes/Zones/Z07_Aula2.unity";
         private const string CorePath = "Assets/_Project/Scenes/Zones/Z06_NucleoIA.unity";
         private const float Ppu = 32f;
@@ -48,7 +48,7 @@ namespace EscapeUNIFRANZ.EditorTools
             if(scene.isDirty)throw new InvalidOperationException("Guardar la escena antes de actualizar.");
             try
             {
-                var floor=Import("PisoActual.png");var walls=Import("murosActuall.png");var objects=Import("ObjetosActual.png");
+                var floor=Import("piso.png");var walls=Import("muros.png");var objects=Import("objetos.png");
                 var door=ElevatorMapIntegration.FindDoor(objects,true);
                 objects=ElevatorMapIntegration.WithoutDoor(objects,door);
                 walls=ElevatorMapIntegration.WithoutDoor(walls,new RectInt(door.x,door.y,door.width,door.height+8),"MurosSinPuerta");
@@ -95,9 +95,9 @@ namespace EscapeUNIFRANZ.EditorTools
             try
             {
                 AssetDatabase.Refresh();
-                var floor = Import("PisoActual.png");
-                var walls = Import("murosActuall.png");
-                var objects = Import("ObjetosActual.png");
+                var floor = Import("piso.png");
+                var walls = Import("muros.png");
+                var objects = Import("objetos.png");
                 var elevatorDoor = ElevatorMapIntegration.FindDoor(objects, true);
                 Return = new Vector2(elevatorDoor.center.x / Ppu, (elevatorDoor.yMax + 14f) / Ppu);
                 Entry = Return + Vector2.up * .65f;
@@ -120,7 +120,7 @@ namespace EscapeUNIFRANZ.EditorTools
                 Set(zone, "minimapSize", new Vector2(30f, 18f));
                 var art = new GameObject("GroupLevelArt").transform; art.SetParent(root.transform, false);
                 var material = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Levels/GroupWorldLit.mat");
-                Draw(art, "PisoActual", floor, new Rect(0, 0, 960, 576), material, "Ground", 0);
+                Draw(art, "Piso", floor, new Rect(0, 0, 960, 576), material, "Ground", 0);
                 for (int y = 0; y < floor.height; y += 8)
                     Draw(art, "Muros_" + y, walls, new Rect(0, y, 960, 8), material, "World", WorldYSort2D.Order(y / Ppu));
                 var furniture = Furniture(objects);
@@ -182,7 +182,7 @@ namespace EscapeUNIFRANZ.EditorTools
                 Aula2TrashBinBuilder.PlaceInAula2();
                 Directory.CreateDirectory("reports");
                 File.WriteAllText("reports/AULA2_MAPA.md", "# Aula 2\n\nMapa independiente: Z07_Aula2.\n" +
-                    "Fuente: nivel2_aulas/NuevoMapa; capas PisoActual, murosActuall y ObjetosActual.\n" +
+                    "Fuente: Piso_2_Aulas/Mapa; capas piso, muros y objetos.\n" +
                     "Escala: 32 píxeles por unidad; tamaño: 30 × 18 unidades.\n" +
                     "Acceso principal: ascensor de planta baja tras reparar el circuito. Regreso: ascensor central.\n" +
                     "Colisiones: precisión de un píxel, bases de muebles y geometría compuesta. Robots de Limber y expendedora de Abril junto al acceso.\n" +

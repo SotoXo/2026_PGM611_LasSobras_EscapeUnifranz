@@ -1,0 +1,2262 @@
+fileFormatVersion: 2
+guid: 9e060ee2535dc8a47a26fdb47f625f6e
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -790072262486306804
+    second: auto_robot_sprites_0
+  - first:
+      213: 145674521823904413
+    second: auto_robot_sprites_1
+  - first:
+      213: 645041345802463671
+    second: auto_robot_sprites_2
+  - first:
+      213: -8219789446126165814
+    second: auto_robot_sprites_3
+  - first:
+      213: -8091736298430952231
+    second: auto_robot_sprites_4
+  - first:
+      213: 1950189185506331313
+    second: auto_robot_sprites_5
+  - first:
+      213: 613445338726252905
+    second: auto_robot_sprites_6
+  - first:
+      213: -1290379556666923485
+    second: auto_robot_sprites_7
+  - first:
+      213: -5371779043034066716
+    second: auto_robot_sprites_8
+  - first:
+      213: 7564001876854962723
+    second: auto_robot_sprites_9
+  - first:
+      213: -9077782763649679908
+    second: auto_robot_sprites_10
+  - first:
+      213: -2920612706762041860
+    second: auto_robot_sprites_11
+  - first:
+      213: -4351805716423137979
+    second: auto_robot_sprites_12
+  - first:
+      213: -6993795074413640011
+    second: auto_robot_sprites_13
+  - first:
+      213: -3248868836582648403
+    second: auto_robot_sprites_14
+  - first:
+      213: -7990511036244737331
+    second: auto_robot_sprites_15
+  - first:
+      213: -1581190772741280875
+    second: auto_robot_sprites_16
+  - first:
+      213: -6946612104640393467
+    second: auto_robot_sprites_17
+  - first:
+      213: -8249406277160825220
+    second: auto_robot_sprites_18
+  - first:
+      213: 2011938653673400560
+    second: auto_robot_sprites_19
+  - first:
+      213: -666065061134340245
+    second: auto_robot_sprites_20
+  - first:
+      213: -603114516536569179
+    second: auto_robot_sprites_21
+  - first:
+      213: -1240467093814357764
+    second: auto_robot_sprites_22
+  - first:
+      213: 1334078037125522736
+    second: auto_robot_sprites_23
+  - first:
+      213: -5765988325359745042
+    second: auto_robot_sprites_24
+  - first:
+      213: -8255805348659808857
+    second: auto_robot_sprites_25
+  - first:
+      213: 2550632308843420841
+    second: auto_robot_sprites_26
+  - first:
+      213: -6974432257706692
+    second: auto_robot_sprites_27
+  - first:
+      213: -1566691422944997530
+    second: auto_robot_sprites_28
+  - first:
+      213: -6450214145163470029
+    second: auto_robot_sprites_29
+  - first:
+      213: 7980112969798259449
+    second: auto_robot_sprites_30
+  - first:
+      213: -1779721357856966846
+    second: auto_robot_sprites_31
+  - first:
+      213: -5705842982235463699
+    second: auto_robot_sprites_32
+  - first:
+      213: -7478366635128357349
+    second: auto_robot_sprites_33
+  - first:
+      213: -4215317250016281871
+    second: auto_robot_sprites_34
+  - first:
+      213: 8003681284016076332
+    second: auto_robot_sprites_35
+  - first:
+      213: 4585387192086665372
+    second: auto_robot_sprites_36
+  - first:
+      213: -7681845653600992133
+    second: auto_robot_sprites_37
+  - first:
+      213: 8994114302715190249
+    second: auto_robot_sprites_38
+  - first:
+      213: -5525635788679183892
+    second: auto_robot_sprites_39
+  - first:
+      213: -6869177068128108328
+    second: auto_robot_sprites_40
+  - first:
+      213: -5276968473048365191
+    second: auto_robot_sprites_41
+  - first:
+      213: -5304348458670354018
+    second: auto_robot_sprites_42
+  - first:
+      213: -9035068213490769543
+    second: auto_robot_sprites_43
+  - first:
+      213: -898769191625027223
+    second: auto_robot_sprites_44
+  - first:
+      213: 3105657337473397018
+    second: auto_robot_sprites_45
+  - first:
+      213: -3070799094821908738
+    second: auto_robot_sprites_46
+  - first:
+      213: 4893341595936500842
+    second: auto_robot_sprites_47
+  - first:
+      213: -5862914323539414246
+    second: auto_robot_sprites_48
+  - first:
+      213: 7990154344054771409
+    second: auto_robot_sprites_49
+  - first:
+      213: -9218041773631779429
+    second: auto_robot_sprites_50
+  - first:
+      213: -5217571744781851610
+    second: auto_robot_sprites_51
+  - first:
+      213: 9000684812743640246
+    second: auto_robot_sprites_52
+  - first:
+      213: 8144323018027290276
+    second: auto_robot_sprites_53
+  - first:
+      213: -4505607954637408548
+    second: auto_robot_sprites_54
+  - first:
+      213: 1219458596383062658
+    second: auto_robot_sprites_55
+  - first:
+      213: 4936317870072275964
+    second: auto_robot_sprites_56
+  - first:
+      213: -8281200120570598720
+    second: auto_robot_sprites_57
+  - first:
+      213: 8760918056951396379
+    second: auto_robot_sprites_58
+  - first:
+      213: -4791878022399639105
+    second: auto_robot_sprites_59
+  - first:
+      213: -8580355108856241830
+    second: auto_robot_sprites_60
+  - first:
+      213: -3827025767915152107
+    second: auto_robot_sprites_61
+  - first:
+      213: 7970282460165756155
+    second: auto_robot_sprites_62
+  - first:
+      213: -4617587322655100349
+    second: auto_robot_sprites_63
+  - first:
+      213: -6713237469856205351
+    second: auto_robot_sprites_64
+  - first:
+      213: 8785606087280982066
+    second: auto_robot_sprites_65
+  - first:
+      213: -2537401934714925540
+    second: auto_robot_sprites_66
+  - first:
+      213: -9016735326169474204
+    second: auto_robot_sprites_67
+  - first:
+      213: 7693720777936954342
+    second: auto_robot_sprites_68
+  - first:
+      213: -8646762950828739213
+    second: auto_robot_sprites_69
+  - first:
+      213: -3400075344793680947
+    second: auto_robot_sprites_70
+  - first:
+      213: -5031988955964847952
+    second: auto_robot_sprites_71
+  - first:
+      213: -2439747056544605543
+    second: auto_robot_sprites_72
+  - first:
+      213: 7664125549260548841
+    second: auto_robot_sprites_73
+  - first:
+      213: 2710023912010955727
+    second: auto_robot_sprites_74
+  - first:
+      213: 1477891873882496823
+    second: auto_robot_sprites_75
+  - first:
+      213: 2118588542105332645
+    second: auto_robot_sprites_76
+  - first:
+      213: 4926342165035487550
+    second: auto_robot_sprites_77
+  - first:
+      213: 8717062882425710110
+    second: auto_robot_sprites_78
+  - first:
+      213: 6565100285325455356
+    second: auto_robot_sprites_79
+  - first:
+      213: -1425458598177004033
+    second: auto_robot_sprites_80
+  - first:
+      213: 851225057653466363
+    second: auto_robot_sprites_81
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: auto_robot_sprites_0
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 581
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c005d9796791905f0800000000000000
+      internalID: -790072262486306804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_1
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 581
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d92832ea43a850200800000000000000
+      internalID: 145674521823904413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_2
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 581
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b9eef9bfa5a3f800800000000000000
+      internalID: 645041345802463671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_3
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 581
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac0252f8c017ded80800000000000000
+      internalID: -8219789446126165814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_4
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 581
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dc83eb55b064bf80800000000000000
+      internalID: -8091736298430952231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_5
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 581
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bac9ee4bb6701b10800000000000000
+      internalID: 1950189185506331313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_6
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 581
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 961c5ef0945638800800000000000000
+      internalID: 613445338726252905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_7
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 581
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 326217341a6a71ee0800000000000000
+      internalID: -1290379556666923485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_8
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 517
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e01118db6b9375b0800000000000000
+      internalID: -5371779043034066716
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_9
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 517
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32af35691abb8f860800000000000000
+      internalID: 7564001876854962723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_10
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 517
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdd3f703cac350280800000000000000
+      internalID: -9077782763649679908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_11
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 517
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf5d4fe9736e777d0800000000000000
+      internalID: -2920612706762041860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_12
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 517
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 545a51df1c74b93c0800000000000000
+      internalID: -4351805716423137979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_13
+      rect:
+        serializedVersion: 2
+        x: 323
+        y: 517
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b6c2bd3f6c01fe90800000000000000
+      internalID: -6993795074413640011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_14
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 517
+        width: 46
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da597a1a103b9e2d0800000000000000
+      internalID: -3248868836582648403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_15
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 517
+        width: 46
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc24bce4c800c1190800000000000000
+      internalID: -7990511036244737331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_16
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 453
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b61a4ae5b7e0ae0800000000000000
+      internalID: -1581190772741280875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_17
+      rect:
+        serializedVersion: 2
+        x: 67
+        y: 453
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50f0b76781da89f90800000000000000
+      internalID: -6946612104640393467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_18
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 453
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7e83f9b2b8348d80800000000000000
+      internalID: -8249406277160825220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_19
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 453
+        width: 46
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f8a41abb87dbeb10800000000000000
+      internalID: 2011938653673400560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_20
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 453
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6fe9c91b59a1c6f0800000000000000
+      internalID: -666065061134340245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_21
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 453
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a2d4faea8e41a7f0800000000000000
+      internalID: -603114516536569179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_22
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 453
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf052ad10c9f8cee0800000000000000
+      internalID: -1240467093814357764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_23
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 453
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 035648118e8938210800000000000000
+      internalID: 1334078037125522736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_24
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 389
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee702e7ea281bffa0800000000000000
+      internalID: -5765988325359745042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_25
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 389
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a5bc5ac6cc7d6d80800000000000000
+      internalID: -8255805348659808857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_26
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 389
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ac1f31329aa56320800000000000000
+      internalID: 2550632308843420841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_27
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 389
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c35f4c27ac837eff0800000000000000
+      internalID: -6974432257706692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_28
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 389
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66f46b6937ef14ae0800000000000000
+      internalID: -1566691422944997530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_29
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 389
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33bd450e86c3c76a0800000000000000
+      internalID: -6450214145163470029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_30
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 389
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f21050377e0fbe60800000000000000
+      internalID: 7980112969798259449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_31
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 389
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24772c9bad82d47e0800000000000000
+      internalID: -1779721357856966846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_32
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 325
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: def13bbd906c0d0b0800000000000000
+      internalID: -5705842982235463699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_33
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 325
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1e7a0dda21873890800000000000000
+      internalID: -7478366635128357349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_34
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 325
+        width: 46
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1faf3397b4f2085c0800000000000000
+      internalID: -4215317250016281871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_35
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 325
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c267835f8b9c21f60800000000000000
+      internalID: 8003681284016076332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_36
+      rect:
+        serializedVersion: 2
+        x: 239
+        y: 354
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9893f55b5192af30800000000000000
+      internalID: 4585387192086665372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_37
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 325
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b740cb5041a946590800000000000000
+      internalID: -7681845653600992133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_38
+      rect:
+        serializedVersion: 2
+        x: 335
+        y: 325
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eb59923e4381dc70800000000000000
+      internalID: 8994114302715190249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_39
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 325
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce18799b68ff053b0800000000000000
+      internalID: -5525635788679183892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_40
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 325
+        width: 46
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d007fad9d7cba0a0800000000000000
+      internalID: -6869177068128108328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_41
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 354
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9774401e12174c6b0800000000000000
+      internalID: -5276968473048365191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_42
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 262
+        width: 57
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9110143e2b2366b0800000000000000
+      internalID: -5304348458670354018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_43
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 262
+        width: 56
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 971a575645dfc9280800000000000000
+      internalID: -9035068213490769543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_44
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 262
+        width: 57
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 961102e9e2ee683f0800000000000000
+      internalID: -898769191625027223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_45
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 263
+        width: 57
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a11ff2ad4e2891b20800000000000000
+      internalID: 3105657337473397018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_46
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 262
+        width: 57
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efe8c883e745265d0800000000000000
+      internalID: -3070799094821908738
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_47
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 262
+        width: 56
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6c20766144a8e340800000000000000
+      internalID: 4893341595936500842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_48
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 262
+        width: 57
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1332ec5c7eb2aea0800000000000000
+      internalID: -5862914323539414246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_49
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 263
+        width: 57
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1decde1da0bb2ee60800000000000000
+      internalID: 7990154344054771409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_50
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 198
+        width: 57
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9d47fd98dfe21080800000000000000
+      internalID: -9218041773631779429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_51
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 198
+        width: 56
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 624a92a54267797b0800000000000000
+      internalID: -5217571744781851610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_52
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 198
+        width: 57
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b486d6462bd8ec70800000000000000
+      internalID: 9000684812743640246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_53
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 199
+        width: 57
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aecd8962a2760170800000000000000
+      internalID: 8144323018027290276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_54
+      rect:
+        serializedVersion: 2
+        x: 259
+        y: 198
+        width: 57
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd6b9aedf6dd871c0800000000000000
+      internalID: -4505607954637408548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_55
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 198
+        width: 56
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28a75b7e1236ce010800000000000000
+      internalID: 1219458596383062658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_56
+      rect:
+        serializedVersion: 2
+        x: 387
+        y: 198
+        width: 57
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf32218f2f2518440800000000000000
+      internalID: 4936317870072275964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_57
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 199
+        width: 57
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0caa773bd54431d80800000000000000
+      internalID: -8281200120570598720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_58
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 134
+        width: 57
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b18b4e23e88059970800000000000000
+      internalID: 8760918056951396379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_59
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 134
+        width: 56
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb14edbb354df7db0800000000000000
+      internalID: -4791878022399639105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_60
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 134
+        width: 57
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a516ae93d747ce880800000000000000
+      internalID: -8580355108856241830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_61
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 135
+        width: 57
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51d962d275ca3eac0800000000000000
+      internalID: -3827025767915152107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_62
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 135
+        width: 51
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf4d4bd4ba12c9e60800000000000000
+      internalID: 7970282460165756155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_63
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 135
+        width: 50
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 342bbc98bc80befb0800000000000000
+      internalID: -4617587322655100349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_64
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 135
+        width: 51
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d5f064e61ac5d2a0800000000000000
+      internalID: -6713237469856205351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_65
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 134
+        width: 51
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23874e0303ebce970800000000000000
+      internalID: 8785606087280982066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_66
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 71
+        width: 51
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1e8de4526659ccd0800000000000000
+      internalID: -2537401934714925540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_67
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 71
+        width: 50
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46bd3f95efe1ed280800000000000000
+      internalID: -9016735326169474204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_68
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 71
+        width: 51
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e369f1d84695ca60800000000000000
+      internalID: 7693720777936954342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_69
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 70
+        width: 51
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37538d2a8e6800880800000000000000
+      internalID: -8646762950828739213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_70
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 71
+        width: 51
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc342000d7180d0d0800000000000000
+      internalID: -3400075344793680947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_71
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 71
+        width: 50
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b8c60684b8ca2ab0800000000000000
+      internalID: -5031988955964847952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_72
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 71
+        width: 51
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99a9ad87af6442ed0800000000000000
+      internalID: -2439747056544605543
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_73
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 70
+        width: 51
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eaabada4917c5a60800000000000000
+      internalID: 7664125549260548841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_74
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 7
+        width: 51
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcb3a30c360fb9520800000000000000
+      internalID: 2710023912010955727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_75
+      rect:
+        serializedVersion: 2
+        x: 71
+        y: 7
+        width: 50
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73fd33f34d6828410800000000000000
+      internalID: 1477891873882496823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_76
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 7
+        width: 51
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aba665ed0db66d10800000000000000
+      internalID: 2118588542105332645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_77
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 6
+        width: 51
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3118f42912ed5440800000000000000
+      internalID: 4926342165035487550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_78
+      rect:
+        serializedVersion: 2
+        x: 262
+        y: 7
+        width: 51
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e162abfa18a39f870800000000000000
+      internalID: 8717062882425710110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_79
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 7
+        width: 50
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cffa3a51debeb1b50800000000000000
+      internalID: 6565100285325455356
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_80
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 7
+        width: 51
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff522a515f0c73ce0800000000000000
+      internalID: -1425458598177004033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: auto_robot_sprites_81
+      rect:
+        serializedVersion: 2
+        x: 454
+        y: 6
+        width: 51
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf4a8511ea820db00800000000000000
+      internalID: 851225057653466363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      auto_robot_sprites_0: -790072262486306804
+      auto_robot_sprites_1: 145674521823904413
+      auto_robot_sprites_10: -9077782763649679908
+      auto_robot_sprites_11: -2920612706762041860
+      auto_robot_sprites_12: -4351805716423137979
+      auto_robot_sprites_13: -6993795074413640011
+      auto_robot_sprites_14: -3248868836582648403
+      auto_robot_sprites_15: -7990511036244737331
+      auto_robot_sprites_16: -1581190772741280875
+      auto_robot_sprites_17: -6946612104640393467
+      auto_robot_sprites_18: -8249406277160825220
+      auto_robot_sprites_19: 2011938653673400560
+      auto_robot_sprites_2: 645041345802463671
+      auto_robot_sprites_20: -666065061134340245
+      auto_robot_sprites_21: -603114516536569179
+      auto_robot_sprites_22: -1240467093814357764
+      auto_robot_sprites_23: 1334078037125522736
+      auto_robot_sprites_24: -5765988325359745042
+      auto_robot_sprites_25: -8255805348659808857
+      auto_robot_sprites_26: 2550632308843420841
+      auto_robot_sprites_27: -6974432257706692
+      auto_robot_sprites_28: -1566691422944997530
+      auto_robot_sprites_29: -6450214145163470029
+      auto_robot_sprites_3: -8219789446126165814
+      auto_robot_sprites_30: 7980112969798259449
+      auto_robot_sprites_31: -1779721357856966846
+      auto_robot_sprites_32: -5705842982235463699
+      auto_robot_sprites_33: -7478366635128357349
+      auto_robot_sprites_34: -4215317250016281871
+      auto_robot_sprites_35: 8003681284016076332
+      auto_robot_sprites_36: 4585387192086665372
+      auto_robot_sprites_37: -7681845653600992133
+      auto_robot_sprites_38: 8994114302715190249
+      auto_robot_sprites_39: -5525635788679183892
+      auto_robot_sprites_4: -8091736298430952231
+      auto_robot_sprites_40: -6869177068128108328
+      auto_robot_sprites_41: -5276968473048365191
+      auto_robot_sprites_42: -5304348458670354018
+      auto_robot_sprites_43: -9035068213490769543
+      auto_robot_sprites_44: -898769191625027223
+      auto_robot_sprites_45: 3105657337473397018
+      auto_robot_sprites_46: -3070799094821908738
+      auto_robot_sprites_47: 4893341595936500842
+      auto_robot_sprites_48: -5862914323539414246
+      auto_robot_sprites_49: 7990154344054771409
+      auto_robot_sprites_5: 1950189185506331313
+      auto_robot_sprites_50: -9218041773631779429
+      auto_robot_sprites_51: -5217571744781851610
+      auto_robot_sprites_52: 9000684812743640246
+      auto_robot_sprites_53: 8144323018027290276
+      auto_robot_sprites_54: -4505607954637408548
+      auto_robot_sprites_55: 1219458596383062658
+      auto_robot_sprites_56: 4936317870072275964
+      auto_robot_sprites_57: -8281200120570598720
+      auto_robot_sprites_58: 8760918056951396379
+      auto_robot_sprites_59: -4791878022399639105
+      auto_robot_sprites_6: 613445338726252905
+      auto_robot_sprites_60: -8580355108856241830
+      auto_robot_sprites_61: -3827025767915152107
+      auto_robot_sprites_62: 7970282460165756155
+      auto_robot_sprites_63: -4617587322655100349
+      auto_robot_sprites_64: -6713237469856205351
+      auto_robot_sprites_65: 8785606087280982066
+      auto_robot_sprites_66: -2537401934714925540
+      auto_robot_sprites_67: -9016735326169474204
+      auto_robot_sprites_68: 7693720777936954342
+      auto_robot_sprites_69: -8646762950828739213
+      auto_robot_sprites_7: -1290379556666923485
+      auto_robot_sprites_70: -3400075344793680947
+      auto_robot_sprites_71: -5031988955964847952
+      auto_robot_sprites_72: -2439747056544605543
+      auto_robot_sprites_73: 7664125549260548841
+      auto_robot_sprites_74: 2710023912010955727
+      auto_robot_sprites_75: 1477891873882496823
+      auto_robot_sprites_76: 2118588542105332645
+      auto_robot_sprites_77: 4926342165035487550
+      auto_robot_sprites_78: 8717062882425710110
+      auto_robot_sprites_79: 6565100285325455356
+      auto_robot_sprites_8: -5371779043034066716
+      auto_robot_sprites_80: -1425458598177004033
+      auto_robot_sprites_81: 851225057653466363
+      auto_robot_sprites_9: 7564001876854962723
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

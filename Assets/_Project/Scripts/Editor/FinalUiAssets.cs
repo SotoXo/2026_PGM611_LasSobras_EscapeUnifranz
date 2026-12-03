@@ -10,7 +10,7 @@ namespace EscapeUNIFRANZ.EditorTools
     public static class FinalUiAssets
     {
         private const string Ui = "Assets/Resources/UI/";
-        private const string EmptyCan = "Assets/_Project/Art/Items/lata_vacia.png";
+        private const string EmptyCan = "Assets/_Project/Art/Items/Latas/lata_vacia.png";
 
         public static void Install()
         {

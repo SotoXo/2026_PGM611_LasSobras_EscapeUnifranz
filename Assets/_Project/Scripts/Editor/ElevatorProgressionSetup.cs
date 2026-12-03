@@ -19,39 +19,11 @@ namespace EscapeUNIFRANZ.EditorTools
         private const string ItemsPath = "Assets/_Project/Data/Narrative/Items/";
         private const string RootName = "ProgresionAscensor";
 
-        [MenuItem("Escape UNIFRANZ/Campaña/Colocar credenciales del ascensor")]
+        [MenuItem("Escape UNIFRANZ/Campaña/Aplicar ruta express del ascensor")]
         public static void Build()
         {
             BuildThreshold();
-            var catalog = AssetDatabase.LoadAssetAtPath<ZoneCatalog>("Assets/_Project/Data/Zones/ZoneCatalog.asset");
-            var material = AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Levels/GroupWorldLit.mat");
-            var setup = EditorSceneManager.GetSceneManagerSetup();
-            try
-            {
-                Install(catalog, material, 1, ElevatorAccess.Card, "tarjeta_mantenimiento", "Tarjeta del ascensor",
-                    "Autoriza el piso 3 del ascensor.", new Vector2(24.2f, 10.7f),
-                    "Explora las aulas y encuentra la tarjeta del ascensor.",
-                    "Tarjeta recuperada. Regresa al ascensor para subir al piso 3.", GameFlagId.ElevatorFloor3Authorized);
-                Install(catalog, material, 2, ElevatorAccess.Fuse, "fusible", "Fusible del ascensor",
-                    "Restablece el acceso al piso 4.", new Vector2(27.2f, 15.8f),
-                    "Explora el piso y recupera el fusible del ascensor.",
-                    "Fusible recuperado. Regresa al ascensor para subir al piso 4.", GameFlagId.ElevatorFloor4Authorized);
-                Install(catalog, material, 3, ElevatorAccess.Module, "modulo_red", "Módulo del ascensor",
-                    "Restablece el control del ascensor hasta el piso 5.", new Vector2(12.2f, 16.4f),
-                    "Busca el módulo de control del ascensor.",
-                    "Módulo recuperado. Regresa al ascensor para subir al piso 5.", GameFlagId.ElevatorFloor5Authorized);
-                Install(catalog, material, 4, ElevatorAccess.CoreClearance, "tarjeta_laboratorio", "Autorización del núcleo",
-                    "Credencial requerida para entrar al núcleo de Francis desde el laboratorio.", new Vector2(32.2f, 15.7f),
-                    "Explora el piso y recupera la autorización del núcleo.",
-                    "Autorización recuperada. Regresa a planta baja y continúa hacia el laboratorio.",
-                    GameFlagId.ElevatorCoreAuthorized);
-                AssetDatabase.SaveAssets();
-            }
-            finally
-            {
-                if (setup.Length > 0 && setup.All(scene => !string.IsNullOrEmpty(scene.path)))
-                    EditorSceneManager.RestoreSceneManagerSetup(setup);
-            }
+            ExpressProgressionSetup.Build();
         }
 
         public static void BuildThreshold()

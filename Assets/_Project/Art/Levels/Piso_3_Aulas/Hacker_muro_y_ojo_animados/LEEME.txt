@@ -1,0 +1,59 @@
+PISO 3 — MURO DE HIERRO Y OJO ROJO
+
+Base: la versión corregida por el usuario de
+Habitacion_hacker_v2/Piso_3_hacker_estatico.aseprite.
+Se respeta su distribución, muro completo, fondo de pantallas, servidores y basura.
+Las dos animaciones se entregan separadas.
+
+MURO
+muro_explosion.aseprite: sprite de 224 × 128, 20 fotogramas y tres capas.
+Muro y restos, Explosion y humo, Fragmentos de hierro.
+Etiquetas (numeración desde 1):
+Muro intacto: 1.
+Agrietar: 2–4.
+Explosion: 5–10.
+Disipar: 11–18.
+Muro roto: 19–20.
+La explosión rompe la sección central y deja restos en ambos extremos.
+La abertura de la capa Muros mide 128 píxeles de ancho.
+
+muro_explosion_sprites.png: 5 columnas × 4 filas, celdas de 224 × 128.
+muro_explosion_sprites.json: recortes, tiempos y etiquetas.
+muro_explosion.gif: animación aislada.
+muro_explosion_vista_2x.gif: vista integrada en tu habitación.
+muro_roto.png: estado final de 184 × 40, con transparencia.
+
+PANTALLAS
+pantallas_ojo_rojo.aseprite: 184 × 50, 24 fotogramas y tres capas.
+Fondo de pantallas, Ojo rojo y venas, Signo de admiracion.
+Las seis pantallas centrales forman un único ojo panorámico.
+Las dos pantallas laterales acompañan el mismo estado.
+El ojo mira al centro, se enfada progresivamente, aparecen venas y termina en una alerta.
+Etiquetas (numeración desde 1):
+Abrir ojo: 1–5.
+Mirar al centro: 6–10.
+Enojarse y venas: 11–21.
+Admiracion: 22–24.
+
+pantallas_ojo_rojo_sprites.png: 6 columnas × 4 filas, celdas de 184 × 50.
+pantallas_ojo_rojo_sprites.json: recortes, tiempos y etiquetas.
+pantallas_ojo_rojo.gif: animación aislada con transparencia fuera de las pantallas.
+pantallas_ojo_vista_2x.gif: vista integrada en tu habitación.
+pantallas_ojo_rojo.png, pantallas_ojo_enojado.png y pantallas_admiracion.png: estados.
+
+MAPAS
+Piso_3_hacker_corregido.aseprite: tu diseño antes de la rotura.
+Piso_3_hacker_muro_roto.aseprite: estado después de la rotura.
+Ambos tienen las cuatro capas Piso, Muros, Objetos y Decoracion, 1248 × 736.
+mapa_corregido_usuario.png y mapa_muro_roto.png: vistas completas.
+muros_despues.png: capa de muros para el estado final.
+
+ALINEACIÓN EN UNITY (coordenadas desde arriba a la izquierda)
+Animación del muro de 224 × 128: x=964, y=284.
+El tramo de muro original comienza en x=984, y=354 y mide 184 × 26.
+Para usar la animación como sprite independiente, ocultar temporalmente ese tramo
+estático durante la rotura y después usar la capa muros_despues.png.
+Overlay de pantallas de 184 × 50: x=984, y=226.
+No tapa los marcos: solo reemplaza los píxeles interiores de cada pantalla.
+Usar Filter Mode Point y Compression None.
+Reproducir las animaciones una sola vez y mantener el estado final cuando corresponda.

@@ -28,6 +28,13 @@ namespace EscapeUNIFRANZ.World
 
     public static class ElevatorAccess
     {
+        public const string RepairKit = "elevator_repair_kit";
+        public static bool ExpressRepaired(GameState state)=>state?.IsWorldItemDiscovered("elevator","express_repaired")==true;
+        public static bool TryRepairExpress(GameState state)
+        {
+            if(state==null||ExpressRepaired(state)||!CircuitSolved(state)||!state.HasItem(RepairKit))return false;
+            state.DiscoverWorldItem("elevator","express_repaired");state.SetFlag(GameFlagId.ElevatorFloor5Authorized);return true;
+        }
         public const string Card = "elevator_access_card";
         public const string Fuse = "elevator_power_fuse";
         public const string Module = "elevator_control_module";
@@ -39,11 +46,11 @@ namespace EscapeUNIFRANZ.World
             new ElevatorFloor("aula2", "Piso 2 · Aulas", "from_elevator", GameFlagId.ElevatorFloor2Authorized,
                 ElevatorCircuit.ItemId, "Repara el circuito de planta baja."),
             new ElevatorFloor("piso3_aulas", "Piso 3 · Aulas", "from_elevator", GameFlagId.ElevatorFloor3Authorized,
-                Card, "Recupera la tarjeta en el piso 2."),
+                Card, "Piso 3 fuera de servicio."),
             new ElevatorFloor("piso4_aulas", "Piso 4 · Aulas", "from_elevator", GameFlagId.ElevatorFloor4Authorized,
-                Fuse, "Recupera el fusible en el piso 3."),
+                Fuse, "Piso 4 fuera de servicio."),
             new ElevatorFloor("piso5_aulas", "Piso 5 · Aulas", "from_elevator", GameFlagId.ElevatorFloor5Authorized,
-                Module, "Recupera el módulo en el piso 4.")
+                RepairKit, "Encuentra el kit de electrónica del piso 2 y úsalo en el ascensor.")
         });
 
         public static int FloorIndex(string zone)
@@ -71,13 +78,8 @@ namespace EscapeUNIFRANZ.World
             if (index < 0 || index >= Floors.Count) return false;
             if (index == 0) return true;
             if (!CircuitSolved(state)) return false;
-            for (int floor = 2; floor <= index; floor++)
-            {
-                var requirement = Floors[floor];
-                if (!state.HasFlag(requirement.Permission) && !HasCredential(state, requirement.RequiredItem))
-                    return false;
-            }
-            return true;
+            if(index==2||index==3)return false;
+            return index==1 || (index==4&&ExpressRepaired(state));
         }
 
         private static bool HasCredential(GameState state, string item) =>
@@ -100,16 +102,14 @@ namespace EscapeUNIFRANZ.World
 
             int index = FloorIndex(zone);
             if (index <= 0) return null;
-            for (int candidate = 1; candidate <= index; candidate++)
-                if (!IsAuthorized(state, candidate)) return Floors[candidate].BlockReason;
-            return null;
+            return IsAuthorized(state,index)?null:Floors[index].BlockReason;
         }
 
         // Permissions, item discovery and checkpoints all live in the existing save.
         internal static void Refresh(GameState state)
         {
-            for (int index = 1; index < Floors.Count && IsAuthorized(state, index); index++)
-                state.SetFlag(Floors[index].Permission);
+            for (int index = 1; index < Floors.Count; index++)
+                if(IsAuthorized(state,index))state.SetFlag(Floors[index].Permission);
             if (IsAuthorized(state, Floors.Count - 1) && HasCredential(state, CoreClearance))
                 state.SetFlag(GameFlagId.ElevatorCoreAuthorized);
         }

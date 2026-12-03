@@ -46,10 +46,6 @@ namespace EscapeUNIFRANZ.EditorTools
                          "btn_nueva_partida.aseprite", "btn_salida.aseprite", "menu_botones.aseprite",
                          "PirataOne-Regular.ttf", "vista_previa.png", "paleta_sangre_gris.gpl" })
                 Move("Assets/" + name, Menu + name);
-            foreach (string name in new[] { "pantalla gameover.png", "Cursor gameOver.png" })
-                Move("Assets/_Project/Art/" + name, Ui + "GameOver/" + name);
-            foreach (string name in new[] { "PantallaVictoria.png", "CursorPantallaVictoria.png" })
-                Move("Assets/_Project/Art/" + name, Ui + "Victory/" + name);
 
             foreach (string name in new[] { "btn_jugar", "btn_controles", "btn_nueva_partida",
                          "btn_salida", "menu_botones" })
@@ -65,12 +61,12 @@ namespace EscapeUNIFRANZ.EditorTools
 
             ImportSprite(Menu + "vista_previa.png");
             ImportSprite(Menu + "CreditsPlate.png");
-            ImportSprite(Ui + "GameOver/pantalla gameover.png");
-            ImportSprite(Ui + "Victory/PantallaVictoria.png");
+            ImportSprite(Ui + "GameOver/Fondo.png");
+            ImportSprite(Ui + "Victory/Fondo.png");
             // The supplied cursor PNGs contain a small pointer on a full-size transparent canvas.
             // Slice the occupied pixels in import metadata; keep the original files unchanged.
-            ImportSprite(Ui + "GameOver/Cursor gameOver.png", new Rect(27, 941 - 522, 58, 67));
-            ImportSprite(Ui + "Victory/CursorPantallaVictoria.png", new Rect(547, 941 - 694, 50, 52));
+            ImportSprite(Ui + "GameOver/Cursor.png", new Rect(27, 941 - 522, 58, 67));
+            ImportSprite(Ui + "Victory/Cursor.png", new Rect(547, 941 - 694, 50, 52));
 
             TMP_FontAsset titleFont = LoadTitleFont();
             Scene original = SceneManager.GetActiveScene();
@@ -149,8 +145,8 @@ namespace EscapeUNIFRANZ.EditorTools
             Transform victory = Ref<GameObject>(fields, "victoryRoot").transform;
             Transform defeatCard = Ref<Button>(fields, "retryButton").transform.parent;
             Transform victoryCard = Ref<Button>(fields, "victoryMenuButton").transform.parent;
-            Transform defeatLayout = OutcomeLayout(defeat, defeatCard, Ui + "GameOver/pantalla gameover.png");
-            Transform victoryLayout = OutcomeLayout(victory, victoryCard, Ui + "Victory/PantallaVictoria.png");
+            Transform defeatLayout = OutcomeLayout(defeat, defeatCard, Ui + "GameOver/Fondo.png");
+            Transform victoryLayout = OutcomeLayout(victory, victoryCard, Ui + "Victory/Fondo.png");
 
             Button retry = Ref<Button>(fields, "retryButton");
             Button defeatMenu = Ref<Button>(fields, "defeatMenuButton");
@@ -166,7 +162,7 @@ namespace EscapeUNIFRANZ.EditorTools
             hint.alignment = TextAlignmentOptions.Center;
             Pixels(hint.rectTransform, new Rect(100, 544, 550, 28));
             NavigateHorizontal(retry, defeatMenu);
-            Assign(fields, "defeatSelectionCursor", Marker(defeatLayout, Ui + "GameOver/Cursor gameOver.png"));
+            Assign(fields, "defeatSelectionCursor", Marker(defeatLayout, Ui + "GameOver/Cursor.png"));
 
             Button victoryCredits = Ref<Button>(fields, "victoryCreditsButton");
             Button victoryMenu = Ref<Button>(fields, "victoryMenuButton");
@@ -179,7 +175,7 @@ namespace EscapeUNIFRANZ.EditorTools
             SkinPlateButton(victoryCredits, "VER CRÉDITOS", font, new Color(0.2f, 1, 0.1f));
             Pixels((RectTransform)victoryCredits.transform, new Rect(595, 765, 500, 102));
             NavigateVertical(victoryMenu, victoryCredits);
-            Assign(fields, "victorySelectionCursor", Marker(victoryLayout, Ui + "Victory/CursorPantallaVictoria.png"));
+            Assign(fields, "victorySelectionCursor", Marker(victoryLayout, Ui + "Victory/Cursor.png"));
             fields.ApplyModifiedPropertiesWithoutUndo();
 
             Transform credits = Ref<GameObject>(fields, "creditsRoot").transform.Find("CreditsCard");

@@ -26,9 +26,11 @@ namespace EscapeUNIFRANZ.Core
         public int Lives => livesInitialized ? Mathf.Clamp(lives,0,MaximumLives) : MaximumLives;
         public event Action LivesChanged;
         public bool LoseLife()
+        { return LoseLives(1); }
+        public bool LoseLives(int amount)
         {
-            if (Lives == 0) return false;
-            lives = Lives - 1;
+            if (Lives == 0 || amount <= 0) return false;
+            lives = Mathf.Max(0,Lives - amount);
             livesInitialized = true;
             LivesChanged?.Invoke();
             return true;

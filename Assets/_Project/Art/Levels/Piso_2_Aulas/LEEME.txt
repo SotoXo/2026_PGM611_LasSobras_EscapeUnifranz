@@ -1,0 +1,4 @@
+PISO 2
+Abre Piso_2_editable.ase en LibreSprite. Las imágenes PNG y sus assets de Unity están en Mapa.
+Exporta cada capa manteniendo el nombre, tamaño y posición originales. Si cambias paredes o mueves muebles, actualiza también las colisiones de su escena en Unity.
+Los pisos 4 y 5 tienen texturas, sprites y GUID independientes del piso 3.

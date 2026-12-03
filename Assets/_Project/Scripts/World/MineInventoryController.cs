@@ -8,11 +8,10 @@ namespace EscapeUNIFRANZ.World
         public GameObject minePrefab;public static MineInventoryController Instance{get;private set;}
         private void Awake()=>Instance=this;
         private void OnDestroy(){if(Instance==this)Instance=null;}
-        public static bool CanCraft(GameState state)=>state!=null&&state.HasItem("battery")&&state.HasItem("electronics_box");
+        public static bool CanCraft(GameState state)=>state!=null&&state.CanCraftMine;
         public static bool TryCraft(GameState state)
         {
-            if(!CanCraft(state))return false;
-            state.TryUseItem("battery");state.TryUseItem("electronics_box");state.AddItem("crafted_mine");return true;
+            return state!=null&&state.TryCraftMine();
         }
         public bool TryPlace(GameSessionController session,SceneFlowController flow)
         {
@@ -23,7 +22,7 @@ namespace EscapeUNIFRANZ.World
             if(Physics2D.OverlapBoxAll(point+Vector2.up*.1f,new Vector2(.3f,.24f),0).AnySolidExcept(flow.PlayerBody)){session.ShowMessage("No hay espacio para colocar la mina.");return false;}
             if(!session.State.TryUseItem("crafted_mine"))return false;
             var obj=Instantiate(minePrefab,point,Quaternion.identity,session.ActiveZone.transform);obj.GetComponent<CraftedMine>().Bind(flow.ModeController);
-            session.ShowMessage("Mina colocada. Se arma en un segundo y detecta robots.");return true;
+            session.ShowMessage("Mina colocada. Se arma en un segundo y explota cuando un robot la pisa.");return true;
         }
     }
     static class MineOverlapFilter

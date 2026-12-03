@@ -29,7 +29,7 @@ namespace EscapeUNIFRANZ.EditorTools
         private const string Art="Assets/_Project/Art/";
         private const string Bootstrap="Assets/_Project/Scenes/Bootstrap/Bootstrap.unity";
         private static readonly string[] Scenes={"Z00_Entrada","Z01_Hall","Z02_ARCA","Z03_Piso2","Z04_Piso3","Z05_LabSoftware","Z06_NucleoIA"};
-        private static readonly string[] Levels={"nivel1_planta_baja","nivel1_planta_baja","nivel1_planta_baja","nivel2_piso1_cocina_simulacion","nivel3_tecnologia","nivel3_tecnologia","nivel4_aulas"};
+        private static readonly string[] Levels={"Piso_1_PlantaBaja","Piso_1_PlantaBaja","Piso_1_PlantaBaja","Extras/Cocina_Simulacion","Extras/Tecnologia","Extras/Tecnologia","Extras/Aulas_Anterior"};
         private static HashSet<string> loaded;
         private static Material lit;
         private static List<string> placement;

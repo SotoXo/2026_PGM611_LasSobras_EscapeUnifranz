@@ -48,7 +48,7 @@ namespace EscapeUNIFRANZ.Tests.EditMode
             using(var inspection=SceneInspection.Open(path))
             {
                 var zone=inspection.Scene.GetRootGameObjects().SelectMany(o=>o.GetComponentsInChildren<ZoneContext>()).Single();
-                var robots=zone.GetComponentsInChildren<MiniAutoController>();Assert.That(robots.Length,Is.EqualTo(3));
+                var robots=zone.GetComponentsInChildren<MiniAutoController>();Assert.That(robots.Length,Is.EqualTo(5));
                 foreach(var a in robots)foreach(var b in robots)if(a!=b)Assert.That(Vector2.Distance(a.transform.position,b.transform.position),Is.GreaterThan(3));
                 var machine=zone.GetComponentsInChildren<VendingMachineInteractable>().Single();
                 Assert.That(new SerializedObject(machine).FindProperty("machineId").stringValue,Is.EqualTo("piso3_bebidas"));

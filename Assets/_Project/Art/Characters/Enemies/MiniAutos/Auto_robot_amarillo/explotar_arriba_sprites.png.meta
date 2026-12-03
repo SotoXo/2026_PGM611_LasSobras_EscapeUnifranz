@@ -1,0 +1,962 @@
+fileFormatVersion: 2
+guid: adfdd401b00f1e24189981f5466ba673
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3004601979336920229
+    second: explotar_arriba_sprites_0
+  - first:
+      213: -4766649534454750053
+    second: explotar_arriba_sprites_1
+  - first:
+      213: 1081083338583622481
+    second: explotar_arriba_sprites_2
+  - first:
+      213: 3343515052002054744
+    second: explotar_arriba_sprites_3
+  - first:
+      213: 5011344512376214443
+    second: explotar_arriba_sprites_4
+  - first:
+      213: 7199026321384848771
+    second: explotar_arriba_sprites_5
+  - first:
+      213: -6454845587007711412
+    second: explotar_arriba_sprites_6
+  - first:
+      213: -4716585941163423928
+    second: explotar_arriba_sprites_7
+  - first:
+      213: 706200113754786322
+    second: explotar_arriba_sprites_8
+  - first:
+      213: -1789045999236711294
+    second: explotar_arriba_sprites_9
+  - first:
+      213: 1914909958006264000
+    second: explotar_arriba_sprites_10
+  - first:
+      213: 139900391213242355
+    second: explotar_arriba_sprites_11
+  - first:
+      213: 5873958354835370444
+    second: explotar_arriba_sprites_12
+  - first:
+      213: 2608423380057008076
+    second: explotar_arriba_sprites_13
+  - first:
+      213: 6125594463413971226
+    second: explotar_arriba_sprites_14
+  - first:
+      213: -5655712800778017649
+    second: explotar_arriba_sprites_15
+  - first:
+      213: 7502177420428508675
+    second: explotar_arriba_sprites_16
+  - first:
+      213: 373652941563688488
+    second: explotar_arriba_sprites_17
+  - first:
+      213: 2767970542957971208
+    second: explotar_arriba_sprites_18
+  - first:
+      213: -709884953472350
+    second: explotar_arriba_sprites_19
+  - first:
+      213: 7455278642160420038
+    second: explotar_arriba_sprites_20
+  - first:
+      213: 3096846251282438314
+    second: explotar_arriba_sprites_21
+  - first:
+      213: -194320820212712842
+    second: explotar_arriba_sprites_22
+  - first:
+      213: 7824080038494542545
+    second: explotar_arriba_sprites_23
+  - first:
+      213: 6667437124777520881
+    second: explotar_arriba_sprites_24
+  - first:
+      213: -2838441013388303420
+    second: explotar_arriba_sprites_25
+  - first:
+      213: 2901157193726183072
+    second: explotar_arriba_sprites_26
+  - first:
+      213: 4798601691493556839
+    second: explotar_arriba_sprites_27
+  - first:
+      213: -2117304886624763595
+    second: explotar_arriba_sprites_28
+  - first:
+      213: -7060292637922961088
+    second: explotar_arriba_sprites_29
+  - first:
+      213: -4437009018699089491
+    second: explotar_arriba_sprites_30
+  - first:
+      213: -8251467084540797221
+    second: explotar_arriba_sprites_31
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_0
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 111
+        width: 51
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ac00d5c49d72b920800000000000000
+      internalID: 3004601979336920229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_1
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 111
+        width: 51
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b942b02d08579ddb0800000000000000
+      internalID: -4766649534454750053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_2
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 108
+        width: 50
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 153ced09197c00f00800000000000000
+      internalID: 1081083338583622481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_3
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 108
+        width: 50
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85211cf993d866e20800000000000000
+      internalID: 3343515052002054744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_4
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 100
+        width: 51
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba39943684fdb8540800000000000000
+      internalID: 5011344512376214443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_5
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 98
+        width: 54
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38db4d61c4418e360800000000000000
+      internalID: 7199026321384848771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_6
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 102
+        width: 51
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c47586a4328cb66a0800000000000000
+      internalID: -6454845587007711412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_7
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 108
+        width: 54
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8474a5873125b8eb0800000000000000
+      internalID: -4716585941163423928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_8
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 12
+        width: 56
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21ac1b8034decc900800000000000000
+      internalID: 706200113754786322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_9
+      rect:
+        serializedVersion: 2
+        x: 117
+        y: 12
+        width: 60
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28c79a874280c27e0800000000000000
+      internalID: -1789045999236711294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_10
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 12
+        width: 62
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c052df0670239a10800000000000000
+      internalID: 1914909958006264000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_11
+      rect:
+        serializedVersion: 2
+        x: 308
+        y: 12
+        width: 58
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f714322aa601f100800000000000000
+      internalID: 139900391213242355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_12
+      rect:
+        serializedVersion: 2
+        x: 364
+        y: 53
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc1766d800e748150800000000000000
+      internalID: 5873958354835370444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_13
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 34
+        width: 37
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc72f108e3bf23420800000000000000
+      internalID: 2608423380057008076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_14
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 32
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a19a3eda5bb720550800000000000000
+      internalID: 6125594463413971226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_15
+      rect:
+        serializedVersion: 2
+        x: 463
+        y: 54
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f842ff54c2fd281b0800000000000000
+      internalID: -5655712800778017649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_16
+      rect:
+        serializedVersion: 2
+        x: 497
+        y: 54
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30ef89a9d961d1860800000000000000
+      internalID: 7502177420428508675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_17
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 52
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 826fe23ee5b7f2500800000000000000
+      internalID: 373652941563688488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_18
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 52
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80741c12b8ec96620800000000000000
+      internalID: 2767970542957971208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_19
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 54
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a254870d5a7dfff0800000000000000
+      internalID: -709884953472350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_20
+      rect:
+        serializedVersion: 2
+        x: 613
+        y: 56
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c4478fdc68767760800000000000000
+      internalID: 7455278642160420038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_21
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 39
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa890bbf1453afa20800000000000000
+      internalID: 3096846251282438314
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_22
+      rect:
+        serializedVersion: 2
+        x: 537
+        y: 42
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67a32ca5e32ad4df0800000000000000
+      internalID: -194320820212712842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_23
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 43
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1da11bc5757b49c60800000000000000
+      internalID: 7824080038494542545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_24
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 46
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fead984dbe778c50800000000000000
+      internalID: 6667437124777520881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_25
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 36
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c32711efe4db98d0800000000000000
+      internalID: -2838441013388303420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_26
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 28
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a64e91c81bf24820800000000000000
+      internalID: 2901157193726183072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_27
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 12
+        width: 56
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 762ef0870de089240800000000000000
+      internalID: 4798601691493556839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_28
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 24
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 531488f6c62dd92e0800000000000000
+      internalID: -2117304886624763595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_29
+      rect:
+        serializedVersion: 2
+        x: 503
+        y: 12
+        width: 50
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 049db4ab04dc40e90800000000000000
+      internalID: -7060292637922961088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_30
+      rect:
+        serializedVersion: 2
+        x: 599
+        y: 12
+        width: 50
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da97c374ec39c62c0800000000000000
+      internalID: -4437009018699089491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: explotar_arriba_sprites_31
+      rect:
+        serializedVersion: 2
+        x: 695
+        y: 12
+        width: 50
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bde1e1e9766ec7d80800000000000000
+      internalID: -8251467084540797221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      explotar_arriba_sprites_0: 3004601979336920229
+      explotar_arriba_sprites_1: -4766649534454750053
+      explotar_arriba_sprites_10: 1914909958006264000
+      explotar_arriba_sprites_11: 139900391213242355
+      explotar_arriba_sprites_12: 5873958354835370444
+      explotar_arriba_sprites_13: 2608423380057008076
+      explotar_arriba_sprites_14: 6125594463413971226
+      explotar_arriba_sprites_15: -5655712800778017649
+      explotar_arriba_sprites_16: 7502177420428508675
+      explotar_arriba_sprites_17: 373652941563688488
+      explotar_arriba_sprites_18: 2767970542957971208
+      explotar_arriba_sprites_19: -709884953472350
+      explotar_arriba_sprites_2: 1081083338583622481
+      explotar_arriba_sprites_20: 7455278642160420038
+      explotar_arriba_sprites_21: 3096846251282438314
+      explotar_arriba_sprites_22: -194320820212712842
+      explotar_arriba_sprites_23: 7824080038494542545
+      explotar_arriba_sprites_24: 6667437124777520881
+      explotar_arriba_sprites_25: -2838441013388303420
+      explotar_arriba_sprites_26: 2901157193726183072
+      explotar_arriba_sprites_27: 4798601691493556839
+      explotar_arriba_sprites_28: -2117304886624763595
+      explotar_arriba_sprites_29: -7060292637922961088
+      explotar_arriba_sprites_3: 3343515052002054744
+      explotar_arriba_sprites_30: -4437009018699089491
+      explotar_arriba_sprites_31: -8251467084540797221
+      explotar_arriba_sprites_4: 5011344512376214443
+      explotar_arriba_sprites_5: 7199026321384848771
+      explotar_arriba_sprites_6: -6454845587007711412
+      explotar_arriba_sprites_7: -4716585941163423928
+      explotar_arriba_sprites_8: 706200113754786322
+      explotar_arriba_sprites_9: -1789045999236711294
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

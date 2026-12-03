@@ -1,0 +1,72 @@
+ORGANIZACIÓN DE ART - 02/12/2026
+
+34 movimientos y cambios de nombre.
+8 duplicados exactos sin referencias archivados; 1 ZIP y 1 registro retirados de Assets.
+3247 archivos previos conservados, con todos sus GUID existentes intactos.
+
+ESTRUCTURA: Characters, Environment, Items, Levels, Lighting, Puzzles, Shared, UI.
+Guía: Assets/_Project/Art/LEEME_ORGANIZACION.txt.
+
+MOVIMIENTOS:
+ajustes_assets/caja -> Items/Electronica/Caja
+ajustes_assets/camara -> Environment/Seguridad/Camaras
+ajustes_assets/marco -> UI/Objetivos/Marcos
+ajustes_assets/mina -> Items/Minas
+ajustes_assets/persona_liberandose -> Characters/NPCs/Rescate
+ajustes_assets/ui_terror_oxidada -> UI/Marcos_Terror
+ajustes_assets/zorro -> Characters/NPCs/Zorro
+ajustes_assets/Generated -> Shared/Generated/Misiones
+Ataque_lata -> Items/Latas/Efectos
+basurero -> Environment/Props/Basureros
+Environment/Props/Basureros/6_latas -> Environment/Props/Basureros/Con_Latas
+perdida_5_vidas -> UI/HUD/Vidas
+Environment/expendedoras_grises_v2 -> Environment/Props/Expendedoras
+Puzzles/puzzle_circuito -> Puzzles/Circuito
+Characters/Player/player_con_linterna -> Characters/Player/Con_Linterna
+Characters/Enemies/Cangrejo/cangrejo_acciones -> Characters/Enemies/Cangrejo/Acciones
+Characters/Enemies/Cangrejo/cangrejo_carrera_frente_espalda -> Characters/Enemies/Cangrejo/Carrera_Frente_Espalda
+Characters/Enemies/Cangrejo/cangrejo_plateado -> Characters/Enemies/Cangrejo/Base_Plateado
+Levels/Piso_3_Aulas/Mapa/cuarto_ruptura -> Levels/Piso_3_Aulas/Mapa/Grietas_Suelo
+Levels/Piso_4_Aulas/Taller_mecanica_electronica_v4 -> Levels/Piso_4_Aulas/Taller_Mecanica_Electronica
+Levels/Piso_2_Aulas/Mapa/PisoActual.png -> Levels/Piso_2_Aulas/Mapa/piso.png
+Levels/Piso_2_Aulas/Mapa/ObjetosActual.png -> Levels/Piso_2_Aulas/Mapa/objetos.png
+Levels/Piso_2_Aulas/Mapa/murosActuall.png -> Levels/Piso_2_Aulas/Mapa/muros.png
+Levels/Piso_2_Aulas/Mapa/PisoActual.asset -> Levels/Piso_2_Aulas/Mapa/Piso.asset
+Levels/Piso_2_Aulas/Mapa/MapaCompletoActual.png -> Levels/Piso_2_Aulas/Referencias/MapaCompleto_Anterior.png
+Levels/Piso_1_PlantaBaja/Mapa/mapa_suelo.png -> Levels/Piso_1_PlantaBaja/Mapa/piso.png
+Levels/Piso_1_PlantaBaja/Mapa/mapa_muros.png -> Levels/Piso_1_PlantaBaja/Mapa/muros.png
+Levels/Piso_1_PlantaBaja/Mapa/mapa_objetos.png -> Levels/Piso_1_PlantaBaja/Mapa/objetos.png
+UI/GameOver/pantalla gameover.png -> UI/GameOver/Fondo.png
+UI/GameOver/Cursor gameOver.png -> UI/GameOver/Cursor.png
+UI/Victory/PantallaVictoria.png -> UI/Victory/Fondo.png
+UI/Victory/CursorPantallaVictoria.png -> UI/Victory/Cursor.png
+UI/Pause/menu_pausa_controles.png -> UI/Pause/Controles.png
+
+ARCHIVADOS EN Builds/ArtCleanupBefore/Archived:
+Cursor gameOver.png (unreferenced exact duplicate)
+CursorPantallaVictoria.png (unreferenced exact duplicate)
+menu_pausa_controles.png (unreferenced exact duplicate)
+pantalla gameover.png (unreferenced exact duplicate)
+PantallaVictoria.png (unreferenced exact duplicate)
+Levels/Piso_2_Aulas/Mapa/Piso2_editable.ase (unreferenced exact duplicate)
+Levels/Piso_4_Aulas/Mapa/mapa_completo.png (unreferenced exact duplicate)
+Levels/Piso_5_Aulas/Mapa/mapa_completo.png (unreferenced exact duplicate)
+ajustes_assets/camara/Piso_decoracion_4_capas_y_camaras.zip (delivery archive or tool log)
+Levels/Piso_4_Aulas/gude-2026-12-02.log (delivery archive or tool log)
+
+DUPLICADOS CONSERVADOS INTENCIONALMENTE:
+Texturas privadas de los pisos 3, 4 y 5: permiten editar cada piso por separado.
+sprites.json de direcciones: recortes y tiempos independientes de su atlas local.
+Fotogramas idénticos de expendedoras: conservan el orden y duración de la animación.
+Exportaciones de cangrejos, capas compuestas y fuentes editables: roles de edición distintos.
+
+Respaldo completo: Builds/ArtCleanupBefore/Art_before.zip.
+Manifiesto y auditoría de GUID: Builds/ArtCleanupBefore/.
+
+DEPENDENCIA LEGADA REPARADA:
+Se restauró un PNG ya ausente antes de la limpieza, con su GUID y recortes originales.
+Ubicación: Characters/Enemies/Legacy/Shadow. Lo requieren cuatro sprites de Z03_Piso2 y Z04_Piso3.
+El archivo editable previamente retirado no se restauró.
+
+VALIDACIÓN FINAL: 379/379 pruebas EditMode aprobadas.
+No se encontraron GUID duplicados ni metadatos huérfanos.

@@ -178,14 +178,14 @@ namespace EscapeUNIFRANZ.Core
         }
 
         private IEnumerator TransitionRoutine(
-            string zoneId, string spawnId, string scenePath, bool allowCheckpointFallback)
+            string zoneId, string spawnId, string scenePath, bool allowCheckpointFallback, bool viaStairs = false)
         {
             IsTransitioning = true;
             gameplayMode.SetMode(GameplayMode.Transition);
             playerMovement.SetMovementEnabled(false);
             playerBody.linearVelocity = Vector2.zero;
 
-            yield return fadeView.FadeOut();
+            if (!viaStairs) yield return fadeView.FadeOut();
 
             AsyncOperation loadOperation = null;
             try { loadOperation = BeginSceneLoad(scenePath); }
@@ -216,6 +216,13 @@ namespace EscapeUNIFRANZ.Core
             }
 
             var arrivalPosition = spawnPoint.Position;
+            UStairway arrivalStairs = viaStairs ? UStairway.FindForSpawn(zoneContext,spawnId) : null;
+            if (viaStairs && (arrivalStairs == null || !ArrivalPositionIsClear(arrivalPosition)))
+            {
+                Debug.LogError("La escalera de destino no tiene una llegada libre.", zoneContext);
+                yield return FailZoneTransition(true);
+                yield break;
+            }
             ElevatorDoorAnimation arrivalDoor = null;
             foreach (var exit in zoneContext.GetComponentsInChildren<ZoneExitInteractable>(true))
             {
@@ -228,7 +235,7 @@ namespace EscapeUNIFRANZ.Core
             {
                 Physics2D.SyncTransforms();
                 if (!arrivalDoor.FitsAt(playerBody, arrivalPosition) || !ArrivalPositionIsClear(arrivalPosition))
-                    arrivalPosition = arrivalDoor.cabinCenter;
+                    arrivalPosition = arrivalDoor.ArrivalPivot(playerBody);
             }
             bool requiresCabin = ActiveElevatorJourney.HasValue && !recoveringElevator;
             bool unsafeArrival = (requiresCabin && arrivalDoor == null) ||
@@ -276,6 +283,7 @@ namespace EscapeUNIFRANZ.Core
 
             playerBody.position = arrivalPosition;
             playerBody.linearVelocity = Vector2.zero;
+            if (arrivalStairs != null) arrivalStairs.BeginArrival(spawnId == arrivalStairs.downArrivalSpawnId);
             arrivalDoor?.BeginArrival();
             GetComponentInChildren<PlayerCameraFollow2D>(true)?.SetZoneBounds(zoneContext.MinimapBounds);
             playerMovement.SetZoneSurface(zoneId);
@@ -288,7 +296,7 @@ namespace EscapeUNIFRANZ.Core
 
             Debug.Log($"Loaded zone: {zoneId} | Spawn: {spawnId}", zoneContext);
 
-            yield return fadeView.FadeIn();
+            if (!viaStairs) yield return fadeView.FadeIn();
 
             if (arrivalDoor != null) yield return arrivalDoor.Arrive();
 

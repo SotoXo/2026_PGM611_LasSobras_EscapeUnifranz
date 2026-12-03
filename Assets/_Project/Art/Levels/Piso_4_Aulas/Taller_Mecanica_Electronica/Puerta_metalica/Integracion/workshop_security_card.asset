@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcd372b4744aae54882cc8ef4f0a2fb8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: EscapeUNIFRANZ.Runtime::EscapeUNIFRANZ.Narrative.ItemData
+  id: workshop_security_card
+  displayName: Tarjeta de seguridad del taller
+  description: Autoriza el acceso al taller del piso 4 y mantiene abierta su puerta.
+  examineText: Autoriza el acceso al taller del piso 4 y mantiene abierta su puerta.
+  icon: {fileID: 21300000, guid: 70db463d6a80a834d8f531776178f2ea, type: 2}
+  fallbackIcon: 
+  consumable: 0
+  stackable: 0
+  placeholderIcon: 0
+  category: 0
+  immediateUse: 0

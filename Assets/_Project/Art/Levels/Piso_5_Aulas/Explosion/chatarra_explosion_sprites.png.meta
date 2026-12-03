@@ -1,0 +1,1196 @@
+fileFormatVersion: 2
+guid: 33dffed5c93041541ae8ab70cf8d3a66
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3771104845007087294
+    second: chatarra_explosion_sprites_0
+  - first:
+      213: -3983835125708931740
+    second: chatarra_explosion_sprites_1
+  - first:
+      213: 2257203111643969791
+    second: chatarra_explosion_sprites_2
+  - first:
+      213: -1749997624344631795
+    second: chatarra_explosion_sprites_3
+  - first:
+      213: -9127906067678521893
+    second: chatarra_explosion_sprites_4
+  - first:
+      213: 7969061496193515319
+    second: chatarra_explosion_sprites_5
+  - first:
+      213: -795545704150045904
+    second: chatarra_explosion_sprites_6
+  - first:
+      213: -6450865422224875375
+    second: chatarra_explosion_sprites_7
+  - first:
+      213: -5254313736805621567
+    second: chatarra_explosion_sprites_8
+  - first:
+      213: -4894522333906832982
+    second: chatarra_explosion_sprites_9
+  - first:
+      213: 5871975438699397178
+    second: chatarra_explosion_sprites_10
+  - first:
+      213: 4798581035383524300
+    second: chatarra_explosion_sprites_11
+  - first:
+      213: 2550382479165717379
+    second: chatarra_explosion_sprites_12
+  - first:
+      213: -1651687958968395442
+    second: chatarra_explosion_sprites_13
+  - first:
+      213: -8168354787119003762
+    second: chatarra_explosion_sprites_14
+  - first:
+      213: 1479265415633710242
+    second: chatarra_explosion_sprites_15
+  - first:
+      213: -5595811385671495909
+    second: chatarra_explosion_sprites_16
+  - first:
+      213: 281001845264920084
+    second: chatarra_explosion_sprites_17
+  - first:
+      213: 4268492633691384752
+    second: chatarra_explosion_sprites_18
+  - first:
+      213: -5011728254101642527
+    second: chatarra_explosion_sprites_19
+  - first:
+      213: -2444858045796017559
+    second: chatarra_explosion_sprites_20
+  - first:
+      213: -5890086366285559108
+    second: chatarra_explosion_sprites_21
+  - first:
+      213: -8963225836713246439
+    second: chatarra_explosion_sprites_22
+  - first:
+      213: 2132919542920468197
+    second: chatarra_explosion_sprites_23
+  - first:
+      213: -1067205806790263403
+    second: chatarra_explosion_sprites_24
+  - first:
+      213: 3779613797008398621
+    second: chatarra_explosion_sprites_25
+  - first:
+      213: 8531148670260030573
+    second: chatarra_explosion_sprites_26
+  - first:
+      213: -1614293881699455085
+    second: chatarra_explosion_sprites_27
+  - first:
+      213: 4385889838350550720
+    second: chatarra_explosion_sprites_28
+  - first:
+      213: -8958248495580261758
+    second: chatarra_explosion_sprites_29
+  - first:
+      213: -9126632147750946115
+    second: chatarra_explosion_sprites_30
+  - first:
+      213: -4882857231924715981
+    second: chatarra_explosion_sprites_31
+  - first:
+      213: -7355350137313473381
+    second: chatarra_explosion_sprites_32
+  - first:
+      213: 5172810532459620376
+    second: chatarra_explosion_sprites_33
+  - first:
+      213: -8180076178060017937
+    second: chatarra_explosion_sprites_34
+  - first:
+      213: 2907178721216198009
+    second: chatarra_explosion_sprites_35
+  - first:
+      213: -481794149765805419
+    second: chatarra_explosion_sprites_36
+  - first:
+      213: 295379806378132154
+    second: chatarra_explosion_sprites_37
+  - first:
+      213: 4420810142164308866
+    second: chatarra_explosion_sprites_38
+  - first:
+      213: -7092742243597004448
+    second: chatarra_explosion_sprites_39
+  - first:
+      213: 4268303826598522364
+    second: chatarra_explosion_sprites_40
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 6
+  spritePivot: {x: 0, y: 0}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_0
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 203
+        width: 34
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2491996af185aabc0800000000000000
+      internalID: -3771104845007087294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_1
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 203
+        width: 34
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46d35687f0396b8c0800000000000000
+      internalID: -3983835125708931740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_2
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 203
+        width: 34
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff8f1775542335f10800000000000000
+      internalID: 2257203111643969791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_3
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 203
+        width: 34
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d06292bbe62c6b7e0800000000000000
+      internalID: -1749997624344631795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_4
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 203
+        width: 34
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd593ec0bc9235180800000000000000
+      internalID: -9127906067678521893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_5
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 136
+        width: 34
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73f7bd9753bc79e60800000000000000
+      internalID: 7969061496193515319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_6
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 130
+        width: 39
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03b6c85a567a5f4f0800000000000000
+      internalID: -795545704150045904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_7
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 128
+        width: 43
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 190af6e931ce976a0800000000000000
+      internalID: -6450865422224875375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_8
+      rect:
+        serializedVersion: 2
+        x: 206
+        y: 131
+        width: 39
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c0ee33be7de417b0800000000000000
+      internalID: -5254313736805621567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_9
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 136
+        width: 43
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa1744e9ed9231cb0800000000000000
+      internalID: -4894522333906832982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_10
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 75
+        width: 45
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a300f79ec827d7150800000000000000
+      internalID: 5871975438699397178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_11
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 75
+        width: 48
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb06f7170cf79240800000000000000
+      internalID: 4798581035383524300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_12
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 75
+        width: 50
+        height: 43
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38b7d003a57c46320800000000000000
+      internalID: 2550382479165717379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_13
+      rect:
+        serializedVersion: 2
+        x: 201
+        y: 75
+        width: 53
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4916e56d860419e0800000000000000
+      internalID: -1651687958968395442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_14
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 83
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e870962599c24ae80800000000000000
+      internalID: -8168354787119003762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_15
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 90
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ac2e5bde08678410800000000000000
+      internalID: 1479265415633710242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_16
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 75
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1fc6fe413fa752b0800000000000000
+      internalID: -5595811385671495909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_17
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 88
+        width: 26
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41eae3080b156e300800000000000000
+      internalID: 281001845264920084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_18
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 75
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bbeb855f6bbc3b30800000000000000
+      internalID: 4268492633691384752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_19
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 75
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e2ab77c4b3c27ab0800000000000000
+      internalID: -5011728254101642527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_20
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 42
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96a921e8f8e121ed0800000000000000
+      internalID: -2444858045796017559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_21
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 40
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cba8d2928a5324ea0800000000000000
+      internalID: -5890086366285559108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_22
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 40
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9118a1937993c9380800000000000000
+      internalID: -8963225836713246439
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_23
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 42
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e6534a0607a99d10800000000000000
+      internalID: 2132919542920468197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_24
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 32
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59d380819f58031f0800000000000000
+      internalID: -1067205806790263403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_25
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 43
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d19d9de19b2e37430800000000000000
+      internalID: 3779613797008398621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_26
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 35
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6c25e0048ab46670800000000000000
+      internalID: 8531148670260030573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_27
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 30
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39fa73a7440e899e0800000000000000
+      internalID: -1614293881699455085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_28
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 27
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c641ee029fcddc30800000000000000
+      internalID: 4385889838350550720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_29
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 33
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 282d243c478eda380800000000000000
+      internalID: -8958248495580261758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_30
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 18
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbaf4a5aa60b75180800000000000000
+      internalID: -9126632147750946115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_31
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 11
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33e1e22d73b9c3cb0800000000000000
+      internalID: -4882857231924715981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_32
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 11
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9c4fca350c8ce990800000000000000
+      internalID: -7355350137313473381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_33
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 11
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 818a7a5c5c389c740800000000000000
+      internalID: 5172810532459620376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_34
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 11
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feef8135e088a7e80800000000000000
+      internalID: -8180076178060017937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_35
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 11
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9757aa0e4af585820800000000000000
+      internalID: 2907178721216198009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_36
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 11
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a095006c25059f0800000000000000
+      internalID: -481794149765805419
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_37
+      rect:
+        serializedVersion: 2
+        x: 207
+        y: 11
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab20ef07e56691400800000000000000
+      internalID: 295379806378132154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_38
+      rect:
+        serializedVersion: 2
+        x: 229
+        y: 11
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 283d52fd66fd95d30800000000000000
+      internalID: 4420810142164308866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_39
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 11
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0615ef62284819d90800000000000000
+      internalID: -7092742243597004448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: chatarra_explosion_sprites_40
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 11
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfd68d147bf0c3b30800000000000000
+      internalID: 4268303826598522364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      chatarra_explosion_sprites_0: -3771104845007087294
+      chatarra_explosion_sprites_1: -3983835125708931740
+      chatarra_explosion_sprites_10: 5871975438699397178
+      chatarra_explosion_sprites_11: 4798581035383524300
+      chatarra_explosion_sprites_12: 2550382479165717379
+      chatarra_explosion_sprites_13: -1651687958968395442
+      chatarra_explosion_sprites_14: -8168354787119003762
+      chatarra_explosion_sprites_15: 1479265415633710242
+      chatarra_explosion_sprites_16: -5595811385671495909
+      chatarra_explosion_sprites_17: 281001845264920084
+      chatarra_explosion_sprites_18: 4268492633691384752
+      chatarra_explosion_sprites_19: -5011728254101642527
+      chatarra_explosion_sprites_2: 2257203111643969791
+      chatarra_explosion_sprites_20: -2444858045796017559
+      chatarra_explosion_sprites_21: -5890086366285559108
+      chatarra_explosion_sprites_22: -8963225836713246439
+      chatarra_explosion_sprites_23: 2132919542920468197
+      chatarra_explosion_sprites_24: -1067205806790263403
+      chatarra_explosion_sprites_25: 3779613797008398621
+      chatarra_explosion_sprites_26: 8531148670260030573
+      chatarra_explosion_sprites_27: -1614293881699455085
+      chatarra_explosion_sprites_28: 4385889838350550720
+      chatarra_explosion_sprites_29: -8958248495580261758
+      chatarra_explosion_sprites_3: -1749997624344631795
+      chatarra_explosion_sprites_30: -9126632147750946115
+      chatarra_explosion_sprites_31: -4882857231924715981
+      chatarra_explosion_sprites_32: -7355350137313473381
+      chatarra_explosion_sprites_33: 5172810532459620376
+      chatarra_explosion_sprites_34: -8180076178060017937
+      chatarra_explosion_sprites_35: 2907178721216198009
+      chatarra_explosion_sprites_36: -481794149765805419
+      chatarra_explosion_sprites_37: 295379806378132154
+      chatarra_explosion_sprites_38: 4420810142164308866
+      chatarra_explosion_sprites_39: -7092742243597004448
+      chatarra_explosion_sprites_4: -9127906067678521893
+      chatarra_explosion_sprites_40: 4268303826598522364
+      chatarra_explosion_sprites_5: 7969061496193515319
+      chatarra_explosion_sprites_6: -795545704150045904
+      chatarra_explosion_sprites_7: -6450865422224875375
+      chatarra_explosion_sprites_8: -5254313736805621567
+      chatarra_explosion_sprites_9: -4894522333906832982
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,15 @@
+El auto amarillo conserva patrulla, persecución, daño por lata y parálisis.
+Al acercarse a 0,85 unidades del jugador operativo, con línea de visión, se
+detiene y avisa durante 1 segundo. Los dos primeros cuadros de explotar_*
+se repiten durante el aviso; después comienza el cuadro 2 de explosión.
+El material del efecto sin iluminación mantiene la animación visible en la
+oscuridad. Alejarse del radio de 1,5 unidades durante el aviso evita el daño.
+
+Daño: 4 corazones, una sola vez. Sus HazardContact2D están deshabilitados para
+evitar sumar el daño normal de un corazón. El auto desaparece y el efecto
+se reproduce en un objeto independiente. Estando paralizado no detona.
+Este comportamiento se aplica exclusivamente a los tres autos amarillos de
+los pisos 3 y 4. Los demás tipos de auto conservan su ataque habitual.
+
+Generado por EscapeUNIFRANZ.EditorTools.YellowAutoExplosionSetup.Build.
+Las fuentes ASEPRITE, los sprites y sus duraciones JSON permanecen intactos.

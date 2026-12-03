@@ -6,13 +6,14 @@ namespace EscapeUNIFRANZ.Hazards
     // A bounded, reusable local grid. Runs only when a direct route is obstructed.
     internal sealed class ObstacleRoute2D
     {
-        private const int Width = 61, Center = Width / 2, Limit = 1800;
+        private const int Width = 121, Center = Width / 2, Limit = Width * Width;
         private readonly int[] queue = new int[Width * Width];
         private readonly int[] parent = new int[Width * Width];
         private readonly Collider2D[] overlaps = new Collider2D[32];
         private readonly RaycastHit2D[] hits = new RaycastHit2D[32];
         private readonly List<Vector2> route = new List<Vector2>(128);
         private Transform owner, target;
+        private bool cart;
         private Vector2 size;
         private ContactFilter2D filter;
         private int cursor;
@@ -23,6 +24,7 @@ namespace EscapeUNIFRANZ.Hazards
         public Vector2 Next(Vector2 start, Vector2 goal, Vector2 footprint, Transform unit, Transform ignoredTarget, float cell, float now)
         {
             owner = unit; target = ignoredTarget; size = footprint;
+            cart=unit.GetComponent<MiniAutoController>()!=null;
             filter = ContactFilter2D.noFilter; filter.useTriggers = false;
             if (ClearSegment(start, goal)) { route.Clear(); cursor = 0; return goal; }
             if (now >= nextPlanAt && (cursor >= route.Count || (goal - plannedGoal).sqrMagnitude > cell * cell))
@@ -37,7 +39,8 @@ namespace EscapeUNIFRANZ.Hazards
             return route[cursor];
         }
 
-        private bool Ignore(Transform hit) => hit.IsChildOf(owner) || (target != null && hit.IsChildOf(target));
+        private bool Ignore(Transform hit) => hit.IsChildOf(owner) || (target != null && hit.IsChildOf(target)) ||
+            cart&&hit.GetComponent<EscapeUNIFRANZ.World.MetalFactoryDoor>()!=null;
         private bool ClearSegment(Vector2 from, Vector2 to)
         {
             Vector2 delta = to - from;

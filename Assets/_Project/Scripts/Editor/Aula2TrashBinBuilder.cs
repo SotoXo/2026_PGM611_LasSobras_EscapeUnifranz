@@ -12,7 +12,7 @@ namespace EscapeUNIFRANZ.EditorTools
 {
     public static class Aula2TrashBinBuilder
     {
-        private const string Art="Assets/_Project/Art/basurero/6_latas/";
+        private const string Art="Assets/_Project/Art/Environment/Props/Basureros/Con_Latas/";
         public static void PlaceInAula2()
         {
             var frames=new Sprite[7];

@@ -35,10 +35,13 @@ namespace EscapeUNIFRANZ.Core
         private bool returningToMainMenu;
         private IntroCinematic introCinematic;
         private PresentationScreen? lastAudioScreen;
+        public const float DefeatMapSeconds=2f;
+        public bool IsDefeatPending {get;private set;}
+        private float defeatElapsed;
 
         public PresentationScreen CurrentScreen => flow.Current;
         public bool ShowsGameplayHud => flow.ShowsGameplayHud;
-        public bool IsTimeFrozen => flow.ShouldFreezeTime;
+        public bool IsTimeFrozen => IsDefeatPending||flow.ShouldFreezeTime;
         public bool HasMapAccess => session?.ActiveZone != null;
         public bool HasCheckpoint => session?.State?.HasCheckpoint == true;
         public bool IsPractice => session?.IsPractice == true;
@@ -87,6 +90,7 @@ namespace EscapeUNIFRANZ.Core
 
         private void Update()
         {
+            if(IsDefeatPending){AdvanceDefeatDelay(Time.unscaledDeltaTime);return;}
             if (campusMap != null && campusMap.OwnsEscape) return;
             if (gameplayMode != null &&
                 (gameplayMode.CurrentMode == GameplayMode.Puzzle || gameplayMode.CurrentMode == GameplayMode.Dialogue || gameplayMode.CurrentMode == GameplayMode.Inventory || gameplayMode.CurrentMode == GameplayMode.Map)) return;
@@ -129,6 +133,7 @@ namespace EscapeUNIFRANZ.Core
 
         private void OnDisable()
         {
+            IsDefeatPending=false;defeatElapsed=0;
             if (gameplayMode != null)
             {
                 gameplayMode.ModeChanged -= OnGameplayModeChanged;
@@ -157,6 +162,7 @@ namespace EscapeUNIFRANZ.Core
 
         public void NewGame()
         {
+            IsDefeatPending=false;defeatElapsed=0;
             if (sceneFlow != null && sceneFlow.IsTransitioning)
             {
                 return;
@@ -210,6 +216,7 @@ namespace EscapeUNIFRANZ.Core
 
         public void PauseGame()
         {
+            if(IsDefeatPending)return;
             if (!PresentationFlowState.CanPause(
                 flow.Current,
                 sceneFlow != null && sceneFlow.IsTransitioning || gameplayMode?.CurrentMode == GameplayMode.Transition,
@@ -258,7 +265,7 @@ namespace EscapeUNIFRANZ.Core
 
         public bool ShowDefeat(string reason, EncounterContext encounter)
         {
-            if (!PresentationFlowState.CanShowDefeat(
+            if (IsDefeatPending||!PresentationFlowState.CanShowDefeat(
                 flow.Current,
                 sceneFlow != null && sceneFlow.IsTransitioning,
                 outcomeTransition != null))
@@ -270,18 +277,17 @@ namespace EscapeUNIFRANZ.Core
                 ? "El sistema de seguridad neutralizó al jugador."
                 : reason.Trim();
 
-            bool changed = flow.ShowDefeat();
-            if (changed)
-            {
-                pendingEncounter = encounter;
-                resumeMode = PresentationFlowState.ResolveResumeMode(
-                    gameplayMode != null ? gameplayMode.CurrentMode : GameplayMode.Explore);
-                DefeatReason = acceptedReason;
-                EscapeUNIFRANZ.Narrative.ProjectAudioHooks.PlayOutcome(EscapeUNIFRANZ.Narrative.AudioCue.MusicDefeat);
-                ApplyScreen();
-                StartOutcomeTransition();
-            }
-            return changed;
+            pendingEncounter=encounter;resumeMode=PresentationFlowState.ResolveResumeMode(gameplayMode!=null?gameplayMode.CurrentMode:GameplayMode.Explore);
+            DefeatReason=acceptedReason;IsDefeatPending=true;defeatElapsed=0;campusMap?.CloseIfOpen();
+            gameplayMode?.SetMode(GameplayMode.Defeat);Time.timeScale=0f;return true;
+        }
+        public void AdvanceDefeatDelay(float seconds)
+        {
+            if(!IsDefeatPending)return;
+            defeatElapsed+=Mathf.Max(0,seconds);if(defeatElapsed<DefeatMapSeconds)return;
+            IsDefeatPending=false;
+            if(flow.ShowDefeat())
+            {ProjectAudioHooks.PlayOutcome(AudioCue.MusicDefeat);ApplyScreen();StartOutcomeTransition();}
         }
 
         public void RetryCheckpoint()
@@ -319,6 +325,7 @@ namespace EscapeUNIFRANZ.Core
 
         public void ReturnToMainMenu()
         {
+            IsDefeatPending=false;defeatElapsed=0;
             if (returningToMainMenu || (sceneFlow != null && sceneFlow.IsTransitioning))
             {
                 return;
@@ -435,6 +442,7 @@ namespace EscapeUNIFRANZ.Core
             }
 
             UnbindState();
+            IsDefeatPending=false;defeatElapsed=0;
             boundState = gameState;
             if (boundState != null)
             {
@@ -465,7 +473,7 @@ namespace EscapeUNIFRANZ.Core
 
         private void QueueVictory()
         {
-            if (outcomeTransition == null && isActiveAndEnabled)
+            if (!IsDefeatPending&&outcomeTransition == null && isActiveAndEnabled)
             {
                 outcomeTransition = StartCoroutine(ShowVictoryAfterEncounter());
             }

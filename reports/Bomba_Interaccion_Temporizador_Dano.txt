@@ -1,0 +1,26 @@
+CORRECCIÓN DE BOMBA — E, CINCO SEGUNDOS Y CUATRO CORAZONES
+
+La hitbox física de la chatarra estaba separada del objeto interactuable. El
+sensor de E lanzaba un raycast al centro y descartaba la chatarra al detectar
+esa hitbox como un muro ajeno. La geometría ahora pertenece al interactuable;
+su propia colisión no lo oculta y otros muros siguen bloqueando el raycast.
+Se verificó la selección usando InteractionSensor.ResolveCurrent e Interact,
+sin llamar directamente al método de colocación.
+
+E consume una bomba. El contador visible comienza en 5 segundos. Los cuatro
+cuadros de bomba acoplada se repiten hasta el segundo 5 y después comienza la
+explosión con sus tiempos originales. La colisión desaparece al explotar.
+
+Daño: 4 corazones, radio 2 unidades desde el centro de la chatarra. Con 5 vidas
+quedan 1; con 4 o menos se activa la derrota. Se aplica en una sola operación
+para actualizar correctamente HUD/guardado y no se repite en otros fotogramas
+ni al restaurar una explosión ya resuelta. No afecta a las minas.
+
+Pruebas completas: 408 aprobadas de 410; dos casos nuevos necesitaron corregir
+el montaje de prueba de Unity EditMode (SendMessage y sincronización del cuerpo).
+Reejecución de los tres casos nuevos: 3/3 aprobadas en
+reports/bomb-interaction-verified-tests.xml. Incluye E con la propia hitbox,
+rechazo tras otro muro, espera hasta 5 segundos, daño dentro/fuera del radio,
+persistencia y pérdida de vidas limitada a cero. Los demás casos ya aprobaron.
+
+Respaldo de escenas/código previo: Builds/BombInteractionBefore.

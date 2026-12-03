@@ -143,7 +143,7 @@ namespace EscapeUNIFRANZ.EditorTools
         {
             var encounterObj=new GameObject("InspectionEncounter"); encounterObj.transform.SetParent(root,false);
             var encounter=encounterObj.AddComponent<EncounterContext>(); Set(encounter,"checkpointSpawnId",zone.DefaultCheckpointSpawnId);
-            var robot=WorldObject(encounterObj.transform,geometry,"SurveillanceRobot",new Vector2(12f,6f),Sprite(Art+"Characters/Enemies/Shadow/sombra_spritesheet_12x1.png"));
+            var robot=WorldObject(encounterObj.transform,geometry,"SurveillanceRobot",new Vector2(12f,6f),Sprite(Art+"Characters/Enemies/Legacy/Shadow/sombra_spritesheet_12x1.png"));
             var body=robot.AddComponent<Rigidbody2D>(); body.bodyType=RigidbodyType2D.Kinematic; body.gravityScale=0f; body.freezeRotation=true; body.interpolation=RigidbodyInterpolation2D.Interpolate;
             var feet=robot.AddComponent<CapsuleCollider2D>(); feet.size=new Vector2(0.4f,0.32f); feet.offset=new Vector2(0f,0.15f);
             var mover=robot.AddComponent<PatrolMover2D>(); Set(mover,"patrolSpeed",1.35f);

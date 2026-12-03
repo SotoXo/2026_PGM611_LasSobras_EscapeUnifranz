@@ -47,7 +47,7 @@ namespace EscapeUNIFRANZ.Hazards
         public void Initialize(ZoneRuntimeContext context)
         {
             session=context.Session; mode=context.GameplayMode; director=context.Zone.GetComponentInChildren<Narrative.WorldHorrorDirector>(true);
-            robots=context.Zone.Robots;
+            robots=context.Zone.GetComponentsInChildren<MiniAutoController>(true);
             sensor.TargetDetected+=Detected; sensor.TargetLost+=Lost; session.State.FlagChanged+=FlagChanged; ApplyState();
         }
         private void Update()

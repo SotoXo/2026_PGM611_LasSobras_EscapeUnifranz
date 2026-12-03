@@ -5937,33 +5937,43 @@ MonoBehaviour:
   bindings:
   - cue: 34
     clip: {fileID: 8300000, guid: cd60b8e91f5d9fa4d91bb3a10460ae23, type: 3}
+    variations: []
     volume: 0.19
   - cue: 43
     clip: {fileID: 8300000, guid: 0bbc511eb7b306b41ab9b3c3c116f3ec, type: 3}
+    variations: []
     volume: 0.72
   - cue: 64
     clip: {fileID: 8300000, guid: 0c49874b429445243a9f9d23b09239b6, type: 3}
+    variations: []
     volume: 0.26
   - cue: 71
     clip: {fileID: 8300000, guid: a6e1c37732cd40e7a30994d367894fe5, type: 3}
+    variations: []
     volume: 0.7
   - cue: 72
     clip: {fileID: 8300000, guid: ea0b5b46f132433a9f21405f192bff8f, type: 3}
+    variations: []
     volume: 0.5
   - cue: 73
     clip: {fileID: 8300000, guid: a78c77eb57394d69be1cb9ee082479e6, type: 3}
+    variations: []
     volume: 0.6
   - cue: 74
     clip: {fileID: 8300000, guid: ca6667c69591406fab5bffeff65f1cd5, type: 3}
+    variations: []
     volume: 0.7
   - cue: 75
     clip: {fileID: 8300000, guid: e808137ae2f8468d88498da29488f8fa, type: 3}
+    variations: []
     volume: 0.35
   - cue: 76
     clip: {fileID: 8300000, guid: 3f0b7e5add8841ba98f652381f63171e, type: 3}
+    variations: []
     volume: 0.35
   - cue: 77
     clip: {fileID: 8300000, guid: 91db809b85de4e51af739348caac6260, type: 3}
+    variations: []
     volume: 0.35
   effects: {fileID: 258494240}
   ambience: {fileID: 0}

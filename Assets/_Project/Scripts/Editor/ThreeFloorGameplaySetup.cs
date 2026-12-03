@@ -14,7 +14,7 @@ namespace EscapeUNIFRANZ.EditorTools
     /// <summary>Installs the authored third floor without replacing the player's second-floor layout.</summary>
     public static class ThreeFloorGameplaySetup
     {
-        const string Folder="Assets/_Project/Art/Levels/nivel3_aulas/tercer_piso/";
+        const string Folder="Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/";
         const string ScenePath="Assets/_Project/Scenes/Zones/Z08_Piso3Aulas.unity";
         const string Second="Assets/_Project/Scenes/Zones/Z07_Aula2.unity";
         const float Ppu=32;

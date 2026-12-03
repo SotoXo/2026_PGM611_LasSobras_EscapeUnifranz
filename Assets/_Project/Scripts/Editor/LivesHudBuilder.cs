@@ -13,7 +13,7 @@ namespace EscapeUNIFRANZ.EditorTools
 {
     public static class LivesHudBuilder
     {
-        private const string Folder="Assets/_Project/Art/perdida_5_vidas/";
+        private const string Folder="Assets/_Project/Art/UI/HUD/Vidas/";
         [Serializable] private class Sheet { public Frame[] frames; }
         [Serializable] private class Frame { public int duration; }
         [MenuItem("Escape UNIFRANZ/UI/Instalar cinco vidas")]

@@ -1,0 +1,49 @@
+PUERTA DE ROBOTS Y OBSTÁCULO DE CHATARRA
+
+Piezas adaptadas al mapa outputs/mapa/Piso_5_editable.ase.
+
+PUERTA
+32 × 32 píxeles, fondo transparente.
+Paneles metálicos oxidados que se abren hacia los lados. Se retiró la base inferior; las seis filas inferiores del sprite son transparentes.
+Cámara de reconocimiento pequeña en el extremo inferior derecho del marco y luz de acceso encima.
+16 fotogramas, con las etiquetas siguientes (numeración desde 1):
+Cerrada: 1–2.
+Reconocer: 3–6, barrido del visor.
+Abrir: 7–12, paneles retrayéndose.
+Abierta: 13–16, paso libre para la salida de robots.
+Tres capas: Marco y camara inferior, Paneles deslizantes, Reconocimiento.
+
+puerta_robots.aseprite: editable de LibreSprite.
+puerta_abrir.gif: animación a tamaño nativo.
+puerta_vista_previa_6x.gif: animación ampliada.
+puerta_sprites.png: 8 columnas × 2 filas, celdas de 32 × 32.
+puerta_sprites.json: coordenadas, tiempos y etiquetas.
+puerta_cerrada.png y puerta_abierta.png: estados individuales.
+
+CHATARRA
+32 × 28 píxeles, fondo transparente.
+Montón irregular de chapas torcidas, una viga oxidada, un tubo doblado, una carcasa aplastada, una rueda y fragmentos de concreto dispersos por el piso.
+Hueco central vacío entre los escombros para colocar la bomba, con pequeñas marcas amarillas desgastadas.
+El hueco útil mide 6 × 5 píxeles y comienza en x=14, y=17 dentro del sprite.
+chatarra_hueco_bomba.aseprite: editable.
+chatarra_hueco_bomba.png: sprite a tamaño nativo.
+chatarra_vista_previa_6x.png: ampliación.
+
+MAPA
+Piso_5_puerta_y_chatarra.aseprite: copia del mapa con cuatro capas,
+Suelo, Muros, Objetos y Puerta y chatarra.
+mapa_con_puerta_y_chatarra.png: montaje con puerta cerrada.
+mapa_puerta_abierta.png: montaje con puerta abierta.
+ubicacion_puerta_4x.png y ubicacion_chatarra_4x.png: detalles ampliados.
+Se reubicaron el escritorio y la silla de ese tramo de muro dentro del aula.
+
+Posiciones desde la esquina superior izquierda del mapa de 1248 × 736:
+Puerta: x=851, y=478.
+Chatarra: x=946, y=415.
+Centro del hueco para la bomba: aproximadamente x=963, y=434.
+
+UNITY
+Sprites a escala nativa. Filter Mode Point, Compression None.
+Reproducir Reconocer y Abrir una vez, y conservar el estado Abierta.
+Los PNG contienen el arte; los colliders y la aparición de robots se configuran en el juego.
+

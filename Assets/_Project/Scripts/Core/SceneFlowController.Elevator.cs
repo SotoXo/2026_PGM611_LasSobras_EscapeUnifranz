@@ -139,6 +139,13 @@ namespace EscapeUNIFRANZ.Core
 
         private IEnumerator FailZoneTransition(bool sceneChanged)
         {
+            if (sceneChanged && !recoveringStairs && !string.IsNullOrEmpty(stairDepartureScene))
+            {
+                recoveringStairs = true;
+                session.ShowMessage("La escalera de destino está obstruida. Regresando al piso anterior.");
+                yield return TransitionRoutine(stairDepartureZone, stairDepartureSpawn, stairDepartureScene, false, true);
+                yield break;
+            }
             if (sceneChanged && ActiveElevatorJourney.HasValue && !recoveringElevator && !string.IsNullOrEmpty(departureScene))
             {
                 recoveringElevator = true;
@@ -153,6 +160,9 @@ namespace EscapeUNIFRANZ.Core
         private void FinishZoneTransition(bool success)
         {
             var journey = ActiveElevatorJourney;
+            success &= !recoveringStairs;
+            recoveringStairs = false;
+            stairDepartureZone = stairDepartureScene = stairDepartureSpawn = null;
             success &= !recoveringElevator;
             recoveringElevator = false;
             if (journey.HasValue)

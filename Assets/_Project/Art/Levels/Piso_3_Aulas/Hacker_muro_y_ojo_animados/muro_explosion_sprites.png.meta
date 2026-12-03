@@ -1,0 +1,1716 @@
+fileFormatVersion: 2
+guid: e77bf16759f02fc42ac664116790f579
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2456529677802356341
+    second: muro_explosion_sprites_0
+  - first:
+      213: -2993240739961938858
+    second: muro_explosion_sprites_1
+  - first:
+      213: 2803814266541790901
+    second: muro_explosion_sprites_2
+  - first:
+      213: -8746811071145304196
+    second: muro_explosion_sprites_3
+  - first:
+      213: -4776408388928531534
+    second: muro_explosion_sprites_4
+  - first:
+      213: 3054698267585458289
+    second: muro_explosion_sprites_5
+  - first:
+      213: -8880794773673256925
+    second: muro_explosion_sprites_6
+  - first:
+      213: -8664230487251349642
+    second: muro_explosion_sprites_7
+  - first:
+      213: -2791444579222888911
+    second: muro_explosion_sprites_8
+  - first:
+      213: -231459816449814900
+    second: muro_explosion_sprites_9
+  - first:
+      213: -2063655271744473773
+    second: muro_explosion_sprites_10
+  - first:
+      213: 4290563392936446271
+    second: muro_explosion_sprites_11
+  - first:
+      213: 4240232059045915123
+    second: muro_explosion_sprites_12
+  - first:
+      213: 6541304859947435671
+    second: muro_explosion_sprites_13
+  - first:
+      213: 7154444993824830316
+    second: muro_explosion_sprites_14
+  - first:
+      213: -7864432701670746398
+    second: muro_explosion_sprites_15
+  - first:
+      213: -3198129098546604280
+    second: muro_explosion_sprites_16
+  - first:
+      213: 102865924649391091
+    second: muro_explosion_sprites_17
+  - first:
+      213: 6818892331797753791
+    second: muro_explosion_sprites_18
+  - first:
+      213: -8326829572765135506
+    second: muro_explosion_sprites_19
+  - first:
+      213: 262800402995083787
+    second: muro_explosion_sprites_20
+  - first:
+      213: -4318647658515034143
+    second: muro_explosion_sprites_21
+  - first:
+      213: -3982411185172002095
+    second: muro_explosion_sprites_22
+  - first:
+      213: 2321970222344727984
+    second: muro_explosion_sprites_23
+  - first:
+      213: 883268916640511425
+    second: muro_explosion_sprites_24
+  - first:
+      213: 6213688641914893758
+    second: muro_explosion_sprites_25
+  - first:
+      213: 1233687378762256743
+    second: muro_explosion_sprites_26
+  - first:
+      213: -89089302198779404
+    second: muro_explosion_sprites_27
+  - first:
+      213: 2039503073913869863
+    second: muro_explosion_sprites_28
+  - first:
+      213: 2877684086812257135
+    second: muro_explosion_sprites_29
+  - first:
+      213: -748309422468549044
+    second: muro_explosion_sprites_30
+  - first:
+      213: -1812325785502264875
+    second: muro_explosion_sprites_31
+  - first:
+      213: 249350933262081015
+    second: muro_explosion_sprites_32
+  - first:
+      213: 7109870592992011810
+    second: muro_explosion_sprites_33
+  - first:
+      213: -5606638075251941769
+    second: muro_explosion_sprites_34
+  - first:
+      213: 4027935698960945879
+    second: muro_explosion_sprites_35
+  - first:
+      213: 2279127033806591633
+    second: muro_explosion_sprites_36
+  - first:
+      213: -2359223892675785724
+    second: muro_explosion_sprites_37
+  - first:
+      213: -3697757937887913775
+    second: muro_explosion_sprites_38
+  - first:
+      213: 3477691658453119102
+    second: muro_explosion_sprites_39
+  - first:
+      213: -3622201934802459684
+    second: muro_explosion_sprites_40
+  - first:
+      213: 8739862536399045683
+    second: muro_explosion_sprites_41
+  - first:
+      213: -6390073829988513124
+    second: muro_explosion_sprites_42
+  - first:
+      213: 4627099283486043898
+    second: muro_explosion_sprites_43
+  - first:
+      213: 2555139094638221193
+    second: muro_explosion_sprites_44
+  - first:
+      213: 2722669885634559148
+    second: muro_explosion_sprites_45
+  - first:
+      213: -4896661059460035408
+    second: muro_explosion_sprites_46
+  - first:
+      213: -7092055925878662302
+    second: muro_explosion_sprites_47
+  - first:
+      213: 8429152631572687983
+    second: muro_explosion_sprites_48
+  - first:
+      213: -194765476792394323
+    second: muro_explosion_sprites_49
+  - first:
+      213: -6834532779317198135
+    second: muro_explosion_sprites_50
+  - first:
+      213: 7536755637933892735
+    second: muro_explosion_sprites_51
+  - first:
+      213: -4997308290080830181
+    second: muro_explosion_sprites_52
+  - first:
+      213: -295268918593061246
+    second: muro_explosion_sprites_53
+  - first:
+      213: -1339633257242731628
+    second: muro_explosion_sprites_54
+  - first:
+      213: -7443169863424851538
+    second: muro_explosion_sprites_55
+  - first:
+      213: -2402414106429179151
+    second: muro_explosion_sprites_56
+  - first:
+      213: -5858081009370738513
+    second: muro_explosion_sprites_57
+  - first:
+      213: -1246515118486632460
+    second: muro_explosion_sprites_58
+  - first:
+      213: 2032541073968107645
+    second: muro_explosion_sprites_59
+  - first:
+      213: -5039769333283809034
+    second: muro_explosion_sprites_60
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: muro_explosion_sprites_0
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 415
+        width: 186
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b81c266f547a8edd0800000000000000
+      internalID: -2456529677802356341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_1
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 415
+        width: 186
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65c5757e76fd576d0800000000000000
+      internalID: -2993240739961938858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_2
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 415
+        width: 186
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b6556d583629e620800000000000000
+      internalID: 2803814266541790901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_3
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 415
+        width: 186
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7f1ee26ca51d9680800000000000000
+      internalID: -8746811071145304196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_4
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 410
+        width: 186
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b318b370e9c6bdb0800000000000000
+      internalID: -4776408388928531534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_5
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 274
+        width: 186
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 170be6fc3e7746a20800000000000000
+      internalID: 3054698267585458289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_6
+      rect:
+        serializedVersion: 2
+        x: 299
+        y: 262
+        width: 76
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3285f00b43411c480800000000000000
+      internalID: -8880794773673256925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_7
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 287
+        width: 52
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67f0643e64872c780800000000000000
+      internalID: -8664230487251349642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_8
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 258
+        width: 84
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13eda35e1fbc249d0800000000000000
+      internalID: -2791444579222888911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_9
+      rect:
+        serializedVersion: 2
+        x: 606
+        y: 315
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8e4bb4f580b9ccf0800000000000000
+      internalID: -231459816449814900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_10
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 280
+        width: 60
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 355feccc67c6c53e0800000000000000
+      internalID: -2063655271744473773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_11
+      rect:
+        serializedVersion: 2
+        x: 746
+        y: 264
+        width: 77
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f39854a6ca42b8b30800000000000000
+      internalID: 4290563392936446271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_12
+      rect:
+        serializedVersion: 2
+        x: 826
+        y: 278
+        width: 51
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f9a7ac879458da30800000000000000
+      internalID: 4240232059045915123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_13
+      rect:
+        serializedVersion: 2
+        x: 835
+        y: 317
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79604b0ec1267ca50800000000000000
+      internalID: 6541304859947435671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_14
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 274
+        width: 138
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c633006e0d1b94360800000000000000
+      internalID: 7154444993824830316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_15
+      rect:
+        serializedVersion: 2
+        x: 1064
+        y: 318
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e613f8102cebd290800000000000000
+      internalID: -7864432701670746398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_16
+      rect:
+        serializedVersion: 2
+        x: 1074
+        y: 314
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8071a4f7786fd93d0800000000000000
+      internalID: -3198129098546604280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_17
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 287
+        width: 55
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f3183273047d6100800000000000000
+      internalID: 102865924649391091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_18
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 308
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbfa07e927291ae50800000000000000
+      internalID: 6818892331797753791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_19
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 287
+        width: 54
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6dcd1afe98217c80800000000000000
+      internalID: -8326829572765135506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_20
+      rect:
+        serializedVersion: 2
+        x: 517
+        y: 311
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0af95bf297a5a300800000000000000
+      internalID: 262800402995083787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_21
+      rect:
+        serializedVersion: 2
+        x: 615
+        y: 287
+        width: 38
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ef8324f5d41114c0800000000000000
+      internalID: -4318647658515034143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_22
+      rect:
+        serializedVersion: 2
+        x: 825
+        y: 309
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dac7467022abb8c0800000000000000
+      internalID: -3982411185172002095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_23
+      rect:
+        serializedVersion: 2
+        x: 1051
+        y: 278
+        width: 50
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bd64e96d9b493020800000000000000
+      internalID: 2321970222344727984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_24
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 150
+        width: 186
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c570816660024c00800000000000000
+      internalID: 883268916640511425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_25
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 150
+        width: 186
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb57736f5e47b3650800000000000000
+      internalID: 6213688641914893758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_26
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 150
+        width: 186
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 761d1077220fe1110800000000000000
+      internalID: 1233687378762256743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_27
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 150
+        width: 186
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f1872d60cd73cef0800000000000000
+      internalID: -89089302198779404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_28
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 152
+        width: 104
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72614fe6d35cd4c10800000000000000
+      internalID: 2039503073913869863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_29
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 150
+        width: 86
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6b2d3a2e669fe720800000000000000
+      internalID: 2877684086812257135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_30
+      rect:
+        serializedVersion: 2
+        x: 1055
+        y: 214
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c463fa38b887d95f0800000000000000
+      internalID: -748309422468549044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_31
+      rect:
+        serializedVersion: 2
+        x: 870
+        y: 189
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d15bd9dc4359d6e0800000000000000
+      internalID: -1812325785502264875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_32
+      rect:
+        serializedVersion: 2
+        x: 1099
+        y: 188
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fb9f794a5fd57300800000000000000
+      internalID: 249350933262081015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_33
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 86
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 226e84672a55ba260800000000000000
+      internalID: 7109870592992011810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_34
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 82
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e9d6430683132b0800000000000000
+      internalID: -5606638075251941769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_35
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 82
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d29ea26d2a16e730800000000000000
+      internalID: 4027935698960945879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_36
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 86
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 196180046f511af10800000000000000
+      internalID: 2279127033806591633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_37
+      rect:
+        serializedVersion: 2
+        x: 317
+        y: 88
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40c027b8e5a524fd0800000000000000
+      internalID: -2359223892675785724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_38
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 24
+        width: 69
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d85fce3fbceeacc0800000000000000
+      internalID: -3697757937887913775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_39
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 62
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e70ff64432e334030800000000000000
+      internalID: 3477691658453119102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_40
+      rect:
+        serializedVersion: 2
+        x: 125
+        y: 66
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd3ed53188a5bbdc0800000000000000
+      internalID: -3622201934802459684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_41
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 22
+        width: 66
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3344fcbcbaa3a4970800000000000000
+      internalID: 8739862536399045683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_42
+      rect:
+        serializedVersion: 2
+        x: 243
+        y: 24
+        width: 46
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ac30b25b5e157a0800000000000000
+      internalID: -6390073829988513124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_43
+      rect:
+        serializedVersion: 2
+        x: 303
+        y: 65
+        width: 10
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afe66ac6842c63040800000000000000
+      internalID: 4627099283486043898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_44
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 72
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 987df97087da57320800000000000000
+      internalID: 2555139094638221193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_45
+      rect:
+        serializedVersion: 2
+        x: 369
+        y: 22
+        width: 60
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cacb6ede5ddd8c520800000000000000
+      internalID: 2722669885634559148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_46
+      rect:
+        serializedVersion: 2
+        x: 481
+        y: 65
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc8565c5b09b0cb0800000000000000
+      internalID: -4896661059460035408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_47
+      rect:
+        serializedVersion: 2
+        x: 495
+        y: 63
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26b5cc2f5b4f39d90800000000000000
+      internalID: -7092055925878662302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_48
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 65
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6c607aa8ad5af470800000000000000
+      internalID: 8429152631572687983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_49
+      rect:
+        serializedVersion: 2
+        x: 592
+        y: 22
+        width: 61
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dad974da4dd0c4df0800000000000000
+      internalID: -194765476792394323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_50
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 63
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c2090be5acd621a0800000000000000
+      internalID: -6834532779317198135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_51
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 59
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f74e8fd325fe79860800000000000000
+      internalID: 7536755637933892735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_52
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 47
+        width: 19
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1d0e98469ef5aab0800000000000000
+      internalID: -4997308290080830181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_53
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 63
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28efb02ab7ef6ebf0800000000000000
+      internalID: -295268918593061246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_54
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 55
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49b5fb476aaa86de0800000000000000
+      internalID: -1339633257242731628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_55
+      rect:
+        serializedVersion: 2
+        x: 467
+        y: 24
+        width: 31
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea14bafd17c84b890800000000000000
+      internalID: -7443169863424851538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_56
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 50
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fab6e64919e8aed0800000000000000
+      internalID: -2402414106429179151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_57
+      rect:
+        serializedVersion: 2
+        x: 691
+        y: 24
+        width: 30
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa0def20c5ae3bea0800000000000000
+      internalID: -5858081009370738513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_58
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 22
+        width: 30
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f74373aa1d73bee0800000000000000
+      internalID: -1246515118486632460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_59
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 24
+        width: 30
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7092418659053c10800000000000000
+      internalID: 2032541073968107645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: muro_explosion_sprites_60
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 22
+        width: 30
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f816b34e742f0ab0800000000000000
+      internalID: -5039769333283809034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      muro_explosion_sprites_0: -2456529677802356341
+      muro_explosion_sprites_1: -2993240739961938858
+      muro_explosion_sprites_10: -2063655271744473773
+      muro_explosion_sprites_11: 4290563392936446271
+      muro_explosion_sprites_12: 4240232059045915123
+      muro_explosion_sprites_13: 6541304859947435671
+      muro_explosion_sprites_14: 7154444993824830316
+      muro_explosion_sprites_15: -7864432701670746398
+      muro_explosion_sprites_16: -3198129098546604280
+      muro_explosion_sprites_17: 102865924649391091
+      muro_explosion_sprites_18: 6818892331797753791
+      muro_explosion_sprites_19: -8326829572765135506
+      muro_explosion_sprites_2: 2803814266541790901
+      muro_explosion_sprites_20: 262800402995083787
+      muro_explosion_sprites_21: -4318647658515034143
+      muro_explosion_sprites_22: -3982411185172002095
+      muro_explosion_sprites_23: 2321970222344727984
+      muro_explosion_sprites_24: 883268916640511425
+      muro_explosion_sprites_25: 6213688641914893758
+      muro_explosion_sprites_26: 1233687378762256743
+      muro_explosion_sprites_27: -89089302198779404
+      muro_explosion_sprites_28: 2039503073913869863
+      muro_explosion_sprites_29: 2877684086812257135
+      muro_explosion_sprites_3: -8746811071145304196
+      muro_explosion_sprites_30: -748309422468549044
+      muro_explosion_sprites_31: -1812325785502264875
+      muro_explosion_sprites_32: 249350933262081015
+      muro_explosion_sprites_33: 7109870592992011810
+      muro_explosion_sprites_34: -5606638075251941769
+      muro_explosion_sprites_35: 4027935698960945879
+      muro_explosion_sprites_36: 2279127033806591633
+      muro_explosion_sprites_37: -2359223892675785724
+      muro_explosion_sprites_38: -3697757937887913775
+      muro_explosion_sprites_39: 3477691658453119102
+      muro_explosion_sprites_4: -4776408388928531534
+      muro_explosion_sprites_40: -3622201934802459684
+      muro_explosion_sprites_41: 8739862536399045683
+      muro_explosion_sprites_42: -6390073829988513124
+      muro_explosion_sprites_43: 4627099283486043898
+      muro_explosion_sprites_44: 2555139094638221193
+      muro_explosion_sprites_45: 2722669885634559148
+      muro_explosion_sprites_46: -4896661059460035408
+      muro_explosion_sprites_47: -7092055925878662302
+      muro_explosion_sprites_48: 8429152631572687983
+      muro_explosion_sprites_49: -194765476792394323
+      muro_explosion_sprites_5: 3054698267585458289
+      muro_explosion_sprites_50: -6834532779317198135
+      muro_explosion_sprites_51: 7536755637933892735
+      muro_explosion_sprites_52: -4997308290080830181
+      muro_explosion_sprites_53: -295268918593061246
+      muro_explosion_sprites_54: -1339633257242731628
+      muro_explosion_sprites_55: -7443169863424851538
+      muro_explosion_sprites_56: -2402414106429179151
+      muro_explosion_sprites_57: -5858081009370738513
+      muro_explosion_sprites_58: -1246515118486632460
+      muro_explosion_sprites_59: 2032541073968107645
+      muro_explosion_sprites_6: -8880794773673256925
+      muro_explosion_sprites_60: -5039769333283809034
+      muro_explosion_sprites_7: -8664230487251349642
+      muro_explosion_sprites_8: -2791444579222888911
+      muro_explosion_sprites_9: -231459816449814900
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

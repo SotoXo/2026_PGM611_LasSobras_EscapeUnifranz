@@ -14,7 +14,7 @@ namespace EscapeUNIFRANZ.EditorTools
 {
     public static class ElevatorMapIntegration
     {
-        private const string Animations = "Assets/_Project/Art/Levels/animaciones/";
+        private const string Animations = "Assets/_Project/Art/Levels/Compartido/Animaciones/";
         [Serializable] private sealed class Sheet { public Frame[] frames; }
         [Serializable] private sealed class Frame { public int duration; }
 
@@ -99,7 +99,7 @@ namespace EscapeUNIFRANZ.EditorTools
 
         public static Texture2D WithoutDoor(Texture2D source, RectInt door, string name = "ObjetosSinPuerta")
         {
-            string folder = "Assets/_Project/Art/Levels/nivel2_aulas/NuevoMapa/Generated";
+            string folder = "Assets/_Project/Art/Levels/Piso_2_Aulas/Mapa/Generated";
             if (!AssetDatabase.IsValidFolder(folder)) AssetDatabase.CreateFolder(Path.GetDirectoryName(folder).Replace('\\', '/'), "Generated");
             string path = folder + "/" + name + ".asset";
             var pixels = source.GetPixels32(); ClearDoor(pixels, source.width, door);

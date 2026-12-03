@@ -1,0 +1,1248 @@
+fileFormatVersion: 2
+guid: dce948ef5fcfd5f4682525fe4429c122
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4011440659802160327
+    second: montaje_sprites_0
+  - first:
+      213: 5433447943265085650
+    second: montaje_sprites_1
+  - first:
+      213: 2951733244792028593
+    second: montaje_sprites_2
+  - first:
+      213: 7217539729875225081
+    second: montaje_sprites_3
+  - first:
+      213: 3458106236342476974
+    second: montaje_sprites_4
+  - first:
+      213: 2945023120350092105
+    second: montaje_sprites_5
+  - first:
+      213: -5916976551223753787
+    second: montaje_sprites_6
+  - first:
+      213: -3782568628300932573
+    second: montaje_sprites_7
+  - first:
+      213: 8611049399429112805
+    second: montaje_sprites_8
+  - first:
+      213: 4711757128360840865
+    second: montaje_sprites_9
+  - first:
+      213: 5137882655755489920
+    second: montaje_sprites_10
+  - first:
+      213: 8110077443497045147
+    second: montaje_sprites_11
+  - first:
+      213: 8910371397563799974
+    second: montaje_sprites_12
+  - first:
+      213: 4159453728299397589
+    second: montaje_sprites_13
+  - first:
+      213: 5071519108183255585
+    second: montaje_sprites_14
+  - first:
+      213: 5306731939963456302
+    second: montaje_sprites_15
+  - first:
+      213: 7188672885114591174
+    second: montaje_sprites_16
+  - first:
+      213: 4315992241598845577
+    second: montaje_sprites_17
+  - first:
+      213: -8011359697130892425
+    second: montaje_sprites_18
+  - first:
+      213: -825098938020075946
+    second: montaje_sprites_19
+  - first:
+      213: 4722855491982353953
+    second: montaje_sprites_20
+  - first:
+      213: -2408687146074121632
+    second: montaje_sprites_21
+  - first:
+      213: 2024998774333725312
+    second: montaje_sprites_22
+  - first:
+      213: 6515301420468989045
+    second: montaje_sprites_23
+  - first:
+      213: 6811827387156079198
+    second: montaje_sprites_24
+  - first:
+      213: -7624004550680954796
+    second: montaje_sprites_25
+  - first:
+      213: -6064722435721055010
+    second: montaje_sprites_26
+  - first:
+      213: -9071401548601229741
+    second: montaje_sprites_27
+  - first:
+      213: 383624637865993908
+    second: montaje_sprites_28
+  - first:
+      213: -8244318623541310203
+    second: montaje_sprites_29
+  - first:
+      213: -7070589420703938155
+    second: montaje_sprites_30
+  - first:
+      213: -1648667736628283739
+    second: montaje_sprites_31
+  - first:
+      213: -8100871216555171605
+    second: montaje_sprites_32
+  - first:
+      213: -5616335127434531164
+    second: montaje_sprites_33
+  - first:
+      213: -6675711423102576969
+    second: montaje_sprites_34
+  - first:
+      213: -3511469621922676082
+    second: montaje_sprites_35
+  - first:
+      213: 9209631656556333053
+    second: montaje_sprites_36
+  - first:
+      213: -753130269078891953
+    second: montaje_sprites_37
+  - first:
+      213: -3172789636047957566
+    second: montaje_sprites_38
+  - first:
+      213: -5874753373131477410
+    second: montaje_sprites_39
+  - first:
+      213: 7322324008879531613
+    second: montaje_sprites_40
+  - first:
+      213: -4723660027017625951
+    second: montaje_sprites_41
+  - first:
+      213: -4558606978195266222
+    second: montaje_sprites_42
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: montaje_sprites_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 152
+        width: 25
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ccf01dc6008ba730800000000000000
+      internalID: 4011440659802160327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_1
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 150
+        width: 94
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d864e3ed1c776b40800000000000000
+      internalID: 5433447943265085650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_2
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 150
+        width: 94
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bd3a874fb9a6f820800000000000000
+      internalID: 2951733244792028593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_3
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 150
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f94b77e42ad92460800000000000000
+      internalID: 7217539729875225081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_4
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 152
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea0a1c4dc49adff20800000000000000
+      internalID: 3458106236342476974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_5
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 150
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94b97cface2ded820800000000000000
+      internalID: 2945023120350092105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_6
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 152
+        width: 63
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c30ef71d2da2eda0800000000000000
+      internalID: -5916976551223753787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_7
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 150
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32a169b9fdd918bc0800000000000000
+      internalID: -3782568628300932573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_8
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 152
+        width: 70
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e320543ec7908770800000000000000
+      internalID: 8611049399429112805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_9
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 150
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aeccdfe426836140800000000000000
+      internalID: 4711757128360840865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_10
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 150
+        width: 108
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08252f1cd0d6d4740800000000000000
+      internalID: 5137882655755489920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_11
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 150
+        width: 96
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9cac804778cc8070800000000000000
+      internalID: 8110077443497045147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_12
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 152
+        width: 24
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a95790b39ff7ab70800000000000000
+      internalID: 8910371397563799974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 78
+        width: 72
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d1b5fec02959b930800000000000000
+      internalID: 4159453728299397589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_14
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 78
+        width: 96
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12a6ed242c7a16640800000000000000
+      internalID: 5071519108183255585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_15
+      rect:
+        serializedVersion: 2
+        x: 168
+        y: 80
+        width: 60
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2bcdb7459c45a940800000000000000
+      internalID: 5306731939963456302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_16
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 78
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c7dcbbd6eb43c360800000000000000
+      internalID: 7188672885114591174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_17
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 80
+        width: 63
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98257dd931c75eb30800000000000000
+      internalID: 4315992241598845577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_18
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 78
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 773d1ac2dcee1d090800000000000000
+      internalID: -8011359697130892425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_19
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 80
+        width: 63
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 656e2ce23e8ac84f0800000000000000
+      internalID: -825098938020075946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_20
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 78
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1266c151c04fa8140800000000000000
+      internalID: 4722855491982353953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_21
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 80
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06ad33b6dcf929ed0800000000000000
+      internalID: -2408687146074121632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_22
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 78
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08a53c608ad3a1c10800000000000000
+      internalID: 2024998774333725312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_23
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 80
+        width: 61
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ce6a35f100b6a50800000000000000
+      internalID: 6515301420468989045
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_24
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 78
+        width: 94
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5227b20be8788e50800000000000000
+      internalID: 6811827387156079198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_25
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 78
+        width: 69
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45833be3148123690800000000000000
+      internalID: -7624004550680954796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 8
+        width: 27
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed43185b317c5dba0800000000000000
+      internalID: -6064722435721055010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_27
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 6
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35ef1b89a58eb1280800000000000000
+      internalID: -9071401548601229741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_28
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 8
+        width: 63
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b6271b5398e25500800000000000000
+      internalID: 383624637865993908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_29
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 6
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50dcea464eb469d80800000000000000
+      internalID: -8244318623541310203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_30
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 8
+        width: 63
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5998e4a226830ed90800000000000000
+      internalID: -7070589420703938155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_31
+      rect:
+        serializedVersion: 2
+        x: 219
+        y: 6
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a6bf95bd61ce19e0800000000000000
+      internalID: -1648667736628283739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_32
+      rect:
+        serializedVersion: 2
+        x: 252
+        y: 8
+        width: 63
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be0ea0e7c8ce39f80800000000000000
+      internalID: -8100871216555171605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_33
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 6
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ae67bd45f4ce02b0800000000000000
+      internalID: -5616335127434531164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_34
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 8
+        width: 63
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b614f284db1b53a0800000000000000
+      internalID: -6675711423102576969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_35
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 6
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8249b1cbf0c44fc0800000000000000
+      internalID: -3511469621922676082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_36
+      rect:
+        serializedVersion: 2
+        x: 444
+        y: 8
+        width: 63
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df78b39623f2fcf70800000000000000
+      internalID: 9209631656556333053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_37
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 6
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4255f1b2085c85f0800000000000000
+      internalID: -753130269078891953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_38
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 8
+        width: 63
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c1125cd2acf7f3d0800000000000000
+      internalID: -3172789636047957566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_39
+      rect:
+        serializedVersion: 2
+        x: 603
+        y: 6
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5e6873deeea87ea0800000000000000
+      internalID: -5874753373131477410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_40
+      rect:
+        serializedVersion: 2
+        x: 636
+        y: 8
+        width: 63
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d56249704ee1e9560800000000000000
+      internalID: 7322324008879531613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_41
+      rect:
+        serializedVersion: 2
+        x: 699
+        y: 6
+        width: 45
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aef6e18b30327eb0800000000000000
+      internalID: -4723660027017625951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: montaje_sprites_42
+      rect:
+        serializedVersion: 2
+        x: 732
+        y: 8
+        width: 36
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 255ed0a1b139cb0c0800000000000000
+      internalID: -4558606978195266222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      montaje_sprites_0: 4011440659802160327
+      montaje_sprites_1: 5433447943265085650
+      montaje_sprites_10: 5137882655755489920
+      montaje_sprites_11: 8110077443497045147
+      montaje_sprites_12: 8910371397563799974
+      montaje_sprites_13: 4159453728299397589
+      montaje_sprites_14: 5071519108183255585
+      montaje_sprites_15: 5306731939963456302
+      montaje_sprites_16: 7188672885114591174
+      montaje_sprites_17: 4315992241598845577
+      montaje_sprites_18: -8011359697130892425
+      montaje_sprites_19: -825098938020075946
+      montaje_sprites_2: 2951733244792028593
+      montaje_sprites_20: 4722855491982353953
+      montaje_sprites_21: -2408687146074121632
+      montaje_sprites_22: 2024998774333725312
+      montaje_sprites_23: 6515301420468989045
+      montaje_sprites_24: 6811827387156079198
+      montaje_sprites_25: -7624004550680954796
+      montaje_sprites_26: -6064722435721055010
+      montaje_sprites_27: -9071401548601229741
+      montaje_sprites_28: 383624637865993908
+      montaje_sprites_29: -8244318623541310203
+      montaje_sprites_3: 7217539729875225081
+      montaje_sprites_30: -7070589420703938155
+      montaje_sprites_31: -1648667736628283739
+      montaje_sprites_32: -8100871216555171605
+      montaje_sprites_33: -5616335127434531164
+      montaje_sprites_34: -6675711423102576969
+      montaje_sprites_35: -3511469621922676082
+      montaje_sprites_36: 9209631656556333053
+      montaje_sprites_37: -753130269078891953
+      montaje_sprites_38: -3172789636047957566
+      montaje_sprites_39: -5874753373131477410
+      montaje_sprites_4: 3458106236342476974
+      montaje_sprites_40: 7322324008879531613
+      montaje_sprites_41: -4723660027017625951
+      montaje_sprites_42: -4558606978195266222
+      montaje_sprites_5: 2945023120350092105
+      montaje_sprites_6: -5916976551223753787
+      montaje_sprites_7: -3782568628300932573
+      montaje_sprites_8: 8611049399429112805
+      montaje_sprites_9: 4711757128360840865
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

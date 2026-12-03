@@ -1,0 +1,71 @@
+using System.Linq;
+using EscapeUNIFRANZ.Core;
+using EscapeUNIFRANZ.Interaction;
+using EscapeUNIFRANZ.Narrative;
+using UnityEngine;
+using TMPro;
+
+namespace EscapeUNIFRANZ.World
+{
+    public sealed class BombBreakableWall : InteractableBehaviour, IZoneRuntimeInitializable
+    {
+        public SpriteRenderer wallVisual, eyeVisual, chargeVisual;
+        public TMP_Text chargeLabel;
+        public Sprite[] chargeFrames;
+        public float[] chargeSeconds;
+        public Sprite[] wallFrames, eyeFrames;
+        public float[] wallSeconds, eyeSeconds;
+        public GameObject closedGeometry;
+        public Transform plantAnchor;
+        public float fuseSeconds = 2f;
+        public const float EyeDelaySeconds = 3f;
+        private ZoneRuntimeContext runtime;
+        private bool opened;
+        public float BlastAge => fuseSeconds + wallSeconds.Take(4).Sum();
+        public bool IsOpen => opened;
+        public bool EyeVisible => eyeVisual != null && eyeVisual.enabled;
+        public override bool CanInteract => base.CanInteract && runtime.Session != null && !runtime.Session.State.HackerBombPlanted;
+        public override string Prompt => "[E] Colocar bomba";
+
+        public void Initialize(ZoneRuntimeContext context)
+        {
+            runtime = context; BindSession(context.Session); RefreshVisuals(false);
+        }
+        protected override void PerformInteraction()
+        {
+            if (!TryPlant()) BoundSession?.ShowMessage("Necesitas una bomba. Receta: "+GameState.BombRecipeText+".");
+        }
+        public bool TryPlant()
+        {
+            if (runtime.Session == null || (runtime.GameplayMode != null && !runtime.GameplayMode.AllowsMovement)
+                || !runtime.Session.State.TryPlantHackerBomb()) return false;
+            runtime.Session.ShowMessage("Bomba colocada en el muro. Aléjate de la explosión.");
+            RefreshVisuals(false); return true;
+        }
+        private void Update() => RefreshVisuals(true);
+        public void RefreshVisuals(bool playSound = false)
+        {
+            if (runtime.Session == null || wallFrames == null || wallFrames.Length == 0) return;
+            var state = runtime.Session.State; float age = state.HackerBombAge;
+            bool detonated = state.HackerBombPlanted && age >= BlastAge;
+            if (playSound && detonated && !opened) ProjectAudioHooks.EmitAt(AudioCue.DistantImpact, plantAnchor.position);
+            opened = detonated; closedGeometry.SetActive(!opened);
+            if (chargeVisual != null) chargeVisual.enabled = state.HackerBombPlanted && !opened;
+            if(chargeVisual!=null&&chargeFrames!=null&&chargeFrames.Length>0&&chargeSeconds!=null&&chargeSeconds.Length==chargeFrames.Length)
+            {
+                float cycle=chargeSeconds.Sum();
+                if(cycle>0)chargeVisual.sprite=chargeFrames[FrameAt(age%cycle,chargeSeconds)];
+            }
+            if(chargeLabel!=null){chargeLabel.gameObject.SetActive(state.HackerBombPlanted&&!opened);chargeLabel.text="BOMBA\n"+Mathf.Max(0,BlastAge-age).ToString("F1");}
+            wallVisual.sprite = wallFrames[state.HackerBombPlanted ? FrameAt(age - fuseSeconds, wallSeconds) : 0];
+            eyeVisual.enabled = opened && age >= BlastAge + EyeDelaySeconds;
+            if (eyeVisual.enabled) eyeVisual.sprite = eyeFrames[FrameAt(age - BlastAge - EyeDelaySeconds, eyeSeconds)];
+        }
+        static int FrameAt(float time, float[] seconds)
+        {
+            int frame = 0;
+            while (frame < seconds.Length - 1 && time >= seconds[frame]) time -= seconds[frame++];
+            return frame;
+        }
+    }
+}

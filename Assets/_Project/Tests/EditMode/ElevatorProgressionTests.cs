@@ -14,38 +14,17 @@ namespace EscapeUNIFRANZ.Tests.EditMode
     public sealed class ElevatorProgressionTests
     {
         [Test]
-        public void CredentialsAreSequentialAndCoreAlsoRequiresTheStoryRoute()
+        public void RepairKitEnablesOnlyTheExpressFifthFloorAndKeepsTheCoreStoryGate()
         {
-            var state = new GameState();
-            state.SetFlag(GameFlagId.Piso2Unlocked); // This story flag also belongs to the stairs from ARCA.
-            Assert.That(ElevatorAccess.IsAuthorized(state, 1), Is.False);
-            state.DiscoverWorldItem("puzzle", ElevatorCircuit.PuzzleId);
-            Assert.That(ElevatorAccess.IsAuthorized(state, 1), Is.True);
-            Assert.That(ElevatorAccess.IsAuthorized(state, 2), Is.False);
-            Assert.That(state.DiscoverWorldItem("puzzle", ElevatorCircuit.PuzzleId), Is.False);
-
-            state.TryCollectPickup(ElevatorAccess.Module, ElevatorAccess.Module);
-            Assert.That(ElevatorAccess.IsAuthorized(state, 4), Is.False);
-            state.TryCollectPickup(ElevatorAccess.Card, ElevatorAccess.Card);
-            Assert.That(ElevatorAccess.IsAuthorized(state, 2), Is.True);
-            Assert.That(ElevatorAccess.IsAuthorized(state, 3), Is.False);
-            state.TryCollectPickup(ElevatorAccess.Fuse, ElevatorAccess.Fuse);
-            Assert.That(ElevatorAccess.IsAuthorized(state, 4), Is.True);
-
-            state.SetFlag(GameFlagId.NucleoUnlocked);
-            state.SetFlag(GameFlagId.SecurityNodeDisabled);
-            Assert.That(ElevatorAccess.CanEnter(state, "nucleo_ia"), Is.False);
-            Assert.That(state.TryCollectPickup(ElevatorAccess.CoreClearance, ElevatorAccess.CoreClearance), Is.True);
-            Assert.That(state.TryCollectPickup(ElevatorAccess.CoreClearance, ElevatorAccess.CoreClearance), Is.False);
-            Assert.That(ElevatorAccess.CanEnter(state, "nucleo_ia"), Is.True);
-
-            state.SetLocation("piso5_aulas", "from_elevator");
-            var restored = JsonUtility.FromJson<GameState>(JsonUtility.ToJson(state));
-            Assert.That(restored.CurrentZoneId, Is.EqualTo("piso5_aulas"));
-            Assert.That(ElevatorAccess.IsAuthorized(restored, 0), Is.True);
-            Assert.That(ElevatorAccess.IsAuthorized(restored, 2), Is.True);
-            Assert.That(ElevatorAccess.CanEnter(restored, "nucleo_ia"), Is.True);
-            Assert.That(ElevatorAccess.IsAuthorized(new GameState(), 4), Is.False);
+            var state=new GameState();Assert.That(ElevatorAccess.IsAuthorized(state,1),Is.False);
+            state.DiscoverWorldItem("puzzle",ElevatorCircuit.PuzzleId);Assert.That(ElevatorAccess.IsAuthorized(state,1),Is.True);
+            foreach(var item in new[]{ElevatorAccess.Card,ElevatorAccess.Fuse,ElevatorAccess.Module})state.AddItem(item);
+            state.SetFlag(GameFlagId.ElevatorFloor3Authorized);state.SetFlag(GameFlagId.ElevatorFloor4Authorized);state.SetFlag(GameFlagId.ElevatorFloor5Authorized);
+            Assert.That(ElevatorAccess.IsAuthorized(state,2),Is.False);Assert.That(ElevatorAccess.IsAuthorized(state,3),Is.False);Assert.That(ElevatorAccess.IsAuthorized(state,4),Is.False);
+            state.AddItem(ElevatorAccess.RepairKit);Assert.That(ElevatorAccess.TryRepairExpress(state),Is.True);Assert.That(ElevatorAccess.TryRepairExpress(state),Is.False);
+            Assert.That(ElevatorAccess.IsAuthorized(state,4),Is.True);Assert.That(ElevatorAccess.CanEnter(state,"piso5_aulas"),Is.True);Assert.That(ElevatorAccess.CanEnter(state,"nucleo_ia"),Is.False);
+            state.AddItem(ElevatorAccess.CoreClearance);state.SetFlag(GameFlagId.SecurityNodeDisabled);state.SetFlag(GameFlagId.NucleoUnlocked);Assert.That(ElevatorAccess.CanEnter(state,"nucleo_ia"),Is.True);
+            var restored=JsonUtility.FromJson<GameState>(JsonUtility.ToJson(state));Assert.That(ElevatorAccess.IsAuthorized(restored,4),Is.True);Assert.That(ElevatorAccess.IsAuthorized(restored,2),Is.False);Assert.That(ElevatorAccess.IsAuthorized(restored,3),Is.False);
         }
 
         [Test]
@@ -69,15 +48,13 @@ namespace EscapeUNIFRANZ.Tests.EditMode
                     .Invoke(flow, new object[] { session.State });
                 session.State.DiscoverWorldItem("puzzle", ElevatorCircuit.PuzzleId);
                 session.State.TryCollectPickup(ElevatorAccess.Card, ElevatorAccess.Card);
-                Assert.That(session.State.HasFlag(GameFlagId.ElevatorFloor3Authorized), Is.True);
+                Assert.That(session.State.HasFlag(GameFlagId.ElevatorFloor3Authorized), Is.False);
                 Assert.That(session.State.HasFlag(GameFlagId.ElevatorFloor4Authorized), Is.False);
             }
             finally { Object.DestroyImmediate(root); }
         }
 
-        [TestCase(1, ElevatorAccess.Card)]
-        [TestCase(2, ElevatorAccess.Fuse)]
-        [TestCase(3, ElevatorAccess.Module)]
+        [TestCase(1, ElevatorAccess.RepairKit)]
         [TestCase(4, ElevatorAccess.CoreClearance)]
         public void MissionPickupsHaveReachablePositionsAndUseDurableKeyItems(int floor, string itemId)
         {

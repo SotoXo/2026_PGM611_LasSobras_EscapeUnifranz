@@ -11,6 +11,28 @@ namespace EscapeUNIFRANZ.Player
     public sealed class PlayerVisualController : MonoBehaviour
     {
         private const float DirectionThresholdSqr = 0.0001f;
+        public RuntimeAnimatorController flashlightController;
+        public Sprite[] flashlightSprites;
+        public Vector2[] flashlightLensPixels;
+        public bool TryGetFlashlightTip(out Vector3 position)
+        {
+            position=transform.position;
+            if(spriteRenderer==null||spriteRenderer.sprite==null||flashlightSprites==null||flashlightLensPixels==null)return false;
+            int index=System.Array.IndexOf(flashlightSprites,spriteRenderer.sprite);
+            if(index<0||index>=flashlightLensPixels.Length)return false;
+            Vector2 point=(flashlightLensPixels[index]-spriteRenderer.sprite.pivot)/spriteRenderer.sprite.pixelsPerUnit;
+            if(spriteRenderer.flipX)point.x=-point.x;if(spriteRenderer.flipY)point.y=-point.y;
+            position=spriteRenderer.transform.TransformPoint(point);return true;
+        }
+        private RuntimeAnimatorController normalController;
+        public void SetFlashlightArt(bool enabled)
+        {
+            if(animator==null||flashlightController==null)return;
+            if(normalController==null)normalController=animator.runtimeAnimatorController;
+            var controller=enabled?flashlightController:normalController;
+            if(animator.runtimeAnimatorController!=controller)animator.runtimeAnimatorController=controller;
+        }
+        public Bounds VisualBounds => spriteRenderer!=null ? spriteRenderer.bounds : new Bounds(transform.position,Vector3.zero);
 
         public const string IsWalkingParameter = "IsWalking";
         public const string DirectionParameter = "Direction";

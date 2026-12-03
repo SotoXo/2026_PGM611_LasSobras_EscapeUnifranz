@@ -24,6 +24,9 @@ namespace EscapeUNIFRANZ.Hazards
         [SerializeField] private Texture2D movementArt;
         [SerializeField] private Texture2D verticalArt;
         [SerializeField] private Texture2D impactArt;
+        public DirectionalMiniAutoArt directionalArt;
+        private float directionalArtTime;
+        private bool HasCarArt => directionalArt != null || spriteSet != null;
         [SerializeField] private MiniAutoWear wear;
         private GameplayModeController mode;
         private float transitionAt;
@@ -42,8 +45,14 @@ namespace EscapeUNIFRANZ.Hazards
         private Behaviour[] visualEffects;
         private SpriteRenderer[] bodyVisuals;
         private bool beamVisible = true;
+        private float visibleUntil = float.NegativeInfinity;
+        internal const float FlashlightMemorySeconds = 1.5f;
         private MiniAutoSpriteSet spriteSet;
         private float movementTime;
+        private bool factoryMotion;
+        private Vector2 factoryFacing;
+        public void SetFactoryMotion(Vector2 direction,bool active)
+        {factoryMotion=active;if(direction.sqrMagnitude>.001f)factoryFacing=direction.normalized;}
         private float impactTime = -1f;
         internal bool HasAudibleMotor => operational && !destroyedByHits && mover != null && mover.IsMoving;
         internal bool HasWornMotor => wear == MiniAutoWear.Heavy;
@@ -91,11 +100,11 @@ namespace EscapeUNIFRANZ.Hazards
         private void Awake()
         {
             hitsRemaining = maxHits;
-            if (carVisual != null)
+            if (carVisual != null && directionalArt == null)
                 spriteSet = MiniAutoSpriteSet.Create(movementArt, verticalArt, impactArt);
 
             bodyVisuals = GetComponentsInChildren<SpriteRenderer>(true)
-                .Where(renderer => renderer.enabled || (spriteSet != null && renderer == carVisual))
+                .Where(renderer => renderer.enabled || (HasCarArt && renderer == carVisual))
                 .ToArray();
             GetComponentsInChildren(true, renderers);
             visualEffects = GetComponentsInChildren<Light2D>(true).Cast<Behaviour>()
@@ -112,6 +121,7 @@ namespace EscapeUNIFRANZ.Hazards
         private void OnDisable()
         {
             activeCarts.Remove(this);
+            visibleUntil = float.NegativeInfinity;
             SetBeamVisibility(false);
         }
 
@@ -120,8 +130,9 @@ namespace EscapeUNIFRANZ.Hazards
             bool beamActive = vision != null && vision.FlashlightActive;
             foreach (var cart in activeCarts)
             {
-                if (!beamActive)
+                if (vision == null)
                 {
+                    cart.visibleUntil = float.NegativeInfinity;
                     cart.SetBeamVisibility(false);
                     continue;
                 }
@@ -130,8 +141,14 @@ namespace EscapeUNIFRANZ.Hazards
                 Vector2 point = cart.carVisual != null && cart.carVisual.sprite != null
                     ? cart.carVisual.bounds.center
                     : cart.transform.position;
-                cart.SetBeamVisibility(vision.RevealsCart(point, cart.transform));
+                cart.UpdateBeamMemory(beamActive && vision.RevealsCart(point, cart.transform), Time.time);
             }
+        }
+
+        internal void UpdateBeamMemory(bool illuminated, float now)
+        {
+            if (illuminated) visibleUntil = now + FlashlightMemorySeconds;
+            SetBeamVisibility(illuminated || now < visibleUntil);
         }
 
         internal void RegisterVisual(Renderer renderer)
@@ -187,16 +204,17 @@ namespace EscapeUNIFRANZ.Hazards
             if (disabledUntil<=0f) operationalBeforeSuspend=operational;
             disabledUntil = Mathf.Max(disabledUntil,Time.time + Mathf.Max(1f, seconds));
             SetOperational(false);
-            if (wasOperational && spriteSet != null)
+            if (wasOperational && HasCarArt)
                 impactTime = 0f;
         }
 
         private void LateUpdate()
         {
-            if (spriteSet == null || mode == null || !mode.AllowsMovement)
+            if (!HasCarArt || mode == null || !mode.AllowsMovement)
                 return;
+            directionalArtTime += Time.deltaTime;
 
-            bool moving = mover != null && mover.isActiveAndEnabled && mover.IsMoving;
+            bool moving = factoryMotion || mover != null && mover.isActiveAndEnabled && mover.IsMoving;
             if (!moving)
                 movementTime = 0f;
             RenderCar(moving);
@@ -213,10 +231,16 @@ namespace EscapeUNIFRANZ.Hazards
 
         private void RenderCar(bool moving)
         {
-            if (spriteSet == null)
+            if (!HasCarArt || carVisual == null)
                 return;
 
-            Vector2 facing = mover != null ? mover.Facing : Vector2.down;
+            Vector2 facing = factoryMotion ? factoryFacing : mover != null ? mover.Facing : Vector2.down;
+            if (directionalArt != null)
+            {
+                carVisual.sprite = directionalArt.Frame(facing, wear, moving, State, directionalArtTime, impactTime >= 0);
+                carVisual.flipX = false;
+                return;
+            }
             carVisual.sprite = spriteSet.Frame(facing, wear, moving, movementTime, impactTime, out bool flipX);
             carVisual.flipX = flipX;
         }
@@ -309,6 +333,7 @@ namespace EscapeUNIFRANZ.Hazards
             if (maxHits > 0) wear = MiniAutoWear.Healthy;
             impactTime = -1f;
             movementTime = 0f;
+            directionalArtTime = 0f;
             visibleTarget = null;
             followingVisibleTarget = false;
             cameraPursuit=false;cameraTarget=null;

@@ -1,0 +1,39 @@
+PUERTA METÁLICA — TALLER DEL PISO 4
+
+Puerta adaptada a la entrada lateral izquierda de la habitación del taller.
+Dos hojas metálicas se retraen hacia arriba y abajo hasta dejar libre el paso.
+Lector con indicador rojo, ámbar y verde.
+Sprite transparente de 20 × 32 píxeles, alineado al muro existente.
+
+ANIMACIÓN INDEPENDIENTE
+puerta_taller.aseprite: 14 fotogramas, tres capas.
+Marco y lector, Hojas metalicas, Indicador.
+Etiquetas (fotogramas contando desde 1):
+Cerrada: 1.
+Autorizar: 2–3.
+Abrir: 4–8.
+Abierta: 9–14.
+
+puerta_cerrada.png y puerta_abierta.png: estados estáticos.
+puerta_sprites.png: 7 columnas × 2 filas, celdas de 20 × 32.
+puerta_sprites.json: recortes, tiempos y etiquetas.
+puerta_taller.gif: animación a tamaño nativo.
+puerta_vista_previa_8x.gif: ampliación del sprite.
+entrada_vista_previa_4x.gif: animación integrada en la entrada del mapa.
+
+MAPAS
+Piso_4_taller_puerta_cerrada.aseprite: mapa estático con la puerta cerrada.
+Piso_4_taller_puerta_abierta.aseprite: mapa estático con la puerta abierta.
+Piso_4_taller_puerta_animada.aseprite: copia del mapa de 24 fotogramas que conserva
+las animaciones originales de las máquinas y añade la apertura de la puerta.
+Los mapas añaden una cuarta capa para la puerta.
+mapa_puerta_cerrada.png y mapa_puerta_abierta.png: mapas compuestos.
+
+ALINEACIÓN
+Esquina superior izquierda del sprite: x=970, y=460 en el mapa de 1248 × 736.
+La puerta queda sobre el hueco existente del muro lateral; no altera la distribución.
+
+UNITY
+Filter Mode Point, Compression None.
+Para control independiente, usar puerta_taller.aseprite o su hoja PNG y JSON.
+Reproducir Autorizar y Abrir una vez, y mantener Abierta al terminar.

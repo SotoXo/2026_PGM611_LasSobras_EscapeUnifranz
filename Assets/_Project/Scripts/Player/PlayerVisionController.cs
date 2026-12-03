@@ -59,18 +59,6 @@ namespace EscapeUNIFRANZ.Player
         }
         internal bool RevealsCart(Vector2 point, Transform target)
         {
-            if (!FlashlightActive) return false;
-
-            if (immediateLight != null && immediateLight.isActiveAndEnabled && immediateLight.intensity > 0f)
-            {
-                Vector2 origin = immediateLight.transform.position;
-                float radius = immediateLight.pointLightOuterRadius;
-                if ((point - origin).sqrMagnitude <= radius * radius &&
-                    RoomLightingController.AllowsPeripheralVisibility(transform.position, point) &&
-                    DetectionSensor2D.HasLineOfSight(origin, point, ~0, transform, target, emitterHits))
-                    return true;
-            }
-
             return IlluminatesPoint(point, target);
         }
 
@@ -80,6 +68,7 @@ namespace EscapeUNIFRANZ.Player
         {
             flashlightEquipped = owned;
             flashlightOn = on;
+            visualController?.SetFlashlightArt(owned&&on);
             if (forwardLight == null || immediateLight == null) ApplyLightConfiguration();
             else ApplyLightSettings();
         }
@@ -129,7 +118,7 @@ namespace EscapeUNIFRANZ.Player
             if (forwardLight != null && forwardLight.enabled != beam) ApplyLightSettings();
             Vector3 origin = transform.position;
             var facing = CurrentDirection;
-            if ((origin - lastEmitterOrigin).sqrMagnitude <= Mathf.Epsilon && (!beam || lastFacing == facing) &&
+            if (!beam && (origin - lastEmitterOrigin).sqrMagnitude <= Mathf.Epsilon && (!beam || lastFacing == facing) &&
                 lastBeam == beam && Time.time < nextEmitterCheck) return;
             lastEmitterOrigin = origin;
             lastFacing = facing;
@@ -184,7 +173,9 @@ namespace EscapeUNIFRANZ.Player
 
             float rotation = ResolveRotationDegrees(direction);
             forwardLight.transform.localRotation = Quaternion.Euler(0f, 0f, rotation);
-            forwardLight.transform.localPosition = SafeEmitterPosition(emitterOrigin + DirectionVector(direction) * forwardOffset);
+            Vector3 source=emitterOrigin + DirectionVector(direction) * forwardOffset;
+            if(visualController!=null&&visualController.TryGetFlashlightTip(out var tip))source=transform.InverseTransformPoint(tip);
+            forwardLight.transform.localPosition = SafeEmitterPosition(source);
         }
         private Vector3 SafeEmitterPosition(Vector3 localPosition)
         {

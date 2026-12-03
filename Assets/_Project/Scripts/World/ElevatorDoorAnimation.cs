@@ -88,7 +88,8 @@ namespace EscapeUNIFRANZ.World
             }
             return armed && available && State == ElevatorState.AwaitingPassenger && !flow.IsTransitioning &&
                 flow.ModeController?.AllowsPlayerInput == true &&
-                IsDeepInside(cabinBounds, GetFootprint(flow.PlayerBody), boardingDepth, entranceAtTop);
+                IsDeepInside(cabinBounds, GetFootprint(flow.PlayerBody), boardingDepth, entranceAtTop) &&
+                Vector2.Distance(flow.PlayerBody.position,cabinBounds.center)<=Mathf.Min(cabinBounds.width,cabinBounds.height)*.2f;
         }
 
         public static bool IsFullyInside(Rect cabin, Bounds footprint, float margin = .015f) =>
@@ -105,6 +106,15 @@ namespace EscapeUNIFRANZ.World
             var hull = GetFootprint(player);
             hull.center += (Vector3)(pivot - player.position);
             return IsFullyInside(cabinBounds, hull);
+        }
+
+        public Vector2 ArrivalPivot(Rigidbody2D player)
+        {
+            var hull=GetFootprint(player);
+            Vector2 low=cabinBounds.min+Vector2.one*.025f-((Vector2)hull.min-player.position);
+            Vector2 high=cabinBounds.max-Vector2.one*.025f-((Vector2)hull.max-player.position);
+            if(low.x>high.x||low.y>high.y)return cabinBounds.center-((Vector2)hull.center-player.position);
+            return new Vector2(Mathf.Clamp(cabinBounds.center.x,low.x,high.x),Mathf.Clamp(cabinBounds.center.y,low.y,high.y));
         }
 
         public IEnumerator PrepareTravel(Rigidbody2D player)
@@ -171,6 +181,8 @@ namespace EscapeUNIFRANZ.World
                 playerFootprint = player.GetComponent<CapsuleCollider2D>();
                 if (playerFootprint == null) playerFootprint = player.GetComponent<Collider2D>();
             }
+            // Arrival clearance uses the solid body. Sprite frames can contain transparent
+            // margins larger than a compact cabin and must not cancel a valid trip.
             return playerFootprint != null ? playerFootprint.bounds : new Bounds(player.position, Vector3.zero);
         }
 

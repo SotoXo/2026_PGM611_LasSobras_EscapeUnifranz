@@ -1,0 +1,46 @@
+PISO 4 — TALLER, DISEÑO CORREGIDO V4
+
+Se tomó el contenedor corregido por el usuario, con su marco y escalón frontal,
+y se aplicó a las dos estaciones existentes. Se mantienen la distribución,
+los seis servidores, los escritorios, la basura y las bandejas llenas.
+
+CAMBIOS
+Las garras llevan piezas desde fuera y entran por dos puntos de la parte superior.
+La carcasa oculta las garras cuando descienden dentro del contenedor.
+La puerta frontal se abre lateralmente y el interior es negro puro.
+Las PCs se redujeron de 20 × 14 a 14 × 10 píxeles.
+Las sillas aumentaron de 12 × 13 a 16 × 17 píxeles, manteniendo los escritorios.
+
+EDITABLES
+Piso_4_taller_mecanica.aseprite: mapa animado con 24 fotogramas.
+Piso_4_taller_estatico.aseprite: mapa estático.
+Se conservan las tres capas Suelo, Muros y Objetos.
+montaje_robotico.aseprite: máquina aislada de 96 × 72, con cuatro capas:
+Bandejas llenas, Brazos y garras, Piezas transportadas, Contenedor del usuario y puerta.
+
+ETIQUETAS (fotogramas contando desde 1)
+Ensamblar: 1–16.
+Abrir puerta: 17–21.
+Cerrar puerta: 22–24.
+El fotograma 21 muestra la puerta completamente abierta.
+
+EXPORTACIONES
+mapa_completo.png: mapa compuesto.
+suelo.png, muros.png y objetos.png: capas del mapa.
+objetos_sin_maquinas.png: capa de objetos para colocar máquinas animadas por separado.
+maquina_cerrada.png y maquina_abierta.png: estados aislados con transparencia.
+montaje_sprites.png: 8 columnas × 3 filas, celdas de 96 × 72.
+montaje_sprites.json: recortes, etiquetas y tiempos.
+montaje_robotico.gif y montaje_vista_previa_4x.gif: animación de la máquina.
+taller_animado_2x.gif: animación del taller completo.
+taller_detalle.png y taller_vista_previa_3x.png: vistas estáticas.
+
+POSICIONES EN EL MAPA
+Estación superior izquierda: x=988, y=299.
+Estación inferior derecha: x=1068, y=377.
+Coordenadas desde arriba a la izquierda; sprite de 96 × 72.
+
+UNITY
+Filter Mode Point, Compression None.
+Para máquinas separadas, usar objetos_sin_maquinas.png como base.
+Las etiquetas permiten reproducir el ensamblaje y la puerta por separado.

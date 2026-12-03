@@ -76,14 +76,16 @@ namespace EscapeUNIFRANZ.Tests.EditMode
                 CheckVisible(false);
                 obstacle.enabled = false;
                 cart.transform.position = new Vector2(198.4f, 200f);
-                CheckVisible(true);
+                CheckVisible(false);
                 wall.transform.position = new Vector2(199.1f, 200f);
                 obstacle.enabled = true;
                 CheckVisible(false);
                 obstacle.isTrigger = true;
+                cart.transform.position = new Vector2(202f, 200f);
                 CheckVisible(true);
+                room.roomBounds = new Rect(201f, 199f, 2.5f, 2f);
                 rooms.Add(room);
-                CheckVisible(false);
+                CheckVisible(true);
                 room.roomBounds = new Rect(197f, 199f, 4f, 2f);
                 CheckVisible(true);
                 SetLight(false);
@@ -98,6 +100,7 @@ namespace EscapeUNIFRANZ.Tests.EditMode
 
                 void CheckVisible(bool visible)
                 {
+                    typeof(MiniAutoController).GetField("visibleUntil", BindingFlags.Instance | BindingFlags.NonPublic).SetValue(unit, float.NegativeInfinity);
                     Physics2D.SyncTransforms();
                     typeof(MiniAutoController).GetMethod("UpdateFlashlightVisibility",
                         BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, new object[] { vision });
@@ -199,9 +202,9 @@ namespace EscapeUNIFRANZ.Tests.EditMode
         [TestCase("Z03_Piso2", 1)]
         [TestCase("Z04_Piso3", 2)]
         [TestCase("Z07_Aula2", 3)]
-        [TestCase("Z08_Piso3Aulas", 3)]
-        [TestCase("Z09_Piso4Aulas", 3)]
-        [TestCase("Z10_Piso5Aulas", 3)]
+        [TestCase("Z08_Piso3Aulas", 5)]
+        [TestCase("Z09_Piso4Aulas", 6)]
+        [TestCase("Z10_Piso5Aulas", 6)]
         public void OtherCartsRetainTheirBodiesAndPatrolsWithoutNameLabels(string zone, int count)
         {
             using var inspection = SceneInspection.Open($"Assets/_Project/Scenes/Zones/{zone}.unity");

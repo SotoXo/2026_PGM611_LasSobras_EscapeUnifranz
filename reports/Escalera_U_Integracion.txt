@@ -1,0 +1,28 @@
+ESCALERA EN U — INTEGRACIÓN
+
+Conexiones automáticas al caminar: piso 5 <-> piso 4 <-> piso 3.
+Ubicación: hueco inferior derecho; posición del conjunto (26.6875, 3.375).
+Acceso: puerta lateral inferior desde el aula contigua. La zona inferior permite
+caminar hasta el tramo izquierdo para bajar; el tramo derecho permite subir.
+
+1. Primer tramo: mapa actual visible.
+2. Descanso: mapa actual y primer tramo ocultos sobre fondo negro; jugador,
+   descanso y tramo restante visibles. Retroceder restaura el mapa actual.
+3. Segundo tramo: carga del mapa del piso adyacente y llegada sobre su escalera.
+   Hay que salir de la escalera para iniciar otro viaje; no hay rebote automático.
+
+No se habilitaron los botones de los pisos 3 y 4 del ascensor. El acceso por
+escaleras valida piso origen, proximidad, fase y destino contiguo. Un fallo de
+carga restaura la visibilidad y, si cambió la escena, intenta regresar al origen.
+
+Los peldaños y el descanso son transitables. Colisión solo en bordes/baranda.
+Se ampliaron la entrada lateral y el espacio bajo la baranda en los tres mapas.
+Las modificaciones visuales y físicas se aplican sobre copias de ejecución;
+los PNG originales de cada piso y escalera_U.aseprite se conservan editables.
+
+Verificación: reports/u-stairs-tests.xml — 400 aprobadas, 0 fallidas.
+Incluye la hitbox real de 0.38 x 0.38 con desplazamiento vertical de 0.13,
+recorrido por los tramos y el acceso lateral, fases, retroceso, llegada segura,
+conexiones 5/4/3 y conservación del bloqueo del ascensor.
+La validación se ejecutó en el proyecto aislado Builds/ElevatorSelectorProject.
+Respaldo previo: Builds/UStairsBefore (tres escenas y manifiesto SHA-256).

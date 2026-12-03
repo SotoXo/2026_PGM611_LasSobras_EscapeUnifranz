@@ -37,7 +37,7 @@ namespace EscapeUNIFRANZ.Tests.EditMode
             try{Assert.That(spill.TryAffectCrab(crab),Is.True);Assert.That(crab.IsStunned,Is.True);Assert.That(spill.TryAffectCrab(crab),Is.False);Assert.That(crab.HitsRemaining,Is.EqualTo(3));}
             finally{Object.DestroyImmediate(spill.gameObject);Object.DestroyImmediate(obj);}
         }
-        [Test] public void BothCrabsAdvanceSharedDamageEveryFifteenHits()
+        [Test] public void GroundSlamsNoLongerHaveAFloorRuptureController()
         {
             var sessionObject=new GameObject("RuptureSession");
             try
@@ -45,16 +45,10 @@ namespace EscapeUNIFRANZ.Tests.EditMode
                 var session=sessionObject.AddComponent<GameSessionController>();session.StartNewGame();var mode=sessionObject.AddComponent<GameplayModeController>();mode.SetMode(GameplayMode.Explore);
                 using(var inspection=SceneInspection.Open("Assets/_Project/Scenes/Zones/Z08_Piso3Aulas.unity"))
                 {
-                    var zone=inspection.Scene.GetRootGameObjects().SelectMany(o=>o.GetComponentsInChildren<ZoneContext>()).Single();var effect=zone.GetComponentInChildren<CrabRoomRupture>();
-                    effect.Initialize(new ZoneRuntimeContext(session,null,mode,zone));Assert.That(effect.crabs.Length,Is.EqualTo(2));
-                    for(int hit=1;hit<=48;hit++)
-                    {
-                        var actor=effect.crabs[(hit-1)%2];((Action)typeof(MechanicalCrabController).GetField("GroundSlam",BindingFlags.Instance|BindingFlags.NonPublic).GetValue(actor)).Invoke();
-                        typeof(CrabRoomRupture).GetField("elapsed",BindingFlags.Instance|BindingFlags.NonPublic).SetValue(effect,100f);
-                        typeof(CrabRoomRupture).GetMethod("Update",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(effect,null);
-                        Assert.That(effect.CurrentFrame,Is.EqualTo(CrabRoomRupture.StageFrame(hit)));Assert.That(effect.GroundHits,Is.EqualTo(Math.Min(45,hit)));
-                    }
-                    Assert.That(effect.CurrentFrame,Is.EqualTo(23));
+                    var zone=inspection.Scene.GetRootGameObjects().SelectMany(o=>o.GetComponentsInChildren<ZoneContext>()).Single();
+                    Assert.That(zone.GetComponentsInChildren<CrabRoomRupture>(true),Is.Empty);
+                    var wall=zone.GetComponentInChildren<BombBreakableWall>();Assert.That(wall,Is.Not.Null);
+                    foreach(var crab in zone.GetComponentsInChildren<MechanicalCrabController>())Assert.That(crab.room.yMax,Is.LessThan(wall.plantAnchor.position.y));
                 }
             }
             finally{Object.DestroyImmediate(sessionObject);}

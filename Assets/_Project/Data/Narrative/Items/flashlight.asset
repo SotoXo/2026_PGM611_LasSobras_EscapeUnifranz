@@ -15,9 +15,8 @@ MonoBehaviour:
   id: flashlight
   displayName: Linterna
   description: "Ilumina en la direcci\xF3n en que miras."
-  examineText: "Linterna del personal. El foco frontal permite explorar m\xE1s all\xE1
-    del peque\xF1o radio cercano. Energ\xEDa ilimitada en esta versi\xF3n. Apagada:
-    conservas visi\xF3n cercana y las luces del escenario."
+  examineText: "La bater\xEDa dura 3 minutos con la linterna encendida. Abre el inventario
+    y pulsa RECARGAR para usar otro repuesto. Apagarla ahorra carga."
   icon: {fileID: -3509768373723393573, guid: cda9dd79c8465564185dba027a095755, type: 3}
   fallbackIcon: F
   consumable: 0

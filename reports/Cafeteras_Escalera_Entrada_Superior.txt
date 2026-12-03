@@ -1,0 +1,26 @@
+CAFETERAS Y ESCALERA — ENTRADA SUPERIOR
+
+Cada cafetera sirve un máximo de 2 cafés por partida. La cantidad es individual
+para cada máquina y persiste entre cambios de piso y guardado/carga. El segundo
+café puede recogerse normalmente; después la máquina queda agotada, se atenúa
+su sprite y el escáner informa que no quedan cafés. No se reinicia al esperar.
+
+Escalera pisos 5/4/3: acceso desde arriba por el tramo derecho, tal como indicó
+el usuario en la captura. Solo ese primer tramo se invierte visualmente para
+mirar hacia el personaje. Se recorre hacia el descanso gris, se gira a la
+izquierda y se baja por el segundo tramo, que conserva su orientación.
+Al pisar el descanso se ocultan el mapa anterior y el primer tramo; al entrar
+en el segundo se carga el piso adyacente. Se puede regresar en sentido inverso.
+Se conservan la prevención de rebotes, las llegadas libres y el bloqueo de los
+botones de pisos 3/4 del ascensor.
+
+Las máscaras visuales de ejecución ahora se identifican por textura origen,
+evitando sobrescribir texturas de objetos cuando se amplía el hueco de escalera.
+Los PNG editables del mapa y el ASEPRITE de la escalera permanecen intactos.
+
+Verificación: reports/coffee-stairs-tests.xml — 413 aprobadas, 0 fallidas.
+Incluye café por máquina, guardado/carga, agotamiento, recorrido completo de la
+escalera con hitbox real, orientación del primer tramo, transición, retroceso,
+llegadas y las pruebas existentes de la bomba y el resto del juego.
+Respaldo previo: Builds/CoffeeStairsBefore.
+Vista de disposición: reports/Escalera_Entrada_Superior.png.

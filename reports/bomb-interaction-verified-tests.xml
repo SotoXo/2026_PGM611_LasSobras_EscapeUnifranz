@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="3" result="Passed" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 04:31:27Z" end-time="2026-12-03 04:31:27Z" duration="0,4776132">
+  <test-suite type="TestSuite" id="1000" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="410" result="Passed" start-time="2026-12-03 04:31:27Z" end-time="2026-12-03 04:31:27Z" duration="0.477613" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1524" name="EscapeUNIFRANZ.Tests.EditMode.dll" fullname="D:/Unity/EscapeGrupo/Builds/ElevatorSelectorProject/Library/ScriptAssemblies/EscapeUNIFRANZ.Tests.EditMode.dll" runstate="Runnable" testcasecount="410" result="Passed" start-time="2026-12-03 04:31:27Z" end-time="2026-12-03 04:31:27Z" duration="0.466166" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="2420" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1525" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="410" result="Passed" start-time="2026-12-03 04:31:27Z" end-time="2026-12-03 04:31:27Z" duration="0.462694" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1526" name="Tests" fullname="EscapeUNIFRANZ.Tests" runstate="Runnable" testcasecount="410" result="Passed" start-time="2026-12-03 04:31:27Z" end-time="2026-12-03 04:31:27Z" duration="0.459792" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1527" name="EditMode" fullname="EscapeUNIFRANZ.Tests.EditMode" runstate="Runnable" testcasecount="410" result="Passed" start-time="2026-12-03 04:31:27Z" end-time="2026-12-03 04:31:27Z" duration="0.456691" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1027" name="BombInteractionDamageTests" fullname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests" classname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 04:31:27Z" end-time="2026-12-03 04:31:27Z" duration="0.447593" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1030" name="EPlacesThroughOwnDebrisAndBlastDealsFourHeartsOnlyOnce" fullname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests.EPlacesThroughOwnDebrisAndBlastDealsFourHeartsOnlyOnce" classname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 04:31:27Z" end-time="2026-12-03 04:31:27Z" duration="0.438590" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1028" name="EPlacesThroughOwnDebrisAndBlastDealsFourHeartsOnlyOnce(0.9f,1)" fullname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests.EPlacesThroughOwnDebrisAndBlastDealsFourHeartsOnlyOnce(0.9f,1)" methodname="EPlacesThroughOwnDebrisAndBlastDealsFourHeartsOnlyOnce" classname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests" runstate="Runnable" seed="1347588095" result="Passed" start-time="2026-12-03 04:31:27Z" end-time="2026-12-03 04:31:27Z" duration="0.376775" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1029" name="EPlacesThroughOwnDebrisAndBlastDealsFourHeartsOnlyOnce(2.1f,5)" fullname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests.EPlacesThroughOwnDebrisAndBlastDealsFourHeartsOnlyOnce(2.1f,5)" methodname="EPlacesThroughOwnDebrisAndBlastDealsFourHeartsOnlyOnce" classname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests" runstate="Runnable" seed="11559797" result="Passed" start-time="2026-12-03 04:31:27Z" end-time="2026-12-03 04:31:27Z" duration="0.052193" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1031" name="MultiHeartDamageClampsAtZeroAndUpdatesHudOnce" fullname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests.MultiHeartDamageClampsAtZeroAndUpdatesHudOnce" methodname="MultiHeartDamageClampsAtZeroAndUpdatesHudOnce" classname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests" runstate="Runnable" seed="1049679302" result="Passed" start-time="2026-12-03 04:31:27Z" end-time="2026-12-03 04:31:27Z" duration="0.000423" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/victus/AppData/LocalLow/UNIFRANZ/EscapeUNIFRANZ\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

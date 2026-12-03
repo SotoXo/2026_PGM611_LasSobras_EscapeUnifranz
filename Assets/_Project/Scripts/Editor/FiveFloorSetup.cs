@@ -12,7 +12,7 @@ namespace EscapeUNIFRANZ.EditorTools
 {
     public static class FiveFloorSetup
     {
-        const string Art="Assets/_Project/Art/Levels/nivel3_aulas/tercer_piso/";
+        const string Art="Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/";
         const string Third="Assets/_Project/Scenes/Zones/Z08_Piso3Aulas.unity";
         [Serializable] class Sheet{public Frame[] frames;}
         [Serializable] class Frame{public Cell frame;public int duration;}
@@ -29,13 +29,13 @@ namespace EscapeUNIFRANZ.EditorTools
             var material=AssetDatabase.LoadAssetAtPath<Material>("Assets/_Project/Art/Levels/GroupWorldLit.mat");
             var deco=Import("decoracion.png");
             Draw(zone.transform,"Decoracion_Autor",deco,new Rect(0,0,1248,736),Vector2.zero,"Decals",30,material,"DecoracionAutor.asset");
-            var texture=Import("cuarto_ruptura/sprites.png");
-            var data=JsonUtility.FromJson<Sheet>(File.ReadAllText(Art+"cuarto_ruptura/sprites.json"));
+            var texture=Import("Grietas_Suelo/sprites.png");
+            var data=JsonUtility.FromJson<Sheet>(File.ReadAllText(Art+"Grietas_Suelo/sprites.json"));
             if(data.frames.Length!=24)throw new InvalidOperationException("La ruptura necesita 24 cuadros.");
             var root=new GameObject("Ruptura_Aula_Cangrejo");root.transform.SetParent(zone.transform,false);root.transform.position=new Vector2(968f/32,(736-220-288)/32f);
             var renderer=root.AddComponent<SpriteRenderer>();renderer.sharedMaterial=material;renderer.sortingLayerName="Decals";renderer.sortingOrder=40;
             var effect=root.AddComponent<CrabRoomRupture>();effect.crab=zone.GetComponentInChildren<MechanicalCrabController>();effect.crabs=zone.GetComponentsInChildren<MechanicalCrabController>();effect.visual=renderer;effect.frames=new Sprite[24];effect.durations=new float[24];
-            for(int i=0;i<24;i++){var f=data.frames[i];effect.frames[i]=SpriteAsset(texture,new Rect(f.frame.x,texture.height-f.frame.y-f.frame.h,f.frame.w,f.frame.h),"cuarto_ruptura/GameFrame_"+i+".asset");effect.durations[i]=Mathf.Max(.02f,f.duration/1000f);}
+            for(int i=0;i<24;i++){var f=data.frames[i];effect.frames[i]=SpriteAsset(texture,new Rect(f.frame.x,texture.height-f.frame.y-f.frame.h,f.frame.w,f.frame.h),"Grietas_Suelo/GameFrame_"+i+".asset");effect.durations[i]=Mathf.Max(.02f,f.duration/1000f);}
             renderer.sprite=effect.frames[0];Supply(zone,3,templatePath);EditorSceneManager.SaveScene(scene);
             for(int floor=4;floor<=5;floor++)
             {

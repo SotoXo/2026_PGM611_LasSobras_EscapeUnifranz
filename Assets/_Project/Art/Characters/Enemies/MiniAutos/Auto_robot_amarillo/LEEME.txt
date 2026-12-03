@@ -1,0 +1,54 @@
+AUTO ROBOT AMARILLO
+
+Sprites de videojuego basados en la estética de las referencias de MiniAutos.
+Carrocería amarilla, ruedas oscuras y bomba compacta visible sobre el techo.
+Fondo transparente. Las referencias originales se conservan.
+
+MOVIMIENTO Y ESTADOS
+Celdas de 64 × 64 para el auto, con cuatro direcciones:
+derecha, izquierda, abajo y arriba.
+- mover: 4 fotogramas por dirección.
+- alerta: 4 fotogramas con indicador de la bomba intermitente.
+- desgaste: 8 fotogramas, cuatro grados de deterioro (intacto, rayado, dañado, muy dañado).
+- danado: 4 fotogramas de movimiento con averías y humo.
+
+EDITABLE PRINCIPAL
+Auto completo: auto_robot_amarillo.aseprite.
+80 fotogramas y 16 etiquetas (cuatro estados por cuatro direcciones).
+Tres capas: Carroceria amarilla, Bomba en el techo y Humo de desgaste.
+auto_robot_sprites.png: hoja de 8 columnas × 10 filas, celdas de 64 × 64.
+auto_robot_sprites.json: recortes, tiempos y etiquetas.
+
+PNG Y GIF
+Cada estado/dirección tiene una hoja PNG individual.
+Las hojas mover, alerta y danado tienen cuatro columnas.
+Las hojas desgaste tienen ocho columnas.
+Los GIF por dirección muestran cada estado por separado.
+*_reposo.png: primera pose de cada dirección.
+*_desgaste_0.png a *_desgaste_3.png: cuatro estados de daño.
+*_destruido.png: restos quemados por dirección.
+movimiento_4_direcciones.png: cuatro columnas por cuatro filas.
+Orden de filas: derecha, izquierda, abajo, arriba.
+movimiento_4_direcciones_3x.gif: vista animada de las cuatro direcciones.
+desgaste_abajo_vista_previa_3x.gif: deterioro ampliado.
+
+EXPLOSIÓN
+explotar_[direccion].aseprite: 16 fotogramas de 96 × 96.
+Incluye alerta inicial, explosión, humo, fragmentos y restos.
+explotar_[direccion]_sprites.png: hoja de 8 columnas × 2 filas.
+explotar_[direccion]_sprites.json: recortes y tiempos.
+explotar_abajo_vista_previa_3x.gif: vista ampliada de la explosión.
+
+ALINEACIÓN DE LA EXPLOSIÓN
+El robot de 64 × 64 se coloca en x=16, y=24 dentro del lienzo de 96 × 96.
+Al sustituir el sprite normal por la explosión, desplazar la esquina superior
+izquierda 16 píxeles hacia la izquierda y 24 hacia arriba.
+
+USO EN UNITY
+Filter Mode Point y Compression None.
+Para un enemigo que explota al acercarse, el controlador del juego debe activar
+alerta_[direccion] cuando el jugador entre en su radio y luego reproducir
+explotar_[direccion] una vez. Los sprites contienen las animaciones;
+el radio de proximidad y la lógica del enemigo se configuran en el juego.
+El estado danado permite seguir moviéndose con desgaste visible.
+

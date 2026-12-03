@@ -1,0 +1,8 @@
+PISO 5
+Abre Piso_5_editable.ase en LibreSprite. Las imágenes PNG y sus assets de Unity están en Mapa.
+Exporta cada capa manteniendo el nombre, tamaño y posición originales. Si cambias paredes o mueves muebles, actualiza también las colisiones de su escena en Unity.
+Los pisos 4 y 5 tienen texturas, sprites y GUID independientes del piso 3.
+
+Orden de arriba hacia abajo: chatarra_puerta, objetos, muros, piso.
+Cuarta capa activa: Mapa/chatarra_puerta.png. Montaje original conservado en Puerta_robots_y_chatarra/puerta_chatarra.png.
+Vista completa: Mapa/MapaCompleto.png (1248 x 736).
