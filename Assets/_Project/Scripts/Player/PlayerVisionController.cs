@@ -40,6 +40,9 @@ namespace EscapeUNIFRANZ.Player
         private PlayerVisualController.FacingDirection lastFacing;
         private bool lastBeam;
         private float nextEmitterCheck;
+        public bool FlashlightOwned => flashlightEquipped;
+        public bool FlashlightSwitchedOn => flashlightOn;
+        private PlayerFlashlightVisual flashlightVisual;
         public bool FlashlightActive => flashlightEquipped && flashlightOn && Time.time>=interferenceUntil;
         private readonly List<RaycastHit2D> emitterHits=new List<RaycastHit2D>();
         public void SetFlashlightEquipped(bool equipped) { SetFlashlightState(equipped,equipped); }
@@ -71,6 +74,8 @@ namespace EscapeUNIFRANZ.Player
                 visualController = GetComponent<PlayerVisualController>();
             }
 
+            flashlightVisual = GetComponent<PlayerFlashlightVisual>();
+            if (flashlightVisual == null) flashlightVisual = gameObject.AddComponent<PlayerFlashlightVisual>();
             ApplyLightConfiguration();
         }
 
@@ -134,7 +139,10 @@ namespace EscapeUNIFRANZ.Player
 
             float rotation = ResolveRotationDegrees(direction);
             forwardLight.transform.localRotation = Quaternion.Euler(0f, 0f, rotation);
-            forwardLight.transform.localPosition = SafeEmitterPosition(emitterOrigin + DirectionVector(direction) * forwardOffset);
+            Vector3 emitter = emitterOrigin + DirectionVector(direction) * forwardOffset;
+            // Con la linterna en la mano, el haz nace en su punta (mismo punto que se dibuja).
+            if (flashlightVisual != null && flashlightVisual.IsShown) emitter = flashlightVisual.TipLocalPosition;
+            forwardLight.transform.localPosition = SafeEmitterPosition(emitter);
         }
         private Vector3 SafeEmitterPosition(Vector3 localPosition)
         {

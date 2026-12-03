@@ -72,12 +72,14 @@ namespace EscapeUNIFRANZ.World
         public void BeginArrival()
         {
             travelling = true; armed = false;
+            ProjectAudioHooks.Emit(AudioCue.ElevatorTravel);
             if (opening != null) StopCoroutine(opening);
             opening = null; Show(0);
         }
 
         public IEnumerator Arrive()
         {
+            ProjectAudioHooks.Emit(AudioCue.ElevatorArrive);
             yield return Play(true);
             available = true; travelling = false; armed = false;
         }
@@ -92,6 +94,7 @@ namespace EscapeUNIFRANZ.World
         private IEnumerator Play(bool open)
         {
             if (frames == null || frames.Length == 0 || doorRenderer == null) yield break;
+            if (open) ProjectAudioHooks.Emit(AudioCue.ElevatorOpen);
             for (int step = 0; step < frames.Length; step++)
             {
                 int index = open ? step : frames.Length - 1 - step;

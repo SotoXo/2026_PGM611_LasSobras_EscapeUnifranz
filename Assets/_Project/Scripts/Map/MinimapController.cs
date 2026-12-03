@@ -1,8 +1,10 @@
 using System.Collections.Generic;
 using EscapeUNIFRANZ.Core;
+using EscapeUNIFRANZ.Narrative;
 using EscapeUNIFRANZ.World;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace EscapeUNIFRANZ.Map
 {
@@ -22,6 +24,10 @@ namespace EscapeUNIFRANZ.Map
         [SerializeField] private RectTransform playerMarker;
         [SerializeField] private MinimapMarkerView markerTemplate;
         [SerializeField] private TMP_Text zoneLabel;
+        [Header("8 bits")]
+        [SerializeField] private Image backdrop;
+        [SerializeField] private Sprite[] floorBackdrops = new Sprite[3];
+        [SerializeField] private TMP_Text floorLabel;
         [SerializeField, Min(0.01f)] private float playerSmoothTime = 0.08f;
 
         private readonly List<MarkerBinding> markers = new List<MarkerBinding>();
@@ -85,6 +91,12 @@ namespace EscapeUNIFRANZ.Map
             {
                 zoneLabel.text = zone.DisplayName.ToUpperInvariant();
             }
+
+            int floor = FloorInfo.FloorOf(zone.ZoneId);
+            if (floorLabel != null) floorLabel.text = FloorInfo.NameOf(floor);
+            if (backdrop != null && floorBackdrops != null && floor < floorBackdrops.Length && floorBackdrops[floor] != null)
+                backdrop.sprite = floorBackdrops[floor];
+            ProjectAudioHooks.SetFloorAmbience(floor);
 
             MinimapTrackable2D[] sources = zone.GetComponentsInChildren<MinimapTrackable2D>(true);
             for (int index = 0; index < sources.Length; index++)

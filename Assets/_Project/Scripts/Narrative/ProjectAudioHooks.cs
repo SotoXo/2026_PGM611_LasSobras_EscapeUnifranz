@@ -20,7 +20,8 @@ namespace EscapeUNIFRANZ.Narrative
         InventoryOpen, InventoryClose, MapOpen, MapClose, FlashlightOn, FlashlightOff, ObjectUsed, ObjectError, Checkpoint,
         ElectricBuzz, LightRestore, TutorialNotification,
         CanThrow, CanImpact, FrancisBroadcast, FrancisFarewell,
-        MenuFocus, PaperOpen, TerminalOpen, MusicDiscovery, MusicVictory, MusicDefeat, AttackImpact
+        MenuFocus, PaperOpen, TerminalOpen, MusicDiscovery, MusicVictory, MusicDefeat, AttackImpact,
+        ElevatorOpen, ElevatorTravel, ElevatorArrive, VendingDispense, AmbienceFloor0, AmbienceFloor1, AmbienceFloor2
     }
 
     [Serializable]
@@ -107,6 +108,20 @@ namespace EscapeUNIFRANZ.Narrative
             instance.Play(cue);
         }
 
+        /// <summary>Cambia el bucle de ambientación de terror según el piso (0 = planta baja, 1 = piso 2, 2 = piso 3).</summary>
+        public static void SetFloorAmbience(int floor)
+        {
+            if (instance == null) return;
+            AudioCue wanted = floor <= 0 ? AudioCue.AmbienceFloor0 : floor == 1 ? AudioCue.AmbienceFloor1 : AudioCue.AmbienceFloor2;
+            foreach (AudioCue other in new[] { AudioCue.AmbienceFloor0, AudioCue.AmbienceFloor1, AudioCue.AmbienceFloor2 })
+            {
+                if (other == wanted || !instance.beds.TryGetValue(other, out var src)) continue;
+                if (src != null) src.Stop();
+                instance.beds.Remove(other);
+            }
+            instance.Play(wanted);
+        }
+
         public static void Emit(AudioCue cue)
         {
             if (instance != null) instance.Play(cue);
@@ -140,6 +155,9 @@ namespace EscapeUNIFRANZ.Narrative
                 case AudioCue.ElectricalHum:
                 case AudioCue.HVAC:
                 case AudioCue.BuildingAmbience:
+                case AudioCue.AmbienceFloor0:
+                case AudioCue.AmbienceFloor1:
+                case AudioCue.AmbienceFloor2:
                     if (beds.ContainsKey(cue)) return;
                     var source = cue == AudioCue.ElectricalHum && ambience != null ? ambience : CreateSource(ambienceBus);
                     StartLoop(source, entry.clip, entry.volume);

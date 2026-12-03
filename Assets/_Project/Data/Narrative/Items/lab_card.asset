@@ -18,7 +18,7 @@ MonoBehaviour:
   examineText: "Tarjeta emitida por ARCA. Destino: LABORATORIO DE HARDWARE / SOFTWARE.
     Solo autoriza accesos; no repara la red ni desactiva por s\xED sola el servicio
     Seguridad."
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: 427386a1051b49cc9e21af9e9220bf20, type: 3}
   fallbackIcon: LAB
   consumable: 0
   stackable: 0

@@ -70,6 +70,7 @@ namespace EscapeUNIFRANZ.UI
         [Header("Credits")]
         [SerializeField] private Button creditsMenuButton;
 
+        private PresentationScreen lastRenderedScreen = PresentationScreen.Gameplay;
         private GameFlowController controller;
         private Coroutine selectionRoutine;
         private GameObject pauseSelection;
@@ -173,6 +174,8 @@ namespace EscapeUNIFRANZ.UI
             int introPanelCount,
             string reason)
         {
+            if (screen == PresentationScreen.Defeat && lastRenderedScreen != PresentationScreen.Defeat) DefeatJumpScare.Play();
+            lastRenderedScreen = screen;
             SetActive(introRoot, screen == PresentationScreen.Intro);
             SetActive(loadingRoot, screen == PresentationScreen.Loading);
             SetActive(pauseRoot, screen == PresentationScreen.Pause);

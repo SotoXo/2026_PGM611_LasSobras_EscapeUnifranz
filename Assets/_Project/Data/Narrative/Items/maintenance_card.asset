@@ -18,7 +18,7 @@ MonoBehaviour:
   examineText: "Tarjeta amarilla. Nivel de acceso: Mantenimiento. Detr\xE1s dice:
     PISO 1 \u2014 SERVICIO T\xC9CNICO. \xDAsala en el gabinete del Hall para recuperar
     el m\xF3dulo de red."
-  icon: {fileID: 0}
+  icon: {fileID: 21300000, guid: fc9dea253c724a5dbda89c998c73f533, type: 3}
   fallbackIcon: MNT
   consumable: 0
   stackable: 0

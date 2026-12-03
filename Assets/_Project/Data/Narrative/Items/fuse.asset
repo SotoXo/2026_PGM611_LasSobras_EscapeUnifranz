@@ -18,7 +18,7 @@ MonoBehaviour:
   examineText: "Fusible compatible con la caja de Simulaci\xF3n. Consulta la ficha
     del circuito y arr\xE1stralo al hueco vac\xEDo. Una vez instalado deja de estar
     disponible."
-  icon: {fileID: -8131423462172128821, guid: 1eb3204f997c9404ab37e29dba8b8777, type: 3}
+  icon: {fileID: 21300000, guid: b0c4be56e7c4440fac4e3bd7517d1004, type: 3}
   fallbackIcon: FUS
   consumable: 1
   stackable: 0
