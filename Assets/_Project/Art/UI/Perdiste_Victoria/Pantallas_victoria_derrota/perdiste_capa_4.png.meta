@@ -1,0 +1,702 @@
+fileFormatVersion: 2
+guid: 51fed6cf16c72254198f58e8087f143f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5301162398920277561
+    second: perdiste_capa_4_0
+  - first:
+      213: 5228180659777190865
+    second: perdiste_capa_4_1
+  - first:
+      213: -5337673945894623924
+    second: perdiste_capa_4_2
+  - first:
+      213: 834115182880441636
+    second: perdiste_capa_4_3
+  - first:
+      213: 9017772725052279445
+    second: perdiste_capa_4_4
+  - first:
+      213: 256100482556450085
+    second: perdiste_capa_4_5
+  - first:
+      213: 303157640056690076
+    second: perdiste_capa_4_6
+  - first:
+      213: 4030564397599983272
+    second: perdiste_capa_4_7
+  - first:
+      213: 7709312116399751505
+    second: perdiste_capa_4_8
+  - first:
+      213: 4112393694109845082
+    second: perdiste_capa_4_9
+  - first:
+      213: -8393524626073166326
+    second: perdiste_capa_4_10
+  - first:
+      213: 9180667297682274097
+    second: perdiste_capa_4_11
+  - first:
+      213: -6833490255814813558
+    second: perdiste_capa_4_12
+  - first:
+      213: 7229180623503910457
+    second: perdiste_capa_4_13
+  - first:
+      213: -6334892552661728035
+    second: perdiste_capa_4_14
+  - first:
+      213: 4535326746761067219
+    second: perdiste_capa_4_15
+  - first:
+      213: -6059059927741147524
+    second: perdiste_capa_4_16
+  - first:
+      213: 8399376670163921692
+    second: perdiste_capa_4_17
+  - first:
+      213: -1828083028737632928
+    second: perdiste_capa_4_18
+  - first:
+      213: 6511593720223515953
+    second: perdiste_capa_4_19
+  - first:
+      213: -6151484472495709795
+    second: perdiste_capa_4_20
+  - first:
+      213: 7401696141960497658
+    second: perdiste_capa_4_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: perdiste_capa_4_0
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c103bb82ec7e66b0800000000000000
+      internalID: -5301162398920277561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_1
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db36972c9a3e8840800000000000000
+      internalID: 5228180659777190865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_2
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c45e71093d5cce5b0800000000000000
+      internalID: -5337673945894623924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_3
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4254959e65f539b00800000000000000
+      internalID: 834115182880441636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_4
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a82f5e380952d70800000000000000
+      internalID: 9017772725052279445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_5
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5255591380add8300800000000000000
+      internalID: 256100482556450085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_6
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9556867448053400800000000000000
+      internalID: 303157640056690076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_7
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a6884bf6f07fe730800000000000000
+      internalID: 4030564397599983272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_8
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1514f90368afcfa60800000000000000
+      internalID: 7709312116399751505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_9
+      rect:
+        serializedVersion: 2
+        x: 248
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5649f1c648221930800000000000000
+      internalID: 4112393694109845082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_10
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0e5a69c2d5348b80800000000000000
+      internalID: -8393524626073166326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_11
+      rect:
+        serializedVersion: 2
+        x: 374
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 137b5671448486f70800000000000000
+      internalID: 9180667297682274097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_12
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a88901651d09a21a0800000000000000
+      internalID: -6833490255814813558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_13
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9366619a975335460800000000000000
+      internalID: 7229180623503910457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_14
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd4845c79c0f518a0800000000000000
+      internalID: -6334892552661728035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_15
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3da7501a5a7b0fe30800000000000000
+      internalID: 4535326746761067219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_16
+      rect:
+        serializedVersion: 2
+        x: 446
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c765f261915e9eba0800000000000000
+      internalID: -6059059927741147524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_17
+      rect:
+        serializedVersion: 2
+        x: 470
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1be2d76494909470800000000000000
+      internalID: 8399376670163921692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_18
+      rect:
+        serializedVersion: 2
+        x: 482
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0655c24cb2851a6e0800000000000000
+      internalID: -1828083028737632928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_19
+      rect:
+        serializedVersion: 2
+        x: 494
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13546971df3dd5a50800000000000000
+      internalID: 6511593720223515953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_20
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d91ef87d67981aaa0800000000000000
+      internalID: -6151484472495709795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: perdiste_capa_4_21
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 66
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af94fecdc6b18b660800000000000000
+      internalID: 7401696141960497658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      perdiste_capa_4_0: -5301162398920277561
+      perdiste_capa_4_1: 5228180659777190865
+      perdiste_capa_4_10: -8393524626073166326
+      perdiste_capa_4_11: 9180667297682274097
+      perdiste_capa_4_12: -6833490255814813558
+      perdiste_capa_4_13: 7229180623503910457
+      perdiste_capa_4_14: -6334892552661728035
+      perdiste_capa_4_15: 4535326746761067219
+      perdiste_capa_4_16: -6059059927741147524
+      perdiste_capa_4_17: 8399376670163921692
+      perdiste_capa_4_18: -1828083028737632928
+      perdiste_capa_4_19: 6511593720223515953
+      perdiste_capa_4_2: -5337673945894623924
+      perdiste_capa_4_20: -6151484472495709795
+      perdiste_capa_4_21: 7401696141960497658
+      perdiste_capa_4_3: 834115182880441636
+      perdiste_capa_4_4: 9017772725052279445
+      perdiste_capa_4_5: 256100482556450085
+      perdiste_capa_4_6: 303157640056690076
+      perdiste_capa_4_7: 4030564397599983272
+      perdiste_capa_4_8: 7709312116399751505
+      perdiste_capa_4_9: 4112393694109845082
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

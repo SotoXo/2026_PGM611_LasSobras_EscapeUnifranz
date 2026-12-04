@@ -1,0 +1,28 @@
+CAMPAÑA, CHECKPOINTS, OBJETIVOS Y DISTRIBUCIÓN — 4 de diciembre de 2026
+
+RUTA DE OBJETIVOS
+Buscar linterna → buscar pieza del ascensor → piso 2 → buscar kit de electrónica → reparar ascensor → piso 5 → destruir muro de chatarra → apagar los robots desde los servidores del taller del piso 4 → buscar llave del piso 3 → derrotar los dos cangrejos → destruir a FRANCIS usando la bomba y el mismo USB → salir del edificio.
+
+CHECKPOINTS Y ACCESOS
+Las cuatro salidas de escaleras funcionales (5↔4 y 4↔3) tienen su propio checkpoint fuera del tramo. La llegada por escaleras y su salida actualizan el punto de reaparición. El ascensor y el inicio de un combate en el mismo mapa no sustituyen ese checkpoint. Al revivir se restaura la visibilidad del mapa si la muerte ocurrió durante el recorrido de una escalera.
+Los ascensores de los pisos 3 y 4 no se pueden utilizar como origen ni destino. Se usan las escaleras para esos pisos.
+La llave del piso 3 está en el piso 4 y solo se puede recoger después de apagar la fábrica; habilita el acceso por la escalera central. Las partidas antiguas que ya habían visitado el piso 3 conservan el acceso.
+La derrota de los cangrejos queda guardada. El USB final requiere haber derrotado a los dos.
+
+GUÍAS
+El objetivo cambia con el progreso real. El diario muestra instrucciones de la campaña. El indicador OBJ del minimapa sigue el objetivo o señala la escalera/ascensor apropiado si está en otro piso; permanece en el borde del minimapa cuando queda fuera de la vista, sin revelar toda la geometría no explorada.
+Para los muros se guía hacia los componentes que falten para fabricar la bomba, y después hacia su punto de uso.
+
+ÍTEMS DISPERSOS (coordenadas del mundo)
+Planta baja: linterna (2.20,10.40), carnet en el sector de Odontología (6.18,6.40), pieza del ascensor (20.75,10.50).
+Piso 2: kit del ascensor (24.99,13.99).
+Piso 3: kit para bomba (10.80,8.00).
+Piso 4: tarjeta del taller (8.45,16.70), USB (36.00,18.24), llave del piso 3 (22.17,12.98), componentes electrónicos (12.50,17.80) y (25.50,16.50).
+Piso 5: kit de electrónica (8.70,17.50).
+Los objetos se mantienen en sus mapas; se verificó su acceso desde las entradas. No se movieron los elementos murales ni los basureros. Se desactivaron los antiguos fusible/permiso del ascensor que ya no forman parte de la campaña y una linterna duplicada.
+
+VERIFICACIÓN
+20 pruebas nuevas de campaña, acceso, checkpoint, persistencia y caminos: todas correctas.
+Suite completa: 484 correctas de 485. Permanece un fallo preexistente de sincronización entre el PNG de objetos del piso 4 y la escena (RefreshedMapsTests: 332 frente a 212); no corresponde a esta lógica de campaña.
+Escenas exportadas con comprobación de cambios concurrentes, coincidencia con la copia validada y referencias nuevas resueltas.
+No se generaron ejecutables ni se creó un commit.

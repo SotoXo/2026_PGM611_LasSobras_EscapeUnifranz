@@ -55,7 +55,7 @@ namespace EscapeUNIFRANZ.Tests.EditMode
         }
 
         [TestCase(1, ElevatorAccess.RepairKit)]
-        [TestCase(4, ElevatorAccess.CoreClearance)]
+        [TestCase(3, GameState.ThirdFloorKey)]
         public void MissionPickupsHaveReachablePositionsAndUseDurableKeyItems(int floor, string itemId)
         {
             var catalog = AssetDatabase.LoadAssetAtPath<ZoneCatalog>("Assets/_Project/Data/Zones/ZoneCatalog.asset");
@@ -72,7 +72,7 @@ namespace EscapeUNIFRANZ.Tests.EditMode
             var spawn = zone.GetComponentsInChildren<SpawnPoint>().Single(point => point.SpawnId == ElevatorAccess.Floors[floor].Spawn);
             Assert.That(ElevatorProgressionSetup.TryFindReachable(zone, spawn.Position, pickup.transform.position,
                 System.Array.Empty<Vector2>(), out var reachable), Is.True);
-            Assert.That(Vector2.Distance(reachable, pickup.transform.position), Is.LessThan(.05f));
+            Assert.That(Vector2.Distance(reachable, pickup.transform.position), Is.LessThan(.15f), "Reachable grid cell beside the freely placed item");
         }
 
         [Test]

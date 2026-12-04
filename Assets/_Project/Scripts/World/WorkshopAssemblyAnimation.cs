@@ -1,4 +1,4 @@
-using EscapeUNIFRANZ.Core;
+﻿using EscapeUNIFRANZ.Core;
 using UnityEngine;
 
 namespace EscapeUNIFRANZ.World
@@ -15,12 +15,16 @@ namespace EscapeUNIFRANZ.World
         private float clock;
         private int frame;
         public int CurrentFrame=>frame;
+        public bool IsProductionStopped { get; private set; }
+        public void StopProduction()
+        { IsProductionStopped = true; deliveryRequested = false; HoldDoorOpen = false; clock = 0; }
         public bool HoldDoorOpen {get;set;}
         public event System.Action DoorOpened;
 
         public void Initialize(ZoneRuntimeContext context)
         {
             gameplayMode = context.GameplayMode;
+            IsProductionStopped = false;
             clock = -startDelay;
             frame = 0;
             HoldDoorOpen=false;
@@ -28,7 +32,7 @@ namespace EscapeUNIFRANZ.World
             if (visual != null && frames != null && frames.Length > 0) visual.sprite = frames[0];
         }
         public void BeginDelivery()
-        {deliveryRequested=true;HoldDoorOpen=true;frame=16;clock=0;if(visual!=null)visual.sprite=frames[frame];}
+        {if(IsProductionStopped)return;deliveryRequested=true;HoldDoorOpen=true;frame=16;clock=0;if(visual!=null)visual.sprite=frames[frame];}
         public void FinishDelivery(){HoldDoorOpen=false;}
 
         private void Update()
@@ -39,7 +43,7 @@ namespace EscapeUNIFRANZ.World
 
         public void Advance(float seconds)
         {
-            if (visual == null || frames == null || frames.Length == 0 || durations == null || durations.Length != frames.Length) return;
+            if (IsProductionStopped || visual == null || frames == null || frames.Length == 0 || durations == null || durations.Length != frames.Length) return;
             clock += Mathf.Max(0f, seconds);
             if(frame==20&&HoldDoorOpen){clock=0;visual.sprite=frames[20];return;}
             while (clock >= Mathf.Max(.01f, durations[frame]))

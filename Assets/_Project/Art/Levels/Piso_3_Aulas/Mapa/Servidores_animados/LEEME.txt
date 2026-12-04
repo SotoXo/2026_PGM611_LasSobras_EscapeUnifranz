@@ -1,0 +1,6 @@
+Servidores extraídos de objetos.png sin cambiar el mapa original.
+13 fotogramas: colores cambiantes y final rojo fijo. Reproducir una sola vez; mantener frame 12 (índice desde 0).
+Cada sprite: 40 x 45 px, misma escala que el mapa. Conjunto: 177 x 45 px.
+Anclajes esquina superior izquierda en mapa: izquierdo (987,295), derecho (1125,295), conjunto (987,295).
+Luces y carcasas separadas en servidores.ase. PNG transparentes.
+Spritesheets horizontales, 13 columnas. Frames 0-9: 160ms; 10-11:180ms; 12:2000ms en vista previa.

@@ -16,6 +16,8 @@ namespace EscapeUNIFRANZ.World
         public string downArrivalSpawnId=DownArrival, upArrivalSpawnId=UpArrival;
         public SpriteRenderer firstFlight, landing, lastFlight, darkness, incomingFlight;
         public BoxCollider2D arrivalGate;
+        public SpawnPoint exitCheckpoint;
+        private GameSessionController session;
         public Rect leftFlight = new Rect(0, 1.4375f, 1.90625f, 1.9375f);
         public Rect rightFlight = new Rect(2.28125f, 1.46875f, 1.90625f, 1.9375f);
         public Rect landingArea = new Rect(0, 0, 4.1875f, 1.5f);
@@ -34,7 +36,7 @@ namespace EscapeUNIFRANZ.World
 
         public void Initialize(ZoneRuntimeContext context)
         {
-            RestoreVisibility(); flow = context.SceneFlow; mode = context.GameplayMode; zone = context.Zone;
+            RestoreVisibility(); session=context.Session; flow = context.SceneFlow; mode = context.GameplayMode; zone = context.Zone;
             player = flow != null ? flow.PlayerBody : null; CurrentPhase = Phase.Outside;
             SetStairVisuals();
             if (flow != null) { flow.ZoneTransitionFinished -= OnTransitionFinished; flow.ZoneTransitionFinished += OnTransitionFinished; }
@@ -69,7 +71,7 @@ namespace EscapeUNIFRANZ.World
             if (CurrentPhase == Phase.Arrival)
             {
                 if(p.y>=rightFlight.yMax+.2f)
-                {RestoreVisibility();CurrentPhase=Phase.Outside;SetStairVisuals();}
+                {RestoreVisibility();CurrentPhase=Phase.Outside;SetStairVisuals();if(session!=null&&!session.IsPractice&&exitCheckpoint!=null)session.State.SetCheckpoint(zone.ZoneId,exitCheckpoint.SpawnId);}
                 return false;
             }
             if (CurrentPhase == Phase.Outside)
@@ -132,6 +134,7 @@ namespace EscapeUNIFRANZ.World
             foreach (var pair in hidden) if (pair.Key != null) pair.Key.forceRenderingOff = pair.Value;
             hidden.Clear(); if (darkness != null) darkness.enabled = false;
         }
+        public void ResetToMap(){RestoreVisibility();CurrentPhase=Phase.Outside;blockedRequest=false;SetStairVisuals();}
         private void OnTransitionFinished(bool success)
         { if(!success)blockedRequest=true; }
         private void OnDisable()

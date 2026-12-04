@@ -1,4 +1,4 @@
-using EscapeUNIFRANZ.Core;
+﻿using EscapeUNIFRANZ.Core;
 using EscapeUNIFRANZ.Interaction;
 using EscapeUNIFRANZ.Narrative;
 using TMPro;
@@ -15,7 +15,10 @@ namespace EscapeUNIFRANZ.World
         public TMP_Text chargeLabel;
         public Sprite[] explosionFrames;
         public float[] explosionSeconds;
-        public float fuseSeconds=5f;
+        public const float DefaultFuseSeconds = 5f;
+        public float fuseSeconds=DefaultFuseSeconds;
+        public static string FormatCountdown(float seconds)
+        { int total = Mathf.CeilToInt(Mathf.Max(0, seconds)); return $"{total / 60:00}:{total % 60:00}"; }
         public float blastRadius=2f;
         public int blastDamage=4;
         private ZoneRuntimeContext runtime;
@@ -39,7 +42,7 @@ namespace EscapeUNIFRANZ.World
         public bool TryPlant()
         {
             if(runtime.Session==null||runtime.GameplayMode!=null&&!runtime.GameplayMode.AllowsMovement||!runtime.Session.State.TryPlantDemolitionBomb(barrierId))return false;
-            runtime.Session.ShowMessage("Bomba colocada: 5 segundos. Aléjate: la explosión quita 4 corazones.");RefreshVisuals();return true;
+            runtime.Session.ShowMessage("Bomba colocada. Detonación en " + FormatCountdown(fuseSeconds) + ". Aléjate: la explosión quita 4 corazones.");RefreshVisuals();return true;
         }
         private void Update()=>RefreshVisuals(true);
         public void RefreshVisuals(bool playSound=false)
@@ -57,7 +60,7 @@ namespace EscapeUNIFRANZ.World
             IsOpen=exploded;
             if(closedGeometry!=null)closedGeometry.SetActive(!IsOpen);
             if(scrapVisual!=null)scrapVisual.enabled=playsAttachedSequence?!planted:!IsOpen;
-            if(chargeLabel!=null){chargeLabel.gameObject.SetActive(planted&&!IsOpen);chargeLabel.text="BOMBA\n"+Mathf.CeilToInt(Mathf.Max(0,fuseSeconds-age));}
+            if(chargeLabel!=null){chargeLabel.gameObject.SetActive(planted&&!IsOpen);chargeLabel.text="BOMBA\n"+FormatCountdown(fuseSeconds-age);}
             if(explosionVisual!=null)
             {
                 int frame=0;float time=age-fuseSeconds;

@@ -37,6 +37,7 @@ namespace EscapeUNIFRANZ.Core
         }
         public void RestoreLives()
         {
+            if(Lives==0)ResetFinalEscapeAfterDefeat();
             lives = MaximumLives;
             livesInitialized = true;
             LivesChanged?.Invoke();
@@ -146,6 +147,8 @@ namespace EscapeUNIFRANZ.Core
             {
                 return false;
             }
+
+            if(checkpointZoneId==zoneId&&checkpointSpawnId.StartsWith("checkpoint_stairs_")&&spawnId=="from_elevator")return false;
 
             if (checkpointZoneId == zoneId && checkpointSpawnId == spawnId)
             {

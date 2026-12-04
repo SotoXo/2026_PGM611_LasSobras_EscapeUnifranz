@@ -34,10 +34,27 @@ namespace EscapeUNIFRANZ.Tests.EditMode
                 var sr=obj.AddComponent<SpriteRenderer>();var unit=obj.AddComponent<MiniAutoController>();
                 typeof(MiniAutoController).GetMethod("Awake",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(unit,null);
                 var tick=typeof(MiniAutoController).GetMethod("UpdateBeamMemory",BindingFlags.Instance|BindingFlags.NonPublic);
-                tick.Invoke(unit,new object[]{true,10f});Assert.That(sr.forceRenderingOff,Is.False);
-                tick.Invoke(unit,new object[]{false,11.49f});Assert.That(sr.forceRenderingOff,Is.False);
-                tick.Invoke(unit,new object[]{true,11.49f});tick.Invoke(unit,new object[]{false,12f});Assert.That(sr.forceRenderingOff,Is.False);
-                tick.Invoke(unit,new object[]{false,12.99f});Assert.That(sr.forceRenderingOff,Is.True);Assert.That(unit.enabled,Is.True);
+                Assert.That(sr.color.a,Is.EqualTo(MiniAutoController.DarkBodyOpacity));
+                tick.Invoke(unit,new object[]{true,10f});Assert.That(sr.color.a,Is.EqualTo(1f));
+                tick.Invoke(unit,new object[]{false,11.49f});Assert.That(sr.color.a,Is.EqualTo(1f));
+                tick.Invoke(unit,new object[]{true,11.49f});tick.Invoke(unit,new object[]{false,12f});Assert.That(sr.color.a,Is.EqualTo(1f));
+                tick.Invoke(unit,new object[]{false,12.99f});Assert.That(sr.forceRenderingOff,Is.False);Assert.That(sr.color.a,Is.EqualTo(MiniAutoController.DarkBodyOpacity));Assert.That(unit.enabled,Is.True);
+            }
+            finally{Object.DestroyImmediate(obj);}
+        }
+        [Test] public void DimBodyPreservesTintOriginalAlphaAndExternalStairHiding()
+        {
+            var obj=new GameObject("DimCartTint");
+            try
+            {
+                var sr=obj.AddComponent<SpriteRenderer>();sr.color=new Color(.8f,.6f,.4f,.75f);
+                var unit=obj.AddComponent<MiniAutoController>();
+                typeof(MiniAutoController).GetMethod("Awake",BindingFlags.Instance|BindingFlags.NonPublic).Invoke(unit,null);
+                var tick=typeof(MiniAutoController).GetMethod("UpdateBeamMemory",BindingFlags.Instance|BindingFlags.NonPublic);
+                tick.Invoke(unit,new object[]{false,0f});Assert.That(sr.color.a,Is.EqualTo(.75f*MiniAutoController.DarkBodyOpacity).Within(.001f));
+                Assert.That(sr.color.r,Is.EqualTo(.8f));sr.forceRenderingOff=true;
+                tick.Invoke(unit,new object[]{true,1f});Assert.That(sr.color.a,Is.EqualTo(.75f));Assert.That(sr.forceRenderingOff,Is.True,"Flashlight must not reveal a floor hidden by the stair transition.");
+                tick.Invoke(unit,new object[]{false,3f});Assert.That(sr.color.a,Is.EqualTo(.75f*MiniAutoController.DarkBodyOpacity).Within(.001f));
             }
             finally{Object.DestroyImmediate(obj);}
         }

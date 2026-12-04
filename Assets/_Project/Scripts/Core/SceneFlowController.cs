@@ -164,6 +164,7 @@ namespace EscapeUNIFRANZ.Core
             }
             else
             {
+                foreach(var stairs in zoneContext.GetComponentsInChildren<UStairway>(true))stairs.ResetToMap();
                 playerBody.position = spawnPoint.Position;
                 playerBody.linearVelocity = Vector2.zero;
                 playerMovement.SetCover(null);
@@ -289,7 +290,7 @@ namespace EscapeUNIFRANZ.Core
             playerMovement.SetZoneSurface(zoneId);
             session.State.SetLocation(zoneId, spawnPoint.SpawnId);
             string resolvedCheckpoint=zoneContext.ResolveCheckpointSpawnId(session.State);
-            string checkpointId = string.IsNullOrWhiteSpace(resolvedCheckpoint)
+            string checkpointId = arrivalStairs!=null&&arrivalStairs.exitCheckpoint!=null ? arrivalStairs.exitCheckpoint.SpawnId : string.IsNullOrWhiteSpace(resolvedCheckpoint)
                 ? spawnId
                 : resolvedCheckpoint;
             if (!session.IsPractice) session.State.SetCheckpoint(zoneId, checkpointId);

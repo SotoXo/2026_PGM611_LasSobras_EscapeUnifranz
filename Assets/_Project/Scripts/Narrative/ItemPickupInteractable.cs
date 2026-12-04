@@ -8,6 +8,7 @@ namespace EscapeUNIFRANZ.Narrative
         public string pickupId, itemId;
         public ItemData item;
         public string ItemId => item!=null ? item.id : itemId;
+        public override bool CanInteract=>base.CanInteract&&(ItemId!=EscapeUNIFRANZ.Core.GameState.ThirdFloorKey||BoundSession?.State.CampaignFactoryOff==true);
         public override string Prompt => "[E] Recoger "+Label(ItemId);
         public string ScanStateText => "[RECOLECTABLE]";
         public void Initialize(ZoneRuntimeContext context)

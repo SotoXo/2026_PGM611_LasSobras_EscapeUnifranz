@@ -1,0 +1,12 @@
+SALIDA CON E Y CINEMÁTICA FINAL — 4 de diciembre de 2026
+
+La expendedora de planta baja queda a 0,04 unidades del muro derecho, usando el contorno visible del sprite para medir la separación. Se eliminó su rótulo flotante, conservando la interacción y el stock de tres latas.
+La zona de salida se acercó a la puerta acristalada del vestíbulo, en las tres escenas lógicas de planta baja. Tras activar la alarma, entrar en esa zona muestra [E] Salir de la universidad. Caminar hasta allí ya no termina automáticamente la partida.
+Al pulsar E, el personaje deja de recibir órdenes, el contador se detiene y se reproduce completa la animación existente de Final_universidad: 64 fotogramas, 8,73 segundos, duración original, aspecto 4:3 y filtrado de píxeles.
+Solo al terminar la animación se marca GameCompleted y se presenta la pantalla de victoria con su música. El último fotograma permanece visible hasta que la pantalla lo sustituye. La alarma y los enemigos no continúan atacando durante la cinemática.
+La salida reservada se guarda; si la partida se carga en ese punto, se vuelve a reproducir la cinemática antes de mostrar la victoria.
+
+VALIDACIÓN
+Unity 6000.3.16f1; 459 pruebas: 458 correctas y 1 fallo previo.
+Pasan las pruebas de salida con E, detección por el sensor real de interacción, parada del contador, reproducción completa sin victoria anticipada, persistencia y posición/acceso de la expendedora sin rótulo.
+El único fallo general es el previo de sincronización entre el PNG y la escena del piso 4. No se reconstruyeron ejecutables ni se creó un commit.

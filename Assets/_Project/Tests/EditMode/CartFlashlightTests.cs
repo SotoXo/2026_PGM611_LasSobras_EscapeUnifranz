@@ -104,7 +104,8 @@ namespace EscapeUNIFRANZ.Tests.EditMode
                     Physics2D.SyncTransforms();
                     typeof(MiniAutoController).GetMethod("UpdateFlashlightVisibility",
                         BindingFlags.NonPublic | BindingFlags.Static).Invoke(null, new object[] { vision });
-                    Assert.That(sprite.forceRenderingOff, Is.EqualTo(!visible));
+                    Assert.That(sprite.forceRenderingOff, Is.False);
+                    Assert.That(sprite.color.a, Is.EqualTo(visible?1f:MiniAutoController.DarkBodyOpacity).Within(.001f));
                     Assert.That(particleRenderer.forceRenderingOff, Is.EqualTo(!visible));
                     Assert.That(glow.enabled, Is.EqualTo(visible));
                     Assert.That(shadow.enabled, Is.EqualTo(visible));
@@ -148,11 +149,11 @@ namespace EscapeUNIFRANZ.Tests.EditMode
         }
 
         [Test]
-        public void EntranceHasNoCartAndPowerSequenceStillUnlocksCctvAndReader()
+        public void EntranceHasNoCartBeforeFinalAlarmAndPowerStillUnlocksCctvAndReader()
         {
             using var inspection = SceneInspection.Open("Assets/_Project/Scenes/Zones/Z00_Entrada.unity");
             var roots = inspection.Scene.GetRootGameObjects();
-            Assert.That(roots.SelectMany(root => root.GetComponentsInChildren<MiniAutoController>(true)), Is.Empty);
+            Assert.That(roots.SelectMany(root => root.GetComponentsInChildren<MiniAutoController>()), Is.Empty);
             Assert.That(roots.SelectMany(root => root.GetComponentsInChildren<EnvironmentalControlInteractable>(true)),
                 Is.Empty);
             Physics2D.SyncTransforms();
@@ -210,7 +211,7 @@ namespace EscapeUNIFRANZ.Tests.EditMode
             using var inspection = SceneInspection.Open($"Assets/_Project/Scenes/Zones/{zone}.unity");
             var carts = inspection.Scene.GetRootGameObjects()
                 .SelectMany(root => root.GetComponentsInChildren<MiniAutoController>(true)).ToArray();
-            Assert.That(carts.Length, Is.EqualTo(count));
+            Assert.That(carts.Count(cart => cart.GetComponentInParent<AlarmReinforcements>() == null), Is.EqualTo(count), "Original patrol and factory population before the alarm");
             foreach (var cart in carts)
             {
                 Assert.That(cart.GetComponent<PatrolMover2D>(), Is.Not.Null);

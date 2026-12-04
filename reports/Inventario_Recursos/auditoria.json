@@ -1,0 +1,4358 @@
+{
+  "roots": [
+    "Assets/_Project/Scenes/UI/MainMenu.unity",
+    "Assets/_Project/Scenes/Bootstrap/Bootstrap.unity",
+    "Assets/_Project/Scenes/Zones/Z00_Entrada.unity",
+    "Assets/_Project/Scenes/Zones/Z01_Hall.unity",
+    "Assets/_Project/Scenes/Zones/Z02_ARCA.unity",
+    "Assets/_Project/Scenes/Zones/Z07_Aula2.unity",
+    "Assets/_Project/Scenes/Zones/Z00_Practica.unity",
+    "Assets/_Project/Scenes/Zones/Z08_Piso3Aulas.unity",
+    "Assets/_Project/Scenes/Zones/Z09_Piso4Aulas.unity",
+    "Assets/_Project/Scenes/Zones/Z10_Piso5Aulas.unity"
+  ],
+  "items": [
+    {
+      "id": "battery",
+      "name": "\"Bater\\xEDa port\\xE1til\"",
+      "category": "2",
+      "path": "Assets/_Project/Data/Narrative/Items/battery.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: 21300000, guid: 4921275db65d428439cb8a304405a087, type: 3}",
+      "world_reference": false
+    },
+    {
+      "id": "bomb_button",
+      "name": "\"Bot\\xF3n de activaci\\xF3n\"",
+      "category": "2",
+      "path": "Assets/_Project/Data/Narrative/Items/bomb_button.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: 21300000, guid: c56b3f8c675ab4d4d9b00def15d83412, type: 3}",
+      "world_reference": true
+    },
+    {
+      "id": "coffee",
+      "name": "\"Caf\\xE9\"",
+      "category": "2",
+      "path": "Assets/_Project/Data/Narrative/Items/coffee.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: 21300000, guid: 74e96b56ab7ab7140be26323d596e9b2, type: 2}",
+      "world_reference": true
+    },
+    {
+      "id": "crafted_bomb",
+      "name": "Bomba",
+      "category": "2",
+      "path": "Assets/_Project/Data/Narrative/Items/crafted_bomb.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: 21300000, guid: 9ff78449d5b9ecd4f9cadafb844b2eb3, type: 3}",
+      "world_reference": false
+    },
+    {
+      "id": "crafted_mine",
+      "name": "Mina",
+      "category": "2",
+      "path": "Assets/_Project/Art/Shared/Generated/Misiones/crafted_mine.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: 21300000, guid: 0374d347778060048931556e66ce0048, type: 2}",
+      "world_reference": false
+    },
+    {
+      "id": "electronics_box",
+      "name": "\"Kit de electr\\xF3nica\"",
+      "category": "2",
+      "path": "Assets/_Project/Art/Shared/Generated/Misiones/electronics_box.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: 21300000, guid: 3e57497535b6e2749b8463d5207860fd, type: 2}",
+      "world_reference": true
+    },
+    {
+      "id": "elevator_access_card",
+      "name": "Tarjeta del ascensor",
+      "category": "0",
+      "path": "Assets/_Project/Data/Narrative/Items/elevator_access_card.asset",
+      "registered": false,
+      "build": false,
+      "icon": "{fileID: 4454055884534383038, guid: 9be2e6a07bd77fc4d98e71fdd5adbfc6, type: 3}",
+      "world_reference": false
+    },
+    {
+      "id": "elevator_circuit_piece",
+      "name": "Pieza del circuito",
+      "category": "0",
+      "path": "Assets/_Project/Data/Narrative/Items/elevator_circuit_piece.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: 21300000, guid: 87868756568df9d408ba0a96736e7c68, type: 3}",
+      "world_reference": true
+    },
+    {
+      "id": "elevator_control_module",
+      "name": "\"M\\xF3dulo del ascensor\"",
+      "category": "0",
+      "path": "Assets/_Project/Data/Narrative/Items/elevator_control_module.asset",
+      "registered": false,
+      "build": false,
+      "icon": "{fileID: -9013739063186652919, guid: ad227ba475aa0c04bae5c1f48b9c93c1, type: 3}",
+      "world_reference": false
+    },
+    {
+      "id": "elevator_core_clearance",
+      "name": "\"Autorizaci\\xF3n del n\\xFAcleo\"",
+      "category": "0",
+      "path": "Assets/_Project/Data/Narrative/Items/elevator_core_clearance.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: -6621936524910564476, guid: 9a49bdaa76d53ac4188fc3dd965d225a, type: 3}",
+      "world_reference": true
+    },
+    {
+      "id": "elevator_power_fuse",
+      "name": "Fusible del ascensor",
+      "category": "0",
+      "path": "Assets/_Project/Data/Narrative/Items/elevator_power_fuse.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: -688748585863833810, guid: 7c2cfbf0ffea51848911c842081b5049, type: 3}",
+      "world_reference": true
+    },
+    {
+      "id": "elevator_repair_kit",
+      "name": "\"Kit de electr\\xF3nica del ascensor\"",
+      "category": "0",
+      "path": "Assets/_Project/Data/Narrative/Items/elevator_repair_kit.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: 21300000, guid: 3e57497535b6e2749b8463d5207860fd, type: 2}",
+      "world_reference": true
+    },
+    {
+      "id": "empty_can",
+      "name": "\"Lata vac\\xEDa\"",
+      "category": "2",
+      "path": "Assets/_Project/Data/Narrative/Items/empty_can.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: 21300000, guid: 8e9f7728994ab4448a91817d10d701e3, type: 3}",
+      "world_reference": false
+    },
+    {
+      "id": "flashlight",
+      "name": "Linterna",
+      "category": "1",
+      "path": "Assets/_Project/Data/Narrative/Items/flashlight.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: -3509768373723393573, guid: cda9dd79c8465564185dba027a095755, type: 3}",
+      "world_reference": true
+    },
+    {
+      "id": "fuse",
+      "name": "Fusible de respaldo",
+      "category": "2",
+      "path": "Assets/_Project/Data/Narrative/Items/fuse.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: -8131423462172128821, guid: 1eb3204f997c9404ab37e29dba8b8777, type: 3}",
+      "world_reference": false
+    },
+    {
+      "id": "key",
+      "name": "Carnet de acceso",
+      "category": "0",
+      "path": "Assets/_Project/Data/Narrative/Items/key.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: 21300000, guid: bb312944021ada44d9a24c87c73da5cc, type: 3}",
+      "world_reference": true
+    },
+    {
+      "id": "lab_card",
+      "name": "Tarjeta de laboratorio",
+      "category": "0",
+      "path": "Assets/_Project/Data/Narrative/Items/lab_card.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: 0}",
+      "world_reference": false
+    },
+    {
+      "id": "maintenance_card",
+      "name": "Tarjeta de mantenimiento",
+      "category": "0",
+      "path": "Assets/_Project/Data/Narrative/Items/maintenance_card.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: 0}",
+      "world_reference": false
+    },
+    {
+      "id": "network_module",
+      "name": "\"M\\xF3dulo de red\"",
+      "category": "2",
+      "path": "Assets/_Project/Data/Narrative/Items/network_module.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: 0}",
+      "world_reference": false
+    },
+    {
+      "id": "soda",
+      "name": "Lata de refresco",
+      "category": "2",
+      "path": "Assets/_Project/Data/Narrative/Items/soda.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: 21300000, guid: a0fa858e7cd6a5945ae45587a9048758, type: 3}",
+      "world_reference": true
+    },
+    {
+      "id": "workshop_security_card",
+      "name": "Tarjeta de seguridad del taller",
+      "category": "0",
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/Puerta_metalica/Integracion/workshop_security_card.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: 21300000, guid: 70db463d6a80a834d8f531776178f2ea, type: 2}",
+      "world_reference": true
+    },
+    {
+      "id": "workshop_usb",
+      "name": "Memoria USB",
+      "category": "0",
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/Puerta_metalica/Integracion/workshop_usb.asset",
+      "registered": true,
+      "build": true,
+      "icon": "{fileID: 21300000, guid: a76129a803680af47927593765fdcd17, type: 2}",
+      "world_reference": true
+    }
+  ],
+  "images": [
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/abajo/abajo.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/abajo/cerrar_pinzas/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/abajo/cerrar_pinzas/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/abajo/correr/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/abajo/correr/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/abajo/golpe_piso/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/abajo/golpe_piso/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/abajo/sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/abajo.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/arriba/arriba.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/arriba/cerrar_pinzas/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/arriba/cerrar_pinzas/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/arriba/correr/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/arriba/correr/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/arriba/golpe_piso/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/arriba/golpe_piso/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/arriba/sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/arriba.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/cerrar_pinzas_3x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/correr_3x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/derecha/cerrar_pinzas/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/derecha/cerrar_pinzas/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/derecha/correr/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/derecha/correr/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/derecha/derecha.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/derecha/golpe_piso/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/derecha/golpe_piso/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/derecha/sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/derecha.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/golpe_piso_3x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/izquierda/cerrar_pinzas/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/izquierda/cerrar_pinzas/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/izquierda/correr/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/izquierda/correr/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/izquierda/golpe_piso/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/izquierda/golpe_piso/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/izquierda/izquierda.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/izquierda/sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/izquierda.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Acciones/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/abajo/abajo.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/abajo/ataques.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/abajo/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/abajo.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/arriba/arriba.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/arriba/ataques.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/arriba/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/arriba.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/ataques_frente_4x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/derecha/ataques.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/derecha/derecha.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/derecha/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/derecha.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/direcciones_3x.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/izquierda/ataques.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/izquierda/izquierda.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/izquierda/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/izquierda.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Base_Plateado/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Carrera_Frente_Espalda/adelante/correr.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Carrera_Frente_Espalda/adelante/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Carrera_Frente_Espalda/adelante/vista_previa_3x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Carrera_Frente_Espalda/atras/correr.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Carrera_Frente_Espalda/atras/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Cangrejo/Carrera_Frente_Espalda/atras/vista_previa_3x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/Legacy/Shadow/sombra_spritesheet_12x1.png",
+      "used": false,
+      "legacy_only": true,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/abajo_desgaste_0.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/abajo_desgaste_1.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/abajo_desgaste_2.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/abajo_desgaste_3.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/abajo_destruido.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/abajo_reposo.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/alerta_abajo.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/alerta_abajo_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/alerta_arriba.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/alerta_arriba_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/alerta_derecha.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/alerta_derecha_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/alerta_izquierda.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/alerta_izquierda_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/arriba_desgaste_0.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/arriba_desgaste_1.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/arriba_desgaste_2.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/arriba_desgaste_3.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/arriba_destruido.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/arriba_reposo.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/auto_robot_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/danado_abajo.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/danado_abajo_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/danado_arriba.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/danado_arriba_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/danado_derecha.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/danado_derecha_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/danado_izquierda.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/danado_izquierda_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/derecha_desgaste_0.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/derecha_desgaste_1.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/derecha_desgaste_2.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/derecha_desgaste_3.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/derecha_destruido.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/derecha_reposo.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/desgaste_abajo.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/desgaste_abajo_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/desgaste_abajo_vista_previa_3x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/desgaste_arriba.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/desgaste_arriba_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/desgaste_derecha.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/desgaste_derecha_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/desgaste_izquierda.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/desgaste_izquierda_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/explotar_abajo_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/explotar_abajo_vista_previa_3x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/explotar_arriba_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/explotar_derecha_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/explotar_izquierda_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/izquierda_desgaste_0.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/izquierda_desgaste_1.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/izquierda_desgaste_2.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/izquierda_desgaste_3.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/izquierda_destruido.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/izquierda_reposo.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/mover_abajo.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/mover_abajo_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/mover_arriba.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/mover_arriba_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/mover_derecha.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/mover_derecha_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/mover_izquierda.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/mover_izquierda_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/movimiento_4_direcciones.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/movimiento_4_direcciones_3x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/Auto_robot_amarillo/movimiento_vista_previa_3x.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/garra_impacto.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/garra_movimiento.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/garra_vertical.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/rampa_impacto.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/rampa_movimiento.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/rampa_vertical.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/sierra_impacto.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/sierra_movimiento.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Enemies/MiniAutos/sierra_vertical.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/NPCs/Rescate/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/NPCs/Rescate/persona_32_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/NPCs/Rescate/persona_atada.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/NPCs/Rescate/persona_hablando.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/NPCs/Rescate/quitando_cuerda.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/NPCs/Rescate/sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/NPCs/Rescate/vista_previa.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/NPCs/Zorro/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/NPCs/Zorro/bolsa_dejada.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/NPCs/Zorro/bolsa_final.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/NPCs/Zorro/con_una_bolsa.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/NPCs/Zorro/sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/NPCs/Zorro/vista_previa.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/abajo_00.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/abajo_01.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/abajo_02.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/abajo_caminar.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/abajo_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/arriba_00.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/arriba_01.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/arriba_02.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/arriba_caminar.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/arriba_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/derecha_00.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/derecha_01.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/derecha_02.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/derecha_caminar.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/derecha_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/izquierda_00.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/izquierda_01.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/izquierda_02.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/izquierda_caminar.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/izquierda_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/personaje_linterna_4_direcciones.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/vista_previa_6x.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Characters/Player/Con_Linterna/vista_previa_animada_6x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Abandono/Aviso.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Abandono/Cables.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Abandono/Cristal.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Abandono/Equipo.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Abandono/Grieta.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Abandono/Mueble.png",
+      "used": false,
+      "legacy_only": true,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Abandono/Muro.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Abandono/Papeles.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Abandono/Robot.png",
+      "used": false,
+      "legacy_only": true,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Abandono/Rocas.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Abandono/Suciedad.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Access/flecha_minimapa.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Access/placa_acceso.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Access/puerta_corrediza.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Decals/alfombra_logo_piso.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Decals/grietas.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Decals/huellas_sangre.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Decals/papeles.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Decoration/grieta_a.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Decoration/grieta_b.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Decoration/grieta_c.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Decoration/mancha_humedad.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Decoration/mancha_sangre_a.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Decoration/mancha_sangre_b.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Decoration/papeles_a.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Decoration/papeles_b.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Decoration/senal_deteriorada_a.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Decoration/senal_deteriorada_b.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Decoration/telarana_a.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Decoration/telarana_b.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Basureros/Con_Latas/basurero_0_latas.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Basureros/Con_Latas/basurero_1_latas.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Basureros/Con_Latas/basurero_2_latas.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Basureros/Con_Latas/basurero_3_latas.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Basureros/Con_Latas/basurero_4_latas.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Basureros/Con_Latas/basurero_5_latas.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Basureros/Con_Latas/basurero_6_latas.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Basureros/Con_Latas/descontar_latas.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Basureros/Con_Latas/lleno_vista_6x.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Basureros/Con_Latas/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Basureros/Con_Latas/vista_previa_4x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/bench.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/chair.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/conf_table.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/dental_chair.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/desk_admision.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/desk_mac.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/desk_pc.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Expendedoras/bebidas_compra_00_64.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Expendedoras/bebidas_compra_01_64.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Expendedoras/bebidas_compra_02_64.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Expendedoras/bebidas_compra_03_64.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Expendedoras/bebidas_compra_04_64.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Expendedoras/bebidas_compra_05_64.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Expendedoras/bebidas_compra_hoja_192x128.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Expendedoras/bebidas_compra_tira_384x64.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Expendedoras/compra_refresco_fotogramas.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Expendedoras/compra_refresco_vista.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Expendedoras/expendedora_bebidas_reposo_64.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Expendedoras/expendedora_frituras_64.png",
+      "used": false,
+      "legacy_only": true,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Props/Expendedoras/expendedoras_diseno.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/camaras/buscar_6x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/camaras/camara_derecha.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/camaras/camara_izquierda.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/camaras/derecha_buscar.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/camaras/derecha_detectar.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/camaras/derecha_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/camaras/detectar_6x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/camaras/izquierda_buscar.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/camaras/izquierda_detectar.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/camaras/izquierda_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/superior_buscar.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/superior_buscar_6x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/superior_centro.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/superior_detectar.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/superior_mira_derecha.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/superior_mira_izquierda.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Seguridad/Camaras/superior_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Tiles/pared_blanca.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Tiles/pared_gris.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Tiles/pared_naranja.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Tiles/pared_tapa.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Tiles/pared_vertical.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Tiles/suelo_alfombra_1.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Tiles/suelo_alfombra_2.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Tiles/suelo_beige_1.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Tiles/suelo_beige_2.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Environment/Tiles/suelo_blanco_1.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Baterias/Actual/bateria_AA.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Baterias/Actual/pila_AA_diagonal_derecha.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Baterias/Actual/pila_vista_8x.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Baterias/Actual/vista_previa_8x.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Baterias/Anterior/bateria.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Botiquin/botiquin.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Botiquin/botiquin_abierto.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Botiquin/botiquin_cerrado.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Botiquin/botiquin_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Botiquin/botiquin_vacio.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Botiquin/botiquin_vacio_4x.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Botiquin/botiquin_vista_previa_4x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Boton_electronico/boton_electronico.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Boton_electronico/boton_vista_previa_8x.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Cafetera/cafetera.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Cafetera/cafetera_cafe_listo.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Cafetera/cafetera_reposo.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Cafetera/cafetera_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Cafetera/cafetera_vista_previa_4x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Cafetera/taza_cafe.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Carnet_Acceso/carnet_simple.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Carnet_Acceso/carnet_vista_8x.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Computadoras/PC_Virus/monitor/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Computadoras/PC_Virus/monitor/monitor_normal.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Computadoras/PC_Virus/monitor/ojo_abierto.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Computadoras/PC_Virus/monitor/ojo_cerrado.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Computadoras/PC_Virus/monitor/sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Computadoras/PC_Virus/monitor/vista_previa_12x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Electronica/Caja/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Electronica/Caja/caja_electronica.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Electronica/Caja/sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Electronica/Caja/vista_previa.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Latas/Efectos/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Latas/Efectos/derrame_final.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Latas/Efectos/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Latas/Efectos/vista_previa_5x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Latas/lata_naranja.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Latas/lata_vacia.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Linterna/linterna.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Llave_Anterior/llave.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Minas/animacion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Minas/mina_reposo.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Minas/sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Items/Minas/vista_previa.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Items/USB_flash/usb_flash.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Items/USB_flash/usb_flash_vista_previa_8x.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Compartido/Animaciones/elevador_nivel4/abierto.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Compartido/Animaciones/elevador_nivel4/apertura.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Compartido/Animaciones/elevador_nivel4/cerrado.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Compartido/Animaciones/elevador_nivel4/sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Compartido/Animaciones/elevador_nivel4/vista_previa_4x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Compartido/Animaciones/elevador_planta_baja/abierto.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Compartido/Animaciones/elevador_planta_baja/apertura.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Compartido/Animaciones/elevador_planta_baja/cerrado.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Compartido/Animaciones/elevador_planta_baja/sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Compartido/Animaciones/elevador_planta_baja/vista_previa_4x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Escalera_U/Generado/01_Escalera_Entrada.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Escalera_U/Generado/02_Descanso.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Escalera_U/Generado/03_Escalera_Salida.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Escalera_U/Generado/Logica/Central_Escalera.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Escalera_U/Generado/Logica/Escalera1.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Escalera_U/Generado/Logica/Escalera2.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Escalera_U/Generado/Logica/Intermedio.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel2_piso1_cocina_simulacion/Layers/Colisiones.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel2_piso1_cocina_simulacion/Layers/Decals.png",
+      "used": false,
+      "legacy_only": true,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel2_piso1_cocina_simulacion/Layers/Items_guia.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel2_piso1_cocina_simulacion/Layers/Luz_Oscuridad.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel2_piso1_cocina_simulacion/Layers/Objetos.png",
+      "used": false,
+      "legacy_only": true,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel2_piso1_cocina_simulacion/Layers/Paredes.png",
+      "used": false,
+      "legacy_only": true,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel2_piso1_cocina_simulacion/Layers/Personajes.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel2_piso1_cocina_simulacion/Layers/Suelo.png",
+      "used": false,
+      "legacy_only": true,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel2_piso1_cocina_simulacion/Layers/Triggers.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel3_tecnologia/Layers/Colisiones.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel3_tecnologia/Layers/Decals.png",
+      "used": false,
+      "legacy_only": true,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel3_tecnologia/Layers/Items_guia.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel3_tecnologia/Layers/Luz_Oscuridad.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel3_tecnologia/Layers/Objetos.png",
+      "used": false,
+      "legacy_only": true,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel3_tecnologia/Layers/Paredes.png",
+      "used": false,
+      "legacy_only": true,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel3_tecnologia/Layers/Personajes.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel3_tecnologia/Layers/Suelo.png",
+      "used": false,
+      "legacy_only": true,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Extras/LegacyCampaign/nivel3_tecnologia/Layers/Triggers.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Layers/Colisiones.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Layers/Decals.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Layers/Items_guia.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Layers/Luz_Oscuridad.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Layers/Objetos.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Layers/Paredes.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Layers/Personajes.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Layers/Suelo.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Layers/Triggers.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Mapa/MapaCompleto.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Mapa/muros.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Mapa/objetos.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Mapa/piso.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Torniquete/bloqueado.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Torniquete/bloqueado_8x.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Torniquete/desactivar.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Torniquete/paso_libre.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Torniquete/paso_libre_8x.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Torniquete/sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_1_PlantaBaja/Torniquete/vista_previa_8x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_2_Aulas/Layers/Colisiones.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_2_Aulas/Layers/Decals.png",
+      "used": false,
+      "legacy_only": true,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_2_Aulas/Layers/Items_guia.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_2_Aulas/Layers/Luz_Oscuridad.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_2_Aulas/Layers/Objetos.png",
+      "used": false,
+      "legacy_only": true,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_2_Aulas/Layers/Paredes.png",
+      "used": false,
+      "legacy_only": true,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_2_Aulas/Layers/Personajes.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_2_Aulas/Layers/Suelo.png",
+      "used": false,
+      "legacy_only": true,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_2_Aulas/Layers/Triggers.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_2_Aulas/Mapa/MapaCompleto.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_2_Aulas/Mapa/muros.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_2_Aulas/Mapa/objetos.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_2_Aulas/Mapa/piso.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_2_Aulas/Referencias/MapaCompleto_Anterior.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Hacker_muro_y_ojo_animados/mapa_corregido_usuario.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Hacker_muro_y_ojo_animados/mapa_muro_roto.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Hacker_muro_y_ojo_animados/muro_explosion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Hacker_muro_y_ojo_animados/muro_explosion_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Hacker_muro_y_ojo_animados/muro_explosion_vista_2x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Hacker_muro_y_ojo_animados/muro_roto.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Hacker_muro_y_ojo_animados/muros_despues.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Hacker_muro_y_ojo_animados/pantallas_admiracion.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Hacker_muro_y_ojo_animados/pantallas_ojo_enojado.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Hacker_muro_y_ojo_animados/pantallas_ojo_rojo.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Hacker_muro_y_ojo_animados/pantallas_ojo_rojo.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Hacker_muro_y_ojo_animados/pantallas_ojo_rojo_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Hacker_muro_y_ojo_animados/pantallas_ojo_vista_2x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/decoracion.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Grietas_Suelo/efecto_transparente.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Grietas_Suelo/estado_00.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Grietas_Suelo/estado_07.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Grietas_Suelo/estado_15.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Grietas_Suelo/estado_23.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Grietas_Suelo/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Grietas_Suelo/vista_estado_00.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Grietas_Suelo/vista_estado_07.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Grietas_Suelo/vista_estado_15.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Grietas_Suelo/vista_estado_23.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Grietas_Suelo/vista_previa.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Grietas_Suelo/vista_previa_2x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/mapa_completo.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/MapaCompleto.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/muros.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/muros_rotos.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/objetos.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/piso.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Servidores_animados/dos_servidores_inicial.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Servidores_animados/dos_servidores_rojo.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Servidores_animados/dos_servidores_spritesheet.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Servidores_animados/dos_servidores_vista_4x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Servidores_animados/objetos_sin_servidores.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Servidores_animados/servidor_derecho_inicial.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Servidores_animados/servidor_derecho_rojo.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Servidores_animados/servidor_derecho_spritesheet.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Servidores_animados/servidor_derecho_vista_4x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Servidores_animados/servidor_izquierdo_inicial.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Servidores_animados/servidor_izquierdo_rojo.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Servidores_animados/servidor_izquierdo_spritesheet.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_3_Aulas/Mapa/Servidores_animados/servidor_izquierdo_vista_4x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Mapa/decoracion.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Mapa/MapaCompleto.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Mapa/muros.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Mapa/objetos.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Mapa/objetos_sin_maquinas.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Mapa/piso.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/mapa_completo.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/maquina_abierta.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/maquina_cerrada.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/montaje_robotico.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/montaje_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/montaje_vista_previa_4x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/muros.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/objetos.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/objetos_sin_maquinas.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/Puerta_metalica/entrada_vista_previa_4x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/Puerta_metalica/mapa_puerta_abierta.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/Puerta_metalica/mapa_puerta_cerrada.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/Puerta_metalica/puerta_abierta.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/Puerta_metalica/puerta_cerrada.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/Puerta_metalica/puerta_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/Puerta_metalica/puerta_taller.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/Puerta_metalica/puerta_vista_previa_8x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/suelo.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/taller_animado_2x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/taller_detalle.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/taller_vista_previa_3x.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Explosion/bomba.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Explosion/bomba_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Explosion/bomba_vista_previa_8x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Explosion/chatarra_colocada_vista_previa_6x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Explosion/chatarra_con_bomba.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Explosion/chatarra_destruida.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Explosion/chatarra_explosion.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Explosion/chatarra_explosion_sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Explosion/chatarra_original_32x28.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Explosion/chatarra_vista_previa_6x.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Explosion/explosion_efecto.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Explosion/explosion_efecto_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Explosion/explosion_vista_previa_6x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Mapa/chatarra_puerta.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Mapa/decoracion.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Mapa/MapaCompleto.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Mapa/muros.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Mapa/objetos.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Mapa/piso.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Puerta_robots_y_chatarra/chatarra_hueco_bomba.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Puerta_robots_y_chatarra/chatarra_vista_previa_6x.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Puerta_robots_y_chatarra/puerta_abierta.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Puerta_robots_y_chatarra/puerta_abrir.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Puerta_robots_y_chatarra/puerta_cerrada.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Puerta_robots_y_chatarra/puerta_chatarra.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Puerta_robots_y_chatarra/puerta_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/Piso_5_Aulas/Puerta_robots_y_chatarra/puerta_vista_previa_6x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/PisoPractica.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Levels/TerminalPractica.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Lighting/luz_parpadeo_spritesheet_4x1.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Puzzles/Circuito/circuito_inicial.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Puzzles/Circuito/circuito_inicial_vista.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Puzzles/Circuito/circuito_resuelto.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/Puzzles/Circuito/panel.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Puzzles/Circuito/pieza_faltante.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/Puzzles/Circuito/piezas.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/DocumentPaper.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Final_universidad/escena_00.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Final_universidad/escena_32.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Final_universidad/escena_63.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Final_universidad/fachada.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Final_universidad/final_spritesheet.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Final_universidad/final_vista_3x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Final_universidad/personaje_herido_spritesheet.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Final_universidad/personaje_herido_vista_6x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/HUD/Vidas/0_vidas.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/HUD/Vidas/5_vidas.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/HUD/Vidas/sprites.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/HUD/Vidas/vista_previa_3x.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/boton_cerrar.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/boton_menu_normal.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/boton_menu_seleccionado.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/boton_normal.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/boton_pulsado.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/casilla_normal.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/casilla_seleccionada.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/categoria_normal.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/categoria_seleccionada.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/icono_liquidos.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/icono_llaves.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/icono_objetos.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/panel_base.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/panel_inventario.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/panel_menu.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/panel_vista_previa.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/pestana_normal.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Inventory/pestana_seleccionada.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/MainMenu/Backgrounds/HallwayCompressed/Hallway_01.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/MainMenu/Backgrounds/HallwayCompressed/Hallway_02.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/MainMenu/Backgrounds/HallwayCompressed/Hallway_03.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/MainMenu/Backgrounds/HallwayCompressed/Hallway_04.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/MainMenu/Backgrounds/HallwayFlicker/MenuHallway_Light_01.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/MainMenu/Backgrounds/HallwayFlicker/MenuHallway_Light_02.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/MainMenu/Backgrounds/HallwayFlicker/MenuHallway_Light_03.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/MainMenu/Backgrounds/HallwayFlicker/MenuHallway_Light_04.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/MainMenu/CreditsPlate.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/MainMenu/vista_previa.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Marcos_Terror/botones/boton_hover.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Marcos_Terror/botones/boton_normal.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Marcos_Terror/botones/boton_presionado.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Marcos_Terror/botones/sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Marcos_Terror/carga/barra.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Marcos_Terror/carga/barra_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Marcos_Terror/carga/pantalla_carga.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Marcos_Terror/carga/pantalla_carga_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Marcos_Terror/carga/ruedita.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Marcos_Terror/carga/ruedita_sprites.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Marcos_Terror/paneles/panel_inicio.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Marcos_Terror/paneles/panel_intro.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Objetivos/Marcos/marco_blanco_negro.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Objetivos/Marcos/marco_transparente.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Pause/Controles.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/Botones/botones_estados.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/Botones/creditos_normal.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/Botones/creditos_presionado.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/Botones/creditos_resaltado.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/Botones/reintentar_normal.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/Botones/reintentar_presionado.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/Botones/reintentar_resaltado.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/Botones/salir_menu_normal.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/Botones/salir_menu_presionado.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/Botones/salir_menu_resaltado.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/Botones/volver_menu_normal.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/Botones/volver_menu_presionado.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/Botones/volver_menu_resaltado.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/perdiste.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/perdiste.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/perdiste_capa_0.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/perdiste_capa_1.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/perdiste_capa_2.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/perdiste_capa_3.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/perdiste_capa_4.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/perdiste_capa_5.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/perdiste_sin_texto.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/victoria.gif",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/victoria.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/victoria_capa_0.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/victoria_capa_1.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/victoria_capa_2.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/victoria_capa_3.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/victoria_capa_4.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/victoria_capa_5.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota/victoria_sin_texto.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/PixelUI/btn_disabled.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/PixelUI/btn_hover.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/PixelUI/btn_normal.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/PixelUI/btn_pressed.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/PixelUI/icon_checkpoint.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/PixelUI/icon_exit.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/PixelUI/icon_objective.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/PixelUI/icon_player.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/PixelUI/icon_point.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/PixelUI/icon_threat.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/PixelUI/minimap_bg_piso0.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/PixelUI/minimap_bg_piso1.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/PixelUI/minimap_bg_piso2.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    },
+    {
+      "path": "Assets/_Project/Art/UI/PixelUI/minimap_frame.png",
+      "used": true,
+      "legacy_only": false,
+      "build": true
+    },
+    {
+      "path": "Assets/_Project/Art/UI/PixelUI/panel_frame.png",
+      "used": false,
+      "legacy_only": false,
+      "build": false
+    }
+  ],
+  "groups": {
+    "Levels": {
+      "total": 2,
+      "used": 2,
+      "legacy_only": 0,
+      "unreferenced": 0
+    },
+    "Lighting": {
+      "total": 1,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 0
+    },
+    "UI": {
+      "total": 1,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 0
+    },
+    "UI/Final_universidad": {
+      "total": 8,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 7
+    },
+    "UI/Inventory": {
+      "total": 18,
+      "used": 18,
+      "legacy_only": 0,
+      "unreferenced": 0
+    },
+    "UI/MainMenu": {
+      "total": 2,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 1
+    },
+    "UI/Pause": {
+      "total": 1,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 0
+    },
+    "UI/PixelUI": {
+      "total": 15,
+      "used": 6,
+      "legacy_only": 0,
+      "unreferenced": 9
+    },
+    "UI/Perdiste_Victoria/Pantallas_victoria_derrota": {
+      "total": 18,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 18
+    },
+    "UI/Perdiste_Victoria/Pantallas_victoria_derrota/Botones": {
+      "total": 13,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 13
+    },
+    "UI/Objetivos/Marcos": {
+      "total": 2,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 2
+    },
+    "UI/Marcos_Terror/botones": {
+      "total": 4,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 4
+    },
+    "UI/Marcos_Terror/carga": {
+      "total": 6,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 6
+    },
+    "UI/Marcos_Terror/paneles": {
+      "total": 2,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 2
+    },
+    "UI/MainMenu/Backgrounds/HallwayCompressed": {
+      "total": 4,
+      "used": 4,
+      "legacy_only": 0,
+      "unreferenced": 0
+    },
+    "UI/MainMenu/Backgrounds/HallwayFlicker": {
+      "total": 4,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 4
+    },
+    "UI/HUD/Vidas": {
+      "total": 4,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 3
+    },
+    "Puzzles/Circuito": {
+      "total": 6,
+      "used": 3,
+      "legacy_only": 0,
+      "unreferenced": 3
+    },
+    "Levels/Piso_5_Aulas/Explosion": {
+      "total": 13,
+      "used": 4,
+      "legacy_only": 0,
+      "unreferenced": 9
+    },
+    "Levels/Piso_5_Aulas/Mapa": {
+      "total": 6,
+      "used": 4,
+      "legacy_only": 0,
+      "unreferenced": 2
+    },
+    "Levels/Piso_5_Aulas/Puerta_robots_y_chatarra": {
+      "total": 8,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 8
+    },
+    "Levels/Piso_4_Aulas/Mapa": {
+      "total": 6,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 5
+    },
+    "Levels/Piso_4_Aulas/Taller_Mecanica_Electronica": {
+      "total": 13,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 12
+    },
+    "Levels/Piso_4_Aulas/Taller_Mecanica_Electronica/Puerta_metalica": {
+      "total": 8,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 7
+    },
+    "Levels/Piso_3_Aulas/Hacker_muro_y_ojo_animados": {
+      "total": 13,
+      "used": 2,
+      "legacy_only": 0,
+      "unreferenced": 11
+    },
+    "Levels/Piso_3_Aulas/Mapa": {
+      "total": 7,
+      "used": 2,
+      "legacy_only": 0,
+      "unreferenced": 5
+    },
+    "Levels/Piso_3_Aulas/Mapa/Grietas_Suelo": {
+      "total": 12,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 12
+    },
+    "Levels/Piso_3_Aulas/Mapa/Servidores_animados": {
+      "total": 13,
+      "used": 2,
+      "legacy_only": 0,
+      "unreferenced": 11
+    },
+    "Levels/Piso_2_Aulas/Layers": {
+      "total": 9,
+      "used": 0,
+      "legacy_only": 4,
+      "unreferenced": 5
+    },
+    "Levels/Piso_2_Aulas/Mapa": {
+      "total": 4,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 3
+    },
+    "Levels/Piso_2_Aulas/Referencias": {
+      "total": 1,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 1
+    },
+    "Levels/Piso_1_PlantaBaja/Layers": {
+      "total": 9,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 9
+    },
+    "Levels/Piso_1_PlantaBaja/Mapa": {
+      "total": 4,
+      "used": 3,
+      "legacy_only": 0,
+      "unreferenced": 1
+    },
+    "Levels/Piso_1_PlantaBaja/Torniquete": {
+      "total": 7,
+      "used": 3,
+      "legacy_only": 0,
+      "unreferenced": 4
+    },
+    "Levels/Extras/LegacyCampaign/nivel3_tecnologia/Layers": {
+      "total": 9,
+      "used": 0,
+      "legacy_only": 4,
+      "unreferenced": 5
+    },
+    "Levels/Extras/LegacyCampaign/nivel2_piso1_cocina_simulacion/Layers": {
+      "total": 9,
+      "used": 0,
+      "legacy_only": 4,
+      "unreferenced": 5
+    },
+    "Levels/Escalera_U/Generado": {
+      "total": 3,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 3
+    },
+    "Levels/Escalera_U/Generado/Logica": {
+      "total": 4,
+      "used": 4,
+      "legacy_only": 0,
+      "unreferenced": 0
+    },
+    "Levels/Compartido/Animaciones/elevador_nivel4": {
+      "total": 5,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 4
+    },
+    "Levels/Compartido/Animaciones/elevador_planta_baja": {
+      "total": 5,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 4
+    },
+    "Items/Botiquin": {
+      "total": 7,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 6
+    },
+    "Items/Boton_electronico": {
+      "total": 2,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 1
+    },
+    "Items/Cafetera": {
+      "total": 6,
+      "used": 2,
+      "legacy_only": 0,
+      "unreferenced": 4
+    },
+    "Items/Carnet_Acceso": {
+      "total": 2,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 1
+    },
+    "Items/Latas": {
+      "total": 2,
+      "used": 2,
+      "legacy_only": 0,
+      "unreferenced": 0
+    },
+    "Items/Linterna": {
+      "total": 1,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 0
+    },
+    "Items/Llave_Anterior": {
+      "total": 1,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 0
+    },
+    "Items/Minas": {
+      "total": 4,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 3
+    },
+    "Items/USB_flash": {
+      "total": 2,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 1
+    },
+    "Items/Latas/Efectos": {
+      "total": 4,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 4
+    },
+    "Items/Electronica/Caja": {
+      "total": 4,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 3
+    },
+    "Items/Computadoras/PC_Virus/monitor": {
+      "total": 6,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 5
+    },
+    "Items/Baterias/Actual": {
+      "total": 4,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 3
+    },
+    "Items/Baterias/Anterior": {
+      "total": 1,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 0
+    },
+    "Environment/Abandono": {
+      "total": 11,
+      "used": 9,
+      "legacy_only": 2,
+      "unreferenced": 0
+    },
+    "Environment/Access": {
+      "total": 3,
+      "used": 2,
+      "legacy_only": 0,
+      "unreferenced": 1
+    },
+    "Environment/Decals": {
+      "total": 4,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 3
+    },
+    "Environment/Decoration": {
+      "total": 12,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 12
+    },
+    "Environment/Props": {
+      "total": 7,
+      "used": 2,
+      "legacy_only": 0,
+      "unreferenced": 5
+    },
+    "Environment/Tiles": {
+      "total": 10,
+      "used": 2,
+      "legacy_only": 0,
+      "unreferenced": 8
+    },
+    "Environment/Seguridad/Camaras": {
+      "total": 7,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 6
+    },
+    "Environment/Seguridad/Camaras/camaras": {
+      "total": 10,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 10
+    },
+    "Environment/Props/Expendedoras": {
+      "total": 13,
+      "used": 7,
+      "legacy_only": 1,
+      "unreferenced": 5
+    },
+    "Environment/Props/Basureros/Con_Latas": {
+      "total": 11,
+      "used": 7,
+      "legacy_only": 0,
+      "unreferenced": 4
+    },
+    "Characters/Player/Con_Linterna": {
+      "total": 23,
+      "used": 12,
+      "legacy_only": 0,
+      "unreferenced": 11
+    },
+    "Characters/NPCs/Rescate": {
+      "total": 7,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 6
+    },
+    "Characters/NPCs/Zorro": {
+      "total": 6,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 5
+    },
+    "Characters/Enemies/MiniAutos": {
+      "total": 9,
+      "used": 9,
+      "legacy_only": 0,
+      "unreferenced": 0
+    },
+    "Characters/Enemies/MiniAutos/Auto_robot_amarillo": {
+      "total": 66,
+      "used": 28,
+      "legacy_only": 0,
+      "unreferenced": 38
+    },
+    "Characters/Enemies/Legacy/Shadow": {
+      "total": 1,
+      "used": 0,
+      "legacy_only": 1,
+      "unreferenced": 0
+    },
+    "Characters/Enemies/Cangrejo/Acciones": {
+      "total": 8,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 8
+    },
+    "Characters/Enemies/Cangrejo/Base_Plateado": {
+      "total": 7,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 6
+    },
+    "Characters/Enemies/Cangrejo/Carrera_Frente_Espalda/adelante": {
+      "total": 3,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 3
+    },
+    "Characters/Enemies/Cangrejo/Carrera_Frente_Espalda/atras": {
+      "total": 3,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 3
+    },
+    "Characters/Enemies/Cangrejo/Base_Plateado/abajo": {
+      "total": 3,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 3
+    },
+    "Characters/Enemies/Cangrejo/Base_Plateado/arriba": {
+      "total": 3,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 3
+    },
+    "Characters/Enemies/Cangrejo/Base_Plateado/derecha": {
+      "total": 3,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 3
+    },
+    "Characters/Enemies/Cangrejo/Base_Plateado/izquierda": {
+      "total": 3,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 3
+    },
+    "Characters/Enemies/Cangrejo/Acciones/abajo": {
+      "total": 2,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 1
+    },
+    "Characters/Enemies/Cangrejo/Acciones/arriba": {
+      "total": 2,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 1
+    },
+    "Characters/Enemies/Cangrejo/Acciones/derecha": {
+      "total": 2,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 1
+    },
+    "Characters/Enemies/Cangrejo/Acciones/izquierda": {
+      "total": 2,
+      "used": 1,
+      "legacy_only": 0,
+      "unreferenced": 1
+    },
+    "Characters/Enemies/Cangrejo/Acciones/izquierda/cerrar_pinzas": {
+      "total": 2,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 2
+    },
+    "Characters/Enemies/Cangrejo/Acciones/izquierda/correr": {
+      "total": 2,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 2
+    },
+    "Characters/Enemies/Cangrejo/Acciones/izquierda/golpe_piso": {
+      "total": 2,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 2
+    },
+    "Characters/Enemies/Cangrejo/Acciones/derecha/cerrar_pinzas": {
+      "total": 2,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 2
+    },
+    "Characters/Enemies/Cangrejo/Acciones/derecha/correr": {
+      "total": 2,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 2
+    },
+    "Characters/Enemies/Cangrejo/Acciones/derecha/golpe_piso": {
+      "total": 2,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 2
+    },
+    "Characters/Enemies/Cangrejo/Acciones/arriba/cerrar_pinzas": {
+      "total": 2,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 2
+    },
+    "Characters/Enemies/Cangrejo/Acciones/arriba/correr": {
+      "total": 2,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 2
+    },
+    "Characters/Enemies/Cangrejo/Acciones/arriba/golpe_piso": {
+      "total": 2,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 2
+    },
+    "Characters/Enemies/Cangrejo/Acciones/abajo/cerrar_pinzas": {
+      "total": 2,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 2
+    },
+    "Characters/Enemies/Cangrejo/Acciones/abajo/correr": {
+      "total": 2,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 2
+    },
+    "Characters/Enemies/Cangrejo/Acciones/abajo/golpe_piso": {
+      "total": 2,
+      "used": 0,
+      "legacy_only": 0,
+      "unreferenced": 2
+    }
+  },
+  "totals": {
+    "item_assets": 22,
+    "item_types": 22,
+    "images": 590,
+    "images_referenced_current": 171,
+    "images_legacy_only": 16,
+    "images_unreferenced_build": 403
+  },
+  "legacy_scenes": [
+    "Assets/_Project/Scenes/Zones/Z03_Piso2.unity",
+    "Assets/_Project/Scenes/Zones/Z04_Piso3.unity",
+    "Assets/_Project/Scenes/Zones/Z05_LabSoftware.unity",
+    "Assets/_Project/Scenes/Zones/Z06_NucleoIA.unity"
+  ]
+}

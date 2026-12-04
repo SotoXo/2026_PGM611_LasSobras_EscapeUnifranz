@@ -24,18 +24,20 @@ namespace EscapeUNIFRANZ.Encounters
         public const int ImpactFrame=6;
         public event Action GroundSlam;
         public float animationSpeed=1.75f;
+        public string campaignEnemyId;
         private int health=3;
         private float stunnedUntil,nextCanHit;
         private bool defeated;
         public int HitsRemaining=>health;
         public bool CanBeStunned=>!defeated&&isActiveAndEnabled;
         public bool IsStunned=>Time.time<stunnedUntil;
-        public void ReceiveMineHit(){if(defeated)return;health=0;defeated=true;attacking=moving=false;gameObject.SetActive(false);}
+        void RememberDefeat(){if(!string.IsNullOrEmpty(campaignEnemyId)&&runtime.Session?.State.CampaignProgressionEnabled==true)runtime.Session.State.DiscoverWorldItem("campaign_crab_dead",campaignEnemyId);}
+        public void ReceiveMineHit(){if(defeated)return;health=0;defeated=true;attacking=moving=false;RememberDefeat();gameObject.SetActive(false);}
         public bool ReceiveCanHit()
         {
             if(!CanBeStunned||Time.time<nextCanHit)return false;
             nextCanHit=Time.time+.6f;health--;
-            if(health<=0){defeated=true;attacking=moving=false;gameObject.SetActive(false);}
+            if(health<=0){defeated=true;attacking=moving=false;RememberDefeat();gameObject.SetActive(false);}
             else SuspendFor(.4f);
             return true;
         }
@@ -45,7 +47,7 @@ namespace EscapeUNIFRANZ.Encounters
             stunnedUntil=Mathf.Max(stunnedUntil,Time.time+seconds);attacking=moving=impacted=false;frame=0;clock=0;
             if(body!=null)body.linearVelocity=Vector2.zero;
         }
-        public void Initialize(ZoneRuntimeContext context){runtime=context;body=GetComponent<Rigidbody2D>();origin=body.position;}
+        public void Initialize(ZoneRuntimeContext context){runtime=context;body=GetComponent<Rigidbody2D>();origin=body.position;if(!string.IsNullOrEmpty(campaignEnemyId)&&context.Session.State.IsWorldItemDiscovered("campaign_crab_dead",campaignEnemyId)){health=0;defeated=true;gameObject.SetActive(false);}}
         private void FixedUpdate()
         {
             if(body==null||runtime.GameplayMode==null||!runtime.GameplayMode.AllowsMovement)return;
@@ -94,6 +96,6 @@ namespace EscapeUNIFRANZ.Encounters
             if(player!=null&&Vector2.Distance(player.position,center)<=1.2f&&DetectionSensor2D.HasLineOfSight(center,player.position,~0,transform,player.transform))
                 encounter.RequestContactDamage("Te alcanzó el golpe al suelo del cangrejo mecánico.",out _);
         }
-        public void ResetEncounter(){defeated=false;health=3;stunnedUntil=nextCanHit=0;gameObject.SetActive(true);if(visual!=null)visual.color=Color.white;if(body!=null){body.position=origin;body.linearVelocity=Vector2.zero;}attacking=impacted=moving=false;clock=cooldown=0;frame=patrol=0;}
+        public void ResetEncounter(){if(!string.IsNullOrEmpty(campaignEnemyId)&&runtime.Session?.State.IsWorldItemDiscovered("campaign_crab_dead",campaignEnemyId)==true){health=0;defeated=true;gameObject.SetActive(false);return;}defeated=false;health=3;stunnedUntil=nextCanHit=0;gameObject.SetActive(true);if(visual!=null)visual.color=Color.white;if(body!=null){body.position=origin;body.linearVelocity=Vector2.zero;}attacking=impacted=moving=false;clock=cooldown=0;frame=patrol=0;}
     }
 }

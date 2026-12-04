@@ -208,7 +208,7 @@ namespace EscapeUNIFRANZ.Map
                 case ItemPickupInteractable pickup:
                     symbol = pickup.ItemId switch
                     {
-                        "key" => MapSymbol.Key,
+                        "key" or GameState.ThirdFloorKey => MapSymbol.Key,
                         "soda" => MapSymbol.FullCan,
                         ThrowableCanController.EmptyCanItemId => MapSymbol.EmptyCan,
                         _ => MapSymbol.Item

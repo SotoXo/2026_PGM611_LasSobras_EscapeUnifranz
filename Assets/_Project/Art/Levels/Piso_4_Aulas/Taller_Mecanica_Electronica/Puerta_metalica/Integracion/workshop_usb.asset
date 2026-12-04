@@ -14,8 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: EscapeUNIFRANZ.Runtime::EscapeUNIFRANZ.Narrative.ItemData
   id: workshop_usb
   displayName: Memoria USB
-  description: "Memoria USB recuperada en el taller de mec\xE1nica y electr\xF3nica."
-  examineText: "Memoria USB recuperada en el taller de mec\xE1nica y electr\xF3nica."
+  description: "Apaga la f\xE1brica del piso 4; despu\xE9s recupera este USB y \xFAsalo
+    en los servidores del piso 3 para iniciar la evacuaci\xF3n."
+  examineText: "Apaga la f\xE1brica del piso 4; despu\xE9s recupera este USB y \xFAsalo
+    en los servidores del piso 3 para iniciar la evacuaci\xF3n."
   icon: {fileID: 21300000, guid: a76129a803680af47927593765fdcd17, type: 2}
   fallbackIcon: 
   consumable: 0

@@ -79,7 +79,7 @@ namespace EscapeUNIFRANZ.Core
 
         internal bool TryElevatorTravel(ElevatorDoorAnimation door, int from, int destination)
         {
-            if (IsTransitioning || from < 0 || from != ElevatorAccess.FloorIndex(session?.ActiveZone?.ZoneId) ||
+            if (IsTransitioning || from < 0 || from==2 || from==3 || from != ElevatorAccess.FloorIndex(session?.ActiveZone?.ZoneId) ||
                 destination == from || door == null || !door.ShouldBoard(this) ||
                 !ElevatorAccess.IsAuthorized(session?.State, destination)) return false;
             var floor = ElevatorAccess.Floors[destination];

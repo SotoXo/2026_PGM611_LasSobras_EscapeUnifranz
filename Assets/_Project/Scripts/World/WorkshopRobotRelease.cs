@@ -25,13 +25,12 @@ namespace EscapeUNIFRANZ.World
             if(Released||player==null||runtime.GameplayMode!=null&&!runtime.GameplayMode.AllowsMovement||station.visual.forceRenderingOff||!station.enabled||Vector2.Distance(player.position,door.position)>6)return;
             Released=Emerging=true;elapsed=0;station.HoldDoorOpen=true;cart.transform.position=door.position;cart.gameObject.SetActive(true);cart.SetOperational(false);
             foreach(var collider in cart.GetComponentsInChildren<Collider2D>(true))collider.enabled=false;
-            cart.UpdateBeamMemory(true,Time.time);
         }
         private void Update()=>Advance(Time.deltaTime);
         public void Advance(float seconds)
         {
             if(!Emerging||runtime.GameplayMode!=null&&!runtime.GameplayMode.AllowsMovement||station.visual.forceRenderingOff)return;
-            elapsed+=Mathf.Max(0,seconds);cart.transform.position=Vector2.Lerp(door.position,exit.position,Mathf.Clamp01(elapsed/emergenceSeconds));cart.UpdateBeamMemory(true,Time.time);
+            elapsed+=Mathf.Max(0,seconds);cart.transform.position=Vector2.Lerp(door.position,exit.position,Mathf.Clamp01(elapsed/emergenceSeconds));
             if(elapsed<emergenceSeconds)return;
             Emerging=false;station.HoldDoorOpen=false;
             foreach(var collider in cart.GetComponentsInChildren<Collider2D>(true))collider.enabled=true;

@@ -1,0 +1,19 @@
+FINAL DEL JUEGO — 4 de diciembre de 2026
+
+1. Las cuatro computadoras del taller del piso 4 tienen colisiones sólidas independientes.
+2. El ojo del cuarto del hacker del piso 3 llega al fotograma de venas y permanece allí. El signo de exclamación se reserva para la secuencia final.
+3. El USB se recupera automáticamente al terminar de apagar la fábrica del piso 4. Las partidas anteriores que ya apagaron esa fábrica también lo recuperan una sola vez.
+4. Con el ojo mostrando sus venas, se usa el mismo USB con E en cualquiera de los dos bancos de servidores del piso 3. La inserción es visible; ambos bancos reproducen su animación y permanecen rojos.
+5. Después de quedar rojos, las pantallas reproducen la exclamación. Al terminar esa breve secuencia comienza la alarma: parpadeo rojo, sonido y contador de 60 segundos.
+6. La salida está en el vestíbulo acristalado de planta baja mostrado en la captura del usuario. Tiene un indicador SALIDA durante la evacuación. Llegar antes de que termine el contador activa la pantalla de victoria existente.
+7. El recorrido conserva las conexiones existentes: escaleras 3 → 4 → 5 y ascensor 5 → planta baja. Los pisos 3 y 4 siguen fuera de servicio en el ascensor.
+8. El contador continúa durante los viajes; se pausa en los menús de pausa, inventario y mapa. Su estado se guarda con la partida. Si se agota, se activa la derrota existente con sus dos segundos de vista del mapa; reintentar concede un nuevo minuto.
+
+VERIFICACIÓN
+Unity 6000.3.16f1, copia aislada del proyecto, pruebas EditMode.
+reports/final-escape-verified-tests.xml: 444 pruebas, 443 correctas, 1 fallo previo.
+Las 6 pruebas de FinalEscapeTests pasan: USB animado, orden de los estados, contador y persistencia, reinicio, victoria física en las tres escenas de planta baja y computadoras sólidas.
+El fallo previo es RefreshedMapsTests.NewObjectsAreDrawnFromTheirOwnEditedTexture(4): el PNG actual calcula 332 grupos y la escena existente contiene 212. Se confirmó el mismo resultado con la escena original, antes de añadir las colisiones de computadoras; ver reports/final-escape-baseline-map-tests.xml. No se regeneró el mapa para evitar alterar su composición.
+Las escenas y recursos verificados se copiaron al proyecto principal comprobando primero que no existieran cambios concurrentes.
+
+Los ejecutables de entregas anteriores no se reconstruyeron en esta modificación.

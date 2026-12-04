@@ -24,6 +24,7 @@ namespace EscapeUNIFRANZ.World
         public float BlastAge => fuseSeconds + wallSeconds.Take(4).Sum();
         public bool IsOpen => opened;
         public bool EyeVisible => eyeVisual != null && eyeVisual.enabled;
+        public int CurrentEyeFrame {get;private set;}=-1;
         public override bool CanInteract => base.CanInteract && runtime.Session != null && !runtime.Session.State.HackerBombPlanted;
         public override string Prompt => "[E] Colocar bomba";
 
@@ -59,12 +60,17 @@ namespace EscapeUNIFRANZ.World
             if(chargeLabel!=null){chargeLabel.gameObject.SetActive(state.HackerBombPlanted&&!opened);chargeLabel.text="BOMBA\n"+Mathf.Max(0,BlastAge-age).ToString("F1");}
             wallVisual.sprite = wallFrames[state.HackerBombPlanted ? FrameAt(age - fuseSeconds, wallSeconds) : 0];
             eyeVisual.enabled = opened && age >= BlastAge + EyeDelaySeconds;
-            if (eyeVisual.enabled) eyeVisual.sprite = eyeFrames[FrameAt(age - BlastAge - EyeDelaySeconds, eyeSeconds)];
+            CurrentEyeFrame=-1;
+            if (eyeVisual.enabled)
+            {
+                CurrentEyeFrame=state.FinalServersRed?FrameAt(state.FinalAlertElapsed,eyeSeconds,21,eyeFrames.Length-1):FrameAt(age-BlastAge-EyeDelaySeconds,eyeSeconds,0,Mathf.Min(20,eyeFrames.Length-1));
+                eyeVisual.sprite=eyeFrames[CurrentEyeFrame];
+            }
         }
-        static int FrameAt(float time, float[] seconds)
+        static int FrameAt(float time, float[] seconds,int start=0,int end=-1)
         {
-            int frame = 0;
-            while (frame < seconds.Length - 1 && time >= seconds[frame]) time -= seconds[frame++];
+            int frame = start;if(end<0)end=seconds.Length-1;
+            while (frame < end && time >= seconds[frame]) time -= seconds[frame++];
             return frame;
         }
     }

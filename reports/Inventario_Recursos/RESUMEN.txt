@@ -1,0 +1,72 @@
+INVENTARIO DE RECURSOS — 4 de diciembre de 2026
+
+Se cuentan TIPOS de ítems y familias de personajes; no cada copia colocada en los mapas.
+Revisión del proyecto actual de cinco pisos, tutorial, Bootstrap, menú y Resources. Se revisaron por separado las cuatro escenas antiguas que todavía figuran habilitadas en la compilación.
+
+ÍTEMS: 22 definiciones ItemData en total.
+
+14 tipos con una función en las mecánicas principales del recorrido actual:
+1. battery — Batería: linterna y fabricación.
+2. flashlight — Linterna: iluminación y detección de enemigos.
+3. soda — Lata llena: derrame y parálisis.
+4. empty_can — Lata vacía: daño a robots.
+5. electronics_box — Kit de electrónica: minas y bombas.
+6. bomb_button — Botón de activación: ingrediente de bomba.
+7. crafted_bomb — Bomba: escombros del piso 5 y muro del piso 3.
+8. crafted_mine — Mina: trampa contra enemigos.
+9. coffee — Café: recupera una vida.
+10. key — Carnet de acceso: torniquete; conserva el identificador antiguo key.
+11. elevator_circuit_piece — Pieza del circuito: reparación de planta baja.
+12. elevator_repair_kit — Kit del ascensor: habilita el piso 5 desde el piso 2.
+13. workshop_security_card — Tarjeta de seguridad: puerta del taller del piso 4.
+14. workshop_usb — Memoria USB: fábrica del piso 4 y secuencia final del piso 3.
+
+2 ítems antiguos aún vinculados a los mapas actuales, sin ser necesarios para el recorrido principal:
+- elevator_power_fuse — Fusible del ascensor: recogida presente en el piso 3, aunque el ascensor de los pisos 3 y 4 está fuera de servicio.
+- elevator_core_clearance — Autorización del núcleo: recurso del recorrido anterior, vinculado al piso 5 y al acceso al núcleo antiguo. El final nuevo se resuelve con USB y evacuación.
+
+4 ítems del catálogo/recompensas del sistema anterior:
+- fuse — Fusible de respaldo: la recogida detectada está en Z03_Piso2, una escena antigua.
+- maintenance_card — Tarjeta de mantenimiento: recompensa del puzle anterior simulation_power.
+- lab_card — Tarjeta de laboratorio: recompensa del puzle anterior arca_access.
+- network_module — Módulo de red: recompensa del puzle anterior maintenance_hall.
+Su registro en el catálogo no demuestra que se utilicen en el recorrido principal. No se clasifican como recursos completamente desconectados porque conservan código o referencias de recompensas.
+
+2 definiciones de ítem sin referencias detectadas en los mapas/catálogos revisados:
+- elevator_access_card — Tarjeta del ascensor.
+- elevator_control_module — Módulo del ascensor.
+
+El botiquín mural cura todas las vidas, pero no es un ItemData de inventario. Tampoco se cuentan como ítems recogibles las expendedoras, cafeteras, basureros, servidores, cámaras o puertas.
+
+PERSONAJES: 6 familias principales presentes en el recorrido actual:
+- Protagonista, con sus variantes normal y con linterna.
+- Carrito robot normal, incluidos los refuerzos de la alarma.
+- Carrito robot amarillo explosivo.
+- Cangrejo mecánico.
+- Zorrito.
+- Persona de rescate.
+Las cámaras y el ojo del hacker se consideran elementos animados del escenario.
+El enemigo Shadow y el robot perro siguen asociados a escenas antiguas, no a los cinco pisos del recorrido actual.
+
+IMÁGENES DE Assets/_Project/Art: 590 archivos PNG/JPG/GIF/TGA/BMP detectados.
+- 171 alcanzables desde las escenas actuales o incluidos por Resources.
+- 16 adicionales vinculados únicamente a escenas antiguas habilitadas.
+- 403 sin referencias directas en esos conjuntos.
+Este conteo es de ARCHIVOS DE IMAGEN, no de fotogramas individuales ni de todos los Sprite.asset generados.
+La inclusión en Resources indica disponibilidad para carga dinámica, no garantiza que todos sus archivos se muestren en una partida.
+Una imagen sin referencia directa puede seguir siendo una fuente de edición o de un recurso generado: no equivale automáticamente a un recurso inútil.
+
+GRUPOS CON CANDIDATOS SIN REFERENCIAS DIRECTAS:
+- UI/Perdiste_Victoria/Pantallas_victoria_derrota: 31 imágenes, incluidos sus botones.
+- UI/Marcos_Terror: 12 imágenes.
+- UI/Objetivos/Marcos: 2 imágenes.
+- Environment/Decoration: 12 imágenes; decoración individual heredada de la integración anterior.
+- Levels/Piso_3_Aulas/Mapa/Grietas_Suelo: 12 imágenes; la mecánica de agrietamiento de ese piso se retiró.
+- Characters/Enemies/Cangrejo/Carrera_Frente_Espalda: 6 imágenes de variantes; las animaciones direccionales actuales usan otras hojas.
+- Characters/Enemies/Cangrejo/Acciones: múltiples exportaciones separadas; el juego usa las cuatro hojas de dirección y no cada exportación por separado.
+- Items/Latas/Efectos: 4 imágenes sin enlace directo; la existencia del efecto de charco no demuestra que se esté usando esta hoja concreta.
+- UI/Final_universidad/personaje_herido_spritesheet.png: hoja separada sin referencia directa; el personaje herido sí aparece en la hoja completa final_spritesheet.png utilizada en la cinemática.
+- Vistas previas *_4x, *_8x, *_12x, GIF de demostración e imágenes estáticas que ya forman parte de una hoja animada.
+
+Los listados completos están en imagenes_sin_referencias.txt e imagenes_solo_escenas_antiguas.txt. auditoria.json conserva rutas, clasificación y referencias de cada definición de ítem e imagen.
+Esta fue una auditoría estática de referencias y código; no un registro de cada sprite mostrado durante una partida. No se modificaron ni eliminaron recursos del juego.

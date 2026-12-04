@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="11" result="Passed" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-04 18:02:18Z" end-time="2026-12-04 18:02:22Z" duration="4,2790914">
+  <test-suite type="TestSuite" id="1000" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="476" result="Passed" start-time="2026-12-04 18:02:18Z" end-time="2026-12-04 18:02:22Z" duration="4.279091" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1617" name="EscapeUNIFRANZ.Tests.EditMode.dll" fullname="D:/Unity/EscapeGrupo/Builds/ElevatorSelectorProject/Library/ScriptAssemblies/EscapeUNIFRANZ.Tests.EditMode.dll" runstate="Runnable" testcasecount="476" result="Passed" start-time="2026-12-04 18:02:18Z" end-time="2026-12-04 18:02:22Z" duration="4.261722" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="20928" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1618" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="476" result="Passed" start-time="2026-12-04 18:02:18Z" end-time="2026-12-04 18:02:22Z" duration="4.256007" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1619" name="Tests" fullname="EscapeUNIFRANZ.Tests" runstate="Runnable" testcasecount="476" result="Passed" start-time="2026-12-04 18:02:18Z" end-time="2026-12-04 18:02:22Z" duration="4.251451" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1620" name="EditMode" fullname="EscapeUNIFRANZ.Tests.EditMode" runstate="Runnable" testcasecount="476" result="Passed" start-time="2026-12-04 18:02:18Z" end-time="2026-12-04 18:02:22Z" duration="4.220113" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1068" name="CampaignRouteTests" fullname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests" classname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-04 18:02:18Z" end-time="2026-12-04 18:02:22Z" duration="4.120678" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1069" name="CampaignFollowsAllTwelveStepsAndNeverRegressesWhenIngredientsAreConsumed" fullname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests.CampaignFollowsAllTwelveStepsAndNeverRegressesWhenIngredientsAreConsumed" methodname="CampaignFollowsAllTwelveStepsAndNeverRegressesWhenIngredientsAreConsumed" classname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests" runstate="Runnable" seed="1739532698" result="Passed" start-time="2026-12-04 18:02:18Z" end-time="2026-12-04 18:02:18Z" duration="0.042918" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1073" name="EveryStairRouteHasAnExteriorCheckpointAndDisabledElevatorsCannotBeUsed" fullname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests.EveryStairRouteHasAnExteriorCheckpointAndDisabledElevatorsCannotBeUsed" classname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-04 18:02:18Z" end-time="2026-12-04 18:02:19Z" duration="1.435492" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1070" name="EveryStairRouteHasAnExteriorCheckpointAndDisabledElevatorsCannotBeUsed(&quot;Z08_Piso3Aulas&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests.EveryStairRouteHasAnExteriorCheckpointAndDisabledElevatorsCannotBeUsed(&quot;Z08_Piso3Aulas&quot;)" methodname="EveryStairRouteHasAnExteriorCheckpointAndDisabledElevatorsCannotBeUsed" classname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests" runstate="Runnable" seed="485253006" result="Passed" start-time="2026-12-04 18:02:18Z" end-time="2026-12-04 18:02:19Z" duration="0.857601" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1071" name="EveryStairRouteHasAnExteriorCheckpointAndDisabledElevatorsCannotBeUsed(&quot;Z09_Piso4Aulas&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests.EveryStairRouteHasAnExteriorCheckpointAndDisabledElevatorsCannotBeUsed(&quot;Z09_Piso4Aulas&quot;)" methodname="EveryStairRouteHasAnExteriorCheckpointAndDisabledElevatorsCannotBeUsed" classname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests" runstate="Runnable" seed="129125016" result="Passed" start-time="2026-12-04 18:02:19Z" end-time="2026-12-04 18:02:19Z" duration="0.355891" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1072" name="EveryStairRouteHasAnExteriorCheckpointAndDisabledElevatorsCannotBeUsed(&quot;Z10_Piso5Aulas&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests.EveryStairRouteHasAnExteriorCheckpointAndDisabledElevatorsCannotBeUsed(&quot;Z10_Piso5Aulas&quot;)" methodname="EveryStairRouteHasAnExteriorCheckpointAndDisabledElevatorsCannotBeUsed" classname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests" runstate="Runnable" seed="1689621344" result="Passed" start-time="2026-12-04 18:02:19Z" end-time="2026-12-04 18:02:19Z" duration="0.212596" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1081" name="FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor" fullname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests.FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor" classname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-04 18:02:19Z" end-time="2026-12-04 18:02:22Z" duration="2.613917" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1074" name="FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor(&quot;Z00_Entrada&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests.FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor(&quot;Z00_Entrada&quot;)" methodname="FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor" classname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests" runstate="Runnable" seed="138550349" result="Passed" start-time="2026-12-04 18:02:19Z" end-time="2026-12-04 18:02:20Z" duration="0.804469" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1075" name="FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor(&quot;Z01_Hall&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests.FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor(&quot;Z01_Hall&quot;)" methodname="FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor" classname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests" runstate="Runnable" seed="249041587" result="Passed" start-time="2026-12-04 18:02:20Z" end-time="2026-12-04 18:02:21Z" duration="0.880231" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1076" name="FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor(&quot;Z02_ARCA&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests.FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor(&quot;Z02_ARCA&quot;)" methodname="FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor" classname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests" runstate="Runnable" seed="368336658" result="Passed" start-time="2026-12-04 18:02:21Z" end-time="2026-12-04 18:02:22Z" duration="0.590131" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1077" name="FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor(&quot;Z07_Aula2&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests.FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor(&quot;Z07_Aula2&quot;)" methodname="FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor" classname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests" runstate="Runnable" seed="264298313" result="Passed" start-time="2026-12-04 18:02:22Z" end-time="2026-12-04 18:02:22Z" duration="0.153683" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1078" name="FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor(&quot;Z08_Piso3Aulas&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests.FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor(&quot;Z08_Piso3Aulas&quot;)" methodname="FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor" classname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests" runstate="Runnable" seed="850440478" result="Passed" start-time="2026-12-04 18:02:22Z" end-time="2026-12-04 18:02:22Z" duration="0.057008" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1079" name="FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor(&quot;Z09_Piso4Aulas&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests.FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor(&quot;Z09_Piso4Aulas&quot;)" methodname="FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor" classname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests" runstate="Runnable" seed="1049895972" result="Passed" start-time="2026-12-04 18:02:22Z" end-time="2026-12-04 18:02:22Z" duration="0.049047" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1080" name="FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor(&quot;Z10_Piso5Aulas&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests.FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor(&quot;Z10_Piso5Aulas&quot;)" methodname="FloorsHaveGuideTargetsAndPickupsRemainOnWalkableFloor" classname="EscapeUNIFRANZ.Tests.EditMode.CampaignRouteTests" runstate="Runnable" seed="1163241887" result="Passed" start-time="2026-12-04 18:02:22Z" end-time="2026-12-04 18:02:22Z" duration="0.074043" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/victus/AppData/LocalLow/UNIFRANZ/EscapeUNIFRANZ\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

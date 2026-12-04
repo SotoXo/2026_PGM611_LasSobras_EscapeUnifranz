@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="2" result="Failed(Child)" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-04 12:20:56Z" end-time="2026-12-04 12:20:57Z" duration="0,9974161">
+  <test-suite type="TestSuite" id="1000" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="444" result="Failed" site="Child" start-time="2026-12-04 12:20:56Z" end-time="2026-12-04 12:20:57Z" duration="0.997416" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <failure>
+      <message><![CDATA[One or more child tests had errors]]></message>
+    </failure>
+    <test-suite type="Assembly" id="1575" name="EscapeUNIFRANZ.Tests.EditMode.dll" fullname="D:/Unity/EscapeGrupo/Builds/ElevatorSelectorProject/Library/ScriptAssemblies/EscapeUNIFRANZ.Tests.EditMode.dll" runstate="Runnable" testcasecount="444" result="Failed" site="Child" start-time="2026-12-04 12:20:56Z" end-time="2026-12-04 12:20:57Z" duration="0.982581" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="13192" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <failure>
+        <message><![CDATA[One or more child tests had errors]]></message>
+      </failure>
+      <test-suite type="TestSuite" id="1576" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="444" result="Failed" site="Child" start-time="2026-12-04 12:20:56Z" end-time="2026-12-04 12:20:57Z" duration="0.969863" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <failure>
+          <message><![CDATA[One or more child tests had errors]]></message>
+        </failure>
+        <test-suite type="TestSuite" id="1577" name="Tests" fullname="EscapeUNIFRANZ.Tests" runstate="Runnable" testcasecount="444" result="Failed" site="Child" start-time="2026-12-04 12:20:56Z" end-time="2026-12-04 12:20:57Z" duration="0.956300" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <failure>
+            <message><![CDATA[One or more child tests had errors]]></message>
+          </failure>
+          <test-suite type="TestSuite" id="1578" name="EditMode" fullname="EscapeUNIFRANZ.Tests.EditMode" runstate="Runnable" testcasecount="444" result="Failed" site="Child" start-time="2026-12-04 12:20:56Z" end-time="2026-12-04 12:20:57Z" duration="0.935665" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <failure>
+              <message><![CDATA[One or more child tests had errors]]></message>
+            </failure>
+            <test-suite type="TestFixture" id="1435" name="RefreshedMapsTests" fullname="EscapeUNIFRANZ.Tests.EditMode.RefreshedMapsTests" classname="EscapeUNIFRANZ.Tests.EditMode.RefreshedMapsTests" runstate="Runnable" testcasecount="5" result="Failed" site="Child" start-time="2026-12-04 12:20:56Z" end-time="2026-12-04 12:20:57Z" duration="0.849712" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <failure>
+                <message><![CDATA[One or more child tests had errors]]></message>
+              </failure>
+              <test-suite type="ParameterizedMethod" id="1438" name="NewObjectsAreDrawnFromTheirOwnEditedTexture" fullname="EscapeUNIFRANZ.Tests.EditMode.RefreshedMapsTests.NewObjectsAreDrawnFromTheirOwnEditedTexture" classname="EscapeUNIFRANZ.Tests.EditMode.RefreshedMapsTests" runstate="Runnable" testcasecount="2" result="Failed" site="Child" start-time="2026-12-04 12:20:56Z" end-time="2026-12-04 12:20:57Z" duration="0.844307" total="2" passed="1" failed="1" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <failure>
+                  <message><![CDATA[One or more child tests had errors]]></message>
+                </failure>
+                <test-case id="1436" name="NewObjectsAreDrawnFromTheirOwnEditedTexture(4)" fullname="EscapeUNIFRANZ.Tests.EditMode.RefreshedMapsTests.NewObjectsAreDrawnFromTheirOwnEditedTexture(4)" methodname="NewObjectsAreDrawnFromTheirOwnEditedTexture" classname="EscapeUNIFRANZ.Tests.EditMode.RefreshedMapsTests" runstate="Runnable" seed="565672179" result="Failed" start-time="2026-12-04 12:20:56Z" end-time="2026-12-04 12:20:57Z" duration="0.631022" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <failure>
+                    <message><![CDATA[  Expected: 332
+  But was:  212
+]]></message>
+                    <stack-trace><![CDATA[at EscapeUNIFRANZ.Tests.EditMode.RefreshedMapsTests.NewObjectsAreDrawnFromTheirOwnEditedTexture (System.Int32 floor) [0x00110] in D:\Unity\EscapeGrupo\Builds\ElevatorSelectorProject\Assets\_Project\Tests\EditMode\RefreshedMapsTests.cs:17
+]]></stack-trace>
+                  </failure>
+                </test-case>
+                <test-case id="1437" name="NewObjectsAreDrawnFromTheirOwnEditedTexture(5)" fullname="EscapeUNIFRANZ.Tests.EditMode.RefreshedMapsTests.NewObjectsAreDrawnFromTheirOwnEditedTexture(5)" methodname="NewObjectsAreDrawnFromTheirOwnEditedTexture" classname="EscapeUNIFRANZ.Tests.EditMode.RefreshedMapsTests" runstate="Runnable" seed="440157246" result="Passed" start-time="2026-12-04 12:20:57Z" end-time="2026-12-04 12:20:57Z" duration="0.201297" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/victus/AppData/LocalLow/UNIFRANZ/EscapeUNIFRANZ\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

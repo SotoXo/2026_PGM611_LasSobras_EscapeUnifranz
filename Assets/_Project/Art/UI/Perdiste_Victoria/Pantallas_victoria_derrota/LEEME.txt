@@ -1,0 +1,9 @@
+PANTALLAS DE RESULTADO / ESCAPE UNIFRANZ
+640 x 360 px. Mantiene el marco oxidado y sangre de la interfaz anterior.
+VICTORIA: Créditos y Volver al menú. DERROTA: Reintentar y Salir al menú.
+Incluye 6 capas editables, PNG completos y sin textos, y 16 frames de ambiente (130 ms).
+Botones separados de 208 x 38 px: normal, resaltado y presionado. Los estados son manuales, no una animación automática.
+Sheet botones: columnas = estados; filas = créditos, volver menú, reintentar, salir menú.
+Mantener títulos/etiquetas como texto UI si se requiere traducción; los PNG sin texto sirven de base.
+Importación: Point/Nearest, sin compresión. Reintentar debería cargar el último checkpoint y Salir/Volver abrir el menú principal. Créditos debería abrir tu panel con los nombres reales del equipo.
+Son assets gráficos, no se ha modificado Unity ni conectado los botones al juego.

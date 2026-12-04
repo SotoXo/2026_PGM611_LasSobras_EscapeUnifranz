@@ -1,0 +1,13 @@
+CREDENCIAL, KIT Y ALARMA DEL PISO 5 — 4 de diciembre de 2026
+
+El credencial de planta baja se colocó dentro de Odontología, en (8.80,2.88), en las tres escenas que comparten el mapa. Se ajustó únicamente la colisión que sobresalía en su entrada existente, para permitir el paso. No se modificó el dibujo del mapa ni el torniquete.
+El kit de electrónica del piso 5 se movió desde el sector superior izquierdo a la habitación de la esquina inferior izquierda, en (2.73,5.42). La guía del minimapa sigue al mismo objeto en su nueva posición.
+
+Durante la alarma final, el piso 5 usa un grupo de cinco enemigos en total. Los residentes y los carros fabricados se retiran de esa fase; la fábrica deja de generar más carros durante la alarma. Los enemigos derrotados no se reponen al volver al piso.
+Puestos iniciales: pasillo horizontal (17.22,13.32), pasillo vertical central (16.45,8.28), habitación inferior izquierda (3.93,6.03), aula superior central (20.75,17.50), aula superior derecha (33.78,17.88). Todos separados al menos cinco unidades y con un tramo de patrulla libre. Se conserva la protección que retrasa un spawn si el jugador ocupa su puesto.
+La comprobación de recorridos ahora ignora los polígonos usados exclusivamente por el compuesto de sombras, que no son obstáculos físicos.
+
+VERIFICACIÓN
+39 pruebas relacionadas correctas: ubicaciones accesibles, cinco enemigos totales, dos puestos en pasillos, persistencia de bajas, pausa de fábrica, checkpoints y progresión.
+Escenas exportadas después de verificar que no hubo cambios concurrentes y que coinciden con la copia validada.
+No se generaron ejecutables ni se creó un commit.

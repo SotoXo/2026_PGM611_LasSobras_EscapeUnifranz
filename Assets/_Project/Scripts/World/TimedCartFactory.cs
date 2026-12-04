@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using EscapeUNIFRANZ.Hazards;
 using UnityEngine;
 
@@ -9,6 +9,8 @@ namespace EscapeUNIFRANZ.World
         public const float ProductionSeconds=40f;
         public const int MapCapacity=6;
         public string factoryId;
+        public WorkshopAssemblyAnimation[] stations;
+        public bool IsProductionDisabled => runtime.Session != null && runtime.Session.State.IsWorldItemDiscovered("factory_disabled", factoryId);
         public int originalCars;
         public MiniAutoController[] cars;
         public Transform origin,exit;
@@ -36,16 +38,41 @@ namespace EscapeUNIFRANZ.World
                 bool made=context.Session.State.IsWorldItemDiscovered("factory_made",Key(i));
                 bool dead=context.Session.State.IsWorldItemDiscovered("factory_dead",Key(i));
                 if(made)Produced++;
-                cars[i].gameObject.SetActive(made&&!dead);
+                cars[i].gameObject.SetActive(made&&!dead&&!(factoryId=="floor_5"&&context.Session.State.FinalEscapeActive));
                 if(made&&!dead)cars[i].transform.position=exit.position+Vector3.up*(i*.4f);
+            }
+            ApplyShutdown();
+        }
+        public bool DisableProduction()
+        {
+            if (runtime.Session == null) return false;
+            bool changed = runtime.Session.State.DiscoverWorldItem("factory_disabled", factoryId);
+            ApplyShutdown();
+            return changed;
+        }
+        void ApplyShutdown()
+        {
+            if (!IsProductionDisabled) return;
+            var owned = stations != null && stations.Length > 0 ? stations :
+                routes?.Where(r => r != null && r.station != null).Select(r => r.station).Distinct().ToArray();
+            if (owned != null) foreach (var station in owned) if (station != null) station.StopProduction();
+            // Cancel a reserved robot that has not left its assembly machine yet.
+            if (moving != null && waitingForMachine)
+            {
+                runtime.Session.State.DiscoverWorldItem("factory_dead", Key(movingIndex));
+                moving.gameObject.SetActive(false);
+                moving = null; waitingForMachine = false;
+                if (door != null) door.CarPassing = false;
             }
         }
         void Update()=>Advance(Time.deltaTime);
         public void Advance(float seconds)
         {
             if(runtime.Session==null||runtime.GameplayMode!=null&&!runtime.GameplayMode.AllowsMovement||door.visual.forceRenderingOff)return;
+            if(factoryId=="floor_5"&&runtime.Session.State.FinalEscapeActive){door.CarPassing=false;return;}
             seconds=Mathf.Max(0,seconds);
-            if(originalCars+Produced<MapCapacity&&Produced<cars.Length)Elapsed+=seconds;
+            ApplyShutdown();
+            if(!IsProductionDisabled&&originalCars+Produced<MapCapacity&&Produced<cars.Length)Elapsed+=seconds;
             for(int i=0;i<Produced;i++)if(cars[i]!=moving&&!cars[i].gameObject.activeSelf)
                 runtime.Session.State.DiscoverWorldItem("factory_dead",Key(i));
             if(moving!=null)
@@ -66,7 +93,6 @@ namespace EscapeUNIFRANZ.World
                     foreach(var body in moving.GetComponentsInChildren<Collider2D>(true))body.enabled=true;
                     door.AllowCart(moving);
                 }
-                moving.UpdateBeamMemory(true,Time.time);
                 if(!mover.DeliveryActive)
                 {
                     foreach(var body in moving.GetComponentsInChildren<Collider2D>(true))body.enabled=true;
@@ -74,7 +100,7 @@ namespace EscapeUNIFRANZ.World
                 }
                 return;
             }
-            if(originalCars+Produced>=MapCapacity||Produced>=cars.Length)return;
+            if(IsProductionDisabled||originalCars+Produced>=MapCapacity||Produced>=cars.Length)return;
             if(Elapsed<ProductionSeconds)return;
             // Do not materialize a robot on the player or another car at the exit.
             if(Physics2D.OverlapBoxAll(exit.position+Vector3.up*.2f,new Vector2(.65f,.4f),0).Any(c=>!c.isTrigger))return;
@@ -92,7 +118,6 @@ namespace EscapeUNIFRANZ.World
             var points=routes!=null&&routes.Length>movingIndex?routes[movingIndex].points.Select(p=>(Vector2)p.position).ToArray():new[]{(Vector2)origin.position,(Vector2)exit.position};
             moving.GetComponent<PatrolMover2D>().BeginDelivery(points,1.3f);
             foreach(var body in moving.GetComponentsInChildren<Collider2D>(true))body.enabled=false;
-            moving.UpdateBeamMemory(true,Time.time);
         }
         public Vector2 RoutePosition(int index,float progress)
         {

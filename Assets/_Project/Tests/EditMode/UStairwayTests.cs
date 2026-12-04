@@ -22,7 +22,8 @@ namespace EscapeUNIFRANZ.Tests.EditMode
                 Assert.That(stairs.landing.transform.position,Is.EqualTo(new Vector3(789f/32,53f/32,0)));
                 foreach (var sprite in new[] { stairs.firstFlight, stairs.landing, stairs.lastFlight })
                 { Assert.That(sprite.sprite, Is.Not.Null); Assert.That(sprite.sprite.pixelsPerUnit, Is.EqualTo(32)); }
-                Assert.That(stairs.GetComponentsInChildren<SpawnPoint>().Select(s => s.SpawnId), Is.EquivalentTo(new[] { UStairway.DownArrival, UStairway.UpArrival }));
+                Assert.That(stairs.GetComponentsInChildren<SpawnPoint>().Where(s=>!s.SpawnId.StartsWith("checkpoint_stairs_")).Select(s => s.SpawnId), Is.EquivalentTo(new[] { UStairway.DownArrival, UStairway.UpArrival }));
+                if(stairs.CanTravel(true)||stairs.CanTravel(false))Assert.That(stairs.exitCheckpoint,Is.Not.Null);
                 foreach (bool down in new[] { true, false }) Clear(stairs.ArrivalPosition(down));
                 Assert.That(stairs.firstFlight.flipY,Is.False);Assert.That(stairs.lastFlight.flipY,Is.False);
                 Assert.That(stairs.firstFlight.sprite.rect.size,Is.EqualTo(new Vector2(61,62)));Assert.That(stairs.firstFlight.transform.localScale,Is.EqualTo(Vector3.one));

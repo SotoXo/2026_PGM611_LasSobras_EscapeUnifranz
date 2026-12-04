@@ -16,7 +16,7 @@ namespace EscapeUNIFRANZ.World
         public bool Used => BoundSession!=null&&BoundSession.State.IsWorldItemDiscovered("medical_cabinet_used",cabinetId);
         private bool Opened => BoundSession!=null&&BoundSession.State.IsWorldItemDiscovered("medical_cabinet_open",cabinetId);
         public override bool CanInteract => base.CanInteract&&BoundSession!=null&&!Used&&!opening;
-        public override string Prompt => Opened?"[E] Usar botiquín (recuperar salud)":"[E] Abrir botiquín";
+        public override string Prompt => Opened?"[E] Usar botiquín (recuperar todas las vidas)":"[E] Abrir botiquín";
         public string ScanStateText => Used?"[BOTIQUÍN VACÍO]":"[BOTIQUÍN]";
         public void Initialize(ZoneRuntimeContext context)
         {runtime=context;BindSession(context.Session);opening=false;clock=0;RefreshVisual();}

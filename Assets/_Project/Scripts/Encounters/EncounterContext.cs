@@ -36,7 +36,8 @@ namespace EscapeUNIFRANZ.Encounters
             }
 
             IsActive = true;
-            runtime.Session.State.SetCheckpoint(runtime.Zone.ZoneId, checkpointSpawnId);
+            var saved=runtime.Session.State;
+            if(saved.CheckpointZoneId!=runtime.Zone.ZoneId||!saved.CheckpointSpawnId.StartsWith("checkpoint_stairs_"))saved.SetCheckpoint(runtime.Zone.ZoneId, checkpointSpawnId);
             runtime.GameplayMode.SetMode(GameplayMode.Encounter);
             Debug.Log($"Encounter started: {name}", this);
         }

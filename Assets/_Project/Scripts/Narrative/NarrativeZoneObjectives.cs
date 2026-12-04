@@ -12,7 +12,7 @@ namespace EscapeUNIFRANZ.Narrative
         private GameSessionController session;
         private string zoneId;
         public void Initialize(ZoneRuntimeContext context)
-        { session=context.Session; zoneId=context.Zone.ZoneId; session.State.FlagChanged+=OnFlag; session.State.InventoryChanged+=Refresh; Refresh(); }
+        { if(context.Zone.GetComponent<CampaignZoneGuides>()!=null)return;session=context.Session; zoneId=context.Zone.ZoneId; session.State.FlagChanged+=OnFlag; session.State.InventoryChanged+=Refresh; Refresh(); }
         private void OnFlag(GameFlagId _) { Refresh(); }
         private void Refresh()
         {

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using EscapeUNIFRANZ.Narrative;
@@ -42,7 +42,7 @@ namespace EscapeUNIFRANZ.EditorTools
             var sequence=barrier.explosionVisual;sequence.name="Chatarra_Con_Bomba_Animada";sequence.transform.position=origin;sequence.transform.localScale=Vector3.one;
             sequence.sharedMaterial=scrap.sharedMaterial;sequence.sortingLayerID=scrap.sortingLayerID;sequence.sortingOrder=scrap.sortingOrder;sequence.sprite=scrapFrames[0];sequence.enabled=false;
             barrier.explosionFrames=scrapFrames;barrier.explosionSeconds=scrapSeconds;
-            barrier.playsAttachedSequence=true;barrier.fuseSeconds=5f;barrier.blastRadius=2f;barrier.blastDamage=4;
+            barrier.playsAttachedSequence=true;barrier.fuseSeconds=ScrapBombBarrier.DefaultFuseSeconds;barrier.blastRadius=2f;barrier.blastDamage=4;
             barrier.closedGeometry.transform.SetParent(barrier.transform,true);
             barrier.chargeLabel=BombMineSeparationSetup.ChargeLabel(barrier.transform,barrier.transform.position+Vector3.up*.45f);
             var interaction=new SerializedObject(barrier);interaction.FindProperty("priority").intValue=25;interaction.ApplyModifiedPropertiesWithoutUndo();

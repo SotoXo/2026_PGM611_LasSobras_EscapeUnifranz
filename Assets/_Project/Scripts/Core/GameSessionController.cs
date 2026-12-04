@@ -178,7 +178,7 @@ namespace EscapeUNIFRANZ.Core
 
         public void FlushSave()
         {
-            saveDirty |= state != null && state.PackMapExploration();
+            if(state!=null){state.PackMapExploration();saveDirty=true;}
             WritePendingSave();
         }
 

@@ -22,6 +22,8 @@ namespace EscapeUNIFRANZ.Core
         [SerializeField] private GameFlowView view;
         [SerializeField] private FadeView fadeView;
         [SerializeField] private IntroCinematic introCinematicPrefab;
+        [SerializeField] private EndingCinematic endingCinematic;
+        public bool IsEndingCinematicPlaying => endingCinematic != null && endingCinematic.IsPlaying;
         [SerializeField] private string initialZoneId = "entrada";
         [SerializeField] private string initialSpawnId = "entrada_inicio";
         [SerializeField] private string mainMenuScenePath =
@@ -40,8 +42,8 @@ namespace EscapeUNIFRANZ.Core
         private float defeatElapsed;
 
         public PresentationScreen CurrentScreen => flow.Current;
-        public bool ShowsGameplayHud => flow.ShowsGameplayHud;
-        public bool IsTimeFrozen => IsDefeatPending||flow.ShouldFreezeTime;
+        public bool ShowsGameplayHud => flow.ShowsGameplayHud&&!IsEndingCinematicPlaying;
+        public bool IsTimeFrozen => IsDefeatPending||IsEndingCinematicPlaying||flow.ShouldFreezeTime;
         public bool HasMapAccess => session?.ActiveZone != null;
         public bool HasCheckpoint => session?.State?.HasCheckpoint == true;
         public bool IsPractice => session?.IsPractice == true;
@@ -91,6 +93,13 @@ namespace EscapeUNIFRANZ.Core
         private void Update()
         {
             if(IsDefeatPending){AdvanceDefeatDelay(Time.unscaledDeltaTime);return;}
+            if(flow.Current==PresentationScreen.Gameplay&&boundState!=null&&boundState.FinalEscapeCinematicPending&&
+                (sceneFlow==null||!sceneFlow.IsTransitioning)&&!IsEndingCinematicPlaying)
+            {
+                if(endingCinematic!=null&&endingCinematic.Play(()=>boundState?.CompleteFinalEscapeCinematic()))
+                {gameplayMode?.SetMode(GameplayMode.Ending);Time.timeScale=0;}
+            }
+            if(IsEndingCinematicPlaying||flow.Current==PresentationScreen.Gameplay&&gameplayMode!=null&&gameplayMode.CurrentMode==GameplayMode.Ending)return;
             if (campusMap != null && campusMap.OwnsEscape) return;
             if (gameplayMode != null &&
                 (gameplayMode.CurrentMode == GameplayMode.Puzzle || gameplayMode.CurrentMode == GameplayMode.Dialogue || gameplayMode.CurrentMode == GameplayMode.Inventory || gameplayMode.CurrentMode == GameplayMode.Map)) return;
@@ -524,6 +533,7 @@ namespace EscapeUNIFRANZ.Core
         private void ApplyScreen()
         {
             Time.timeScale = flow.ShouldFreezeTime ? 0f : 1f;
+            if(flow.Current!=PresentationScreen.Gameplay)endingCinematic?.Cancel();
             UpdateCinematic();
 
             if (gameplayMode != null)

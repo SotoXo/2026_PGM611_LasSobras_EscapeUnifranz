@@ -24,7 +24,7 @@ namespace EscapeUNIFRANZ.Map
         private static readonly Vector2 Center = new(.5f, .5f);
         private static readonly (MapSymbol Symbol, string Label)[] Legend =
         {
-            (MapSymbol.Player, "Tu posición"), (MapSymbol.Objective, "Objetivo visible"),
+            (MapSymbol.Player, "Tu posición"), (MapSymbol.Objective, "Guía del objetivo"),
             (MapSymbol.Key, "Llave"), (MapSymbol.FullCan, "Lata llena"),
             (MapSymbol.EmptyCan, "Lata vacía"), (MapSymbol.Elevator, "Ascensor"),
             (MapSymbol.Stairs, "Escaleras"), (MapSymbol.Door, "Puerta"),

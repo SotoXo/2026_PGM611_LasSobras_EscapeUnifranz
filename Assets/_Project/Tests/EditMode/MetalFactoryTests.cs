@@ -36,6 +36,8 @@ namespace EscapeUNIFRANZ.Tests.EditMode
                 var cart=factory.cars[factory.Produced-1];var mover=cart.GetComponent<PatrolMover2D>();
                 var initial=cart.transform.position;factory.Advance(.1f);
                 Assert.That(cart.transform.position,Is.EqualTo(initial),"The factory must not drag the robot transform.");
+                var artwork=(SpriteRenderer)new UnityEditor.SerializedObject(cart).FindProperty("carVisual").objectReferenceValue;
+                Assert.That(artwork.color.a,Is.EqualTo(MiniAutoController.DarkBodyOpacity).Within(.001f),"Factory robots must remain faint without a real flashlight beam.");
                 for(int i=0;i<2500&&factory.Emerging;i++)
                 {
                     var before=(Vector2)cart.transform.position;mover.AdvanceDelivery(.02f);Physics2D.Simulate(.02f);

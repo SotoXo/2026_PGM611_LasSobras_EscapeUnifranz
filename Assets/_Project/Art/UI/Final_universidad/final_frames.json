@@ -1,0 +1,592 @@
+{ "frames": [
+   {
+    "filename": "final_universidad 0.ase",
+    "frame": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 1.ase",
+    "frame": { "x": 320, "y": 0, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 2.ase",
+    "frame": { "x": 640, "y": 0, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 3.ase",
+    "frame": { "x": 960, "y": 0, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 4.ase",
+    "frame": { "x": 1280, "y": 0, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 5.ase",
+    "frame": { "x": 1600, "y": 0, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 6.ase",
+    "frame": { "x": 1920, "y": 0, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 7.ase",
+    "frame": { "x": 2240, "y": 0, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 8.ase",
+    "frame": { "x": 0, "y": 240, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 9.ase",
+    "frame": { "x": 320, "y": 240, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 10.ase",
+    "frame": { "x": 640, "y": 240, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 11.ase",
+    "frame": { "x": 960, "y": 240, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 12.ase",
+    "frame": { "x": 1280, "y": 240, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 13.ase",
+    "frame": { "x": 1600, "y": 240, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 14.ase",
+    "frame": { "x": 1920, "y": 240, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 15.ase",
+    "frame": { "x": 2240, "y": 240, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 16.ase",
+    "frame": { "x": 0, "y": 480, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 17.ase",
+    "frame": { "x": 320, "y": 480, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 18.ase",
+    "frame": { "x": 640, "y": 480, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 19.ase",
+    "frame": { "x": 960, "y": 480, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 20.ase",
+    "frame": { "x": 1280, "y": 480, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 21.ase",
+    "frame": { "x": 1600, "y": 480, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 22.ase",
+    "frame": { "x": 1920, "y": 480, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 23.ase",
+    "frame": { "x": 2240, "y": 480, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 24.ase",
+    "frame": { "x": 0, "y": 720, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 25.ase",
+    "frame": { "x": 320, "y": 720, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 26.ase",
+    "frame": { "x": 640, "y": 720, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 27.ase",
+    "frame": { "x": 960, "y": 720, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 28.ase",
+    "frame": { "x": 1280, "y": 720, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 29.ase",
+    "frame": { "x": 1600, "y": 720, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 30.ase",
+    "frame": { "x": 1920, "y": 720, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 31.ase",
+    "frame": { "x": 2240, "y": 720, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 32.ase",
+    "frame": { "x": 0, "y": 960, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 33.ase",
+    "frame": { "x": 320, "y": 960, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 34.ase",
+    "frame": { "x": 640, "y": 960, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 35.ase",
+    "frame": { "x": 960, "y": 960, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 36.ase",
+    "frame": { "x": 1280, "y": 960, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 37.ase",
+    "frame": { "x": 1600, "y": 960, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 38.ase",
+    "frame": { "x": 1920, "y": 960, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 39.ase",
+    "frame": { "x": 2240, "y": 960, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 40.ase",
+    "frame": { "x": 0, "y": 1200, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 41.ase",
+    "frame": { "x": 320, "y": 1200, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 42.ase",
+    "frame": { "x": 640, "y": 1200, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 43.ase",
+    "frame": { "x": 960, "y": 1200, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 44.ase",
+    "frame": { "x": 1280, "y": 1200, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 45.ase",
+    "frame": { "x": 1600, "y": 1200, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 46.ase",
+    "frame": { "x": 1920, "y": 1200, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 47.ase",
+    "frame": { "x": 2240, "y": 1200, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 48.ase",
+    "frame": { "x": 0, "y": 1440, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 49.ase",
+    "frame": { "x": 320, "y": 1440, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 50.ase",
+    "frame": { "x": 640, "y": 1440, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 51.ase",
+    "frame": { "x": 960, "y": 1440, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 52.ase",
+    "frame": { "x": 1280, "y": 1440, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 53.ase",
+    "frame": { "x": 1600, "y": 1440, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 54.ase",
+    "frame": { "x": 1920, "y": 1440, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 55.ase",
+    "frame": { "x": 2240, "y": 1440, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 56.ase",
+    "frame": { "x": 0, "y": 1680, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 57.ase",
+    "frame": { "x": 320, "y": 1680, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 58.ase",
+    "frame": { "x": 640, "y": 1680, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 59.ase",
+    "frame": { "x": 960, "y": 1680, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 60.ase",
+    "frame": { "x": 1280, "y": 1680, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 61.ase",
+    "frame": { "x": 1600, "y": 1680, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 62.ase",
+    "frame": { "x": 1920, "y": 1680, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 110
+   },
+   {
+    "filename": "final_universidad 63.ase",
+    "frame": { "x": 2240, "y": 1680, "w": 320, "h": 240 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 320, "h": 240 },
+    "sourceSize": { "w": 320, "h": 240 },
+    "duration": 1800
+   }
+ ],
+ "meta": {
+  "app": "https://github.com/LibreSprite/LibreSprite/",
+  "version": "1.1-dev",
+  "image": "C:\\Users\\victus\\Documents\\Codex\\2026-10-20\\di\\outputs\\Final_universidad\\final_spritesheet.png",
+  "format": "RGBA8888",
+  "size": { "w": 2560, "h": 1920 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "Entrada", "from": 0, "to": 12, "direction": "forward" },
+   { "name": "Salir herido", "from": 13, "to": 52, "direction": "forward" },
+   { "name": "Respirar afuera", "from": 53, "to": 63, "direction": "forward" }
+  ]
+ }
+}

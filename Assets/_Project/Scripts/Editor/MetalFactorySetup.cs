@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.IO;
 using System.Linq;
 using EscapeUNIFRANZ.Hazards;
@@ -51,7 +51,7 @@ namespace EscapeUNIFRANZ.EditorTools
             var texture=Import(Source+"puerta_sprites.png");var sheet=JsonUtility.FromJson<Sheet>(File.ReadAllText(Source+"puerta_sprites.json"));
             var frames=sheet.frames.Select((f,i)=>Save(Sprite.Create(texture,new Rect(f.frame.x,texture.height-f.frame.y-f.frame.h,f.frame.w,f.frame.h),Vector2.one*.5f,32),"Puerta_"+i+".asset")).ToArray();
             var card=Item(MetalFactoryDoor.SecurityCardId,"Tarjeta de seguridad del taller","Autoriza el acceso al taller del piso 4 y mantiene abierta su puerta.",Icon("Assets/_Project/Art/Items/Carnet_Acceso/carnet_simple.png","TarjetaSprite.asset"));
-            var usb=Item("workshop_usb","Memoria USB","Memoria USB recuperada en el taller de mecánica y electrónica.",Icon("Assets/_Project/Art/Items/USB_flash/usb_flash.png","UsbSprite.asset"));
+            var usb=Item("workshop_usb","Memoria USB","Inserta esta memoria USB en los servidores del piso 4 para desactivar las máquinas que fabrican robots.",Icon("Assets/_Project/Art/Items/USB_flash/usb_flash.png","UsbSprite.asset"));
             const string source5="Assets/_Project/Art/Levels/Piso_5_Aulas/Puerta_robots_y_chatarra/";
             var texture5=Import(source5+"puerta_sprites.png");var sheet5=JsonUtility.FromJson<Sheet>(File.ReadAllText(source5+"puerta_sprites.json"));
             var frames5=sheet5.frames.Select((f,i)=>Save(Sprite.Create(texture5,new Rect(f.frame.x,texture5.height-f.frame.y-f.frame.h,f.frame.w,f.frame.h),Vector2.one*.5f,32),"Puerta5_"+i+".asset")).ToArray();
@@ -62,6 +62,7 @@ namespace EscapeUNIFRANZ.EditorTools
             foreach(var item in new[]{card,usb})if(!Enumerable.Range(0,catalog.arraySize).Any(i=>catalog.GetArrayElementAtIndex(i).objectReferenceValue==item))
             {catalog.arraySize++;catalog.GetArrayElementAtIndex(catalog.arraySize-1).objectReferenceValue=item;}
             data.ApplyModifiedPropertiesWithoutUndo();EditorSceneManager.SaveScene(bootstrap);
+            UpperFloorUsbBombSetup.Build();
             AssetDatabase.SaveAssets();Debug.Log("METAL_FACTORY_OK floors=4,5 interval=40 max=6");
         }
         static void BuildFloor(int floor,Sprite[] frames,ItemData card,ItemData usb)
@@ -96,6 +97,7 @@ namespace EscapeUNIFRANZ.EditorTools
             factory.cars=new MiniAutoController[Mathf.Max(0,TimedCartFactory.MapCapacity-originals.Length)];
             factory.routes=new TimedCartFactory.DeliveryRoute[factory.cars.Length];
             var stations=zone.GetComponentsInChildren<WorkshopAssemblyAnimation>().OrderBy(s=>s.transform.position.x).ToArray();
+            factory.stations=stations;
             foreach(var station in stations)station.productionControlled=true;
             for(int i=0;i<factory.cars.Length;i++)
             {

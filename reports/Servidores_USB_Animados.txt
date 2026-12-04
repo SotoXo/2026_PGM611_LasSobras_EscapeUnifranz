@@ -1,0 +1,24 @@
+Servidores USB del taller del piso 4
+
+Se integraron las hojas de sprites de Servidores_animados, a 32 píxeles
+por unidad, con 13 fotogramas por servidor. Se retiró el dibujo estático
+duplicado de los bancos de servidores sin modificar el resto del mapa.
+
+Los servidores tienen cuerpos BoxCollider2D sólidos y un punto frontal
+de interacción accesible. No se puede atravesarlos antes ni después del apagado.
+Se ajustaron los robots y puntos de patrulla que coincidían con sus cuerpos.
+
+E con la memoria USB reproduce su inserción física en el puerto durante
+0,35 segundos y luego inicia la secuencia de colores en ambos bancos.
+La memoria se consume una sola vez y queda visible conectada al servidor.
+Los fotogramas 0-9 duran 160 ms y 10-11 duran 180 ms.
+Al llegar al fotograma 12 (2,31 segundos totales), los servidores permanecen rojos
+y se detienen los brazos y la producción de nuevos carritos.
+
+El avance de la secuencia y el apagado se conservan al guardar y cargar.
+Las partidas que ya tenían la fábrica desactivada muestran el rojo final.
+La interacción se comprobó desde delante de ambos servidores.
+
+Validación: 20 pruebas EditMode aprobadas, 0 fallos.
+Resultados: reports/solid-usb-servers-tests.xml.
+Respaldo anterior: Builds/SolidUsbServersBefore.

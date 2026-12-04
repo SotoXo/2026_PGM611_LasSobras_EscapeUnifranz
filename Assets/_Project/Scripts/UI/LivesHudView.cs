@@ -60,7 +60,7 @@ namespace EscapeUNIFRANZ.UI
         }
         private void LateUpdate()
         {
-            group.alpha=flow!=null&&(flow.CurrentScreen==PresentationScreen.Gameplay||flow.CurrentScreen==PresentationScreen.Defeat) ? 1 : 0;
+            group.alpha=flow!=null&&flow.ShowsGameplayHud ? 1 : 0;
             var rect=(RectTransform)transform;var parent=rect.parent as RectTransform;
             if(parent==null||Screen.width<=0||Screen.height<=0)return;
             var safe=Screen.safeArea;

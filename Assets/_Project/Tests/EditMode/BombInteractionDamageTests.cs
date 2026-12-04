@@ -1,4 +1,4 @@
-using System.Linq;
+﻿using System.Linq;
 using System.Reflection;
 using EscapeUNIFRANZ.Core;
 using EscapeUNIFRANZ.EditorTools;
@@ -33,7 +33,7 @@ namespace EscapeUNIFRANZ.Tests.EditMode
                     Physics2D.SyncTransforms();target=sensor.ResolveCurrent(actor.transform.position);Assert.That(target,Is.SameAs(barrier));target.Interact();Assert.That(session.State.HasItem(GameState.BombItemId),Is.False);Assert.That(session.State.DemolitionBombPlanted(barrier.barrierId),Is.True);
                     actor.transform.position=barrier.transform.position+Vector3.down*distance;
                     Physics2D.SyncTransforms();
-                    session.State.AdvanceWorldTime(4.99f);barrier.RefreshVisuals();Assert.That(session.State.Lives,Is.EqualTo(5));Assert.That(barrier.IsOpen,Is.False);Assert.That(barrier.chargeLabel.text,Does.Contain("1"));
+                    session.State.AdvanceWorldTime(barrier.fuseSeconds-.01f);barrier.RefreshVisuals();Assert.That(session.State.Lives,Is.EqualTo(5));Assert.That(barrier.IsOpen,Is.False);Assert.That(barrier.chargeLabel.text,Does.Contain("1"));
                     session.State.AdvanceWorldTime(.02f);barrier.RefreshVisuals();Assert.That(session.State.Lives,Is.EqualTo(remaining));Assert.That(barrier.IsOpen,Is.True);
                     barrier.RefreshVisuals();Assert.That(session.State.Lives,Is.EqualTo(remaining));session.RestoreState(JsonUtility.FromJson<GameState>(JsonUtility.ToJson(session.State)));barrier.Initialize(context);barrier.RefreshVisuals();Assert.That(session.State.Lives,Is.EqualTo(remaining));
                 }

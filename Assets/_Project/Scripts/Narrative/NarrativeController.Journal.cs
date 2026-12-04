@@ -51,6 +51,8 @@ namespace EscapeUNIFRANZ.Narrative
                 _ => ("Consulta los documentos del sector y examina el dispositivo.", "Acércate al control y usa el escáner. Lee las etiquetas y comprueba energía, red y autorización.")
             };
             string[] actions = detail ? new[] { "VOLVER AL DIARIO" } : new[] { "VER PISTA ADICIONAL", "VOLVER AL DIARIO" };
+            int campaign=System.Array.IndexOf(EscapeUNIFRANZ.Core.CampaignDirector.Ids,state.CurrentObjectiveId);
+            if(campaign>=0)hints=(EscapeUNIFRANZ.Core.CampaignDirector.Texts[campaign],EscapeUNIFRANZ.Core.CampaignDirector.Texts[campaign]+" Abre el plano con M: el marcador OBJ indica el objeto o el acceso que necesitas. En el minimapa, OBJ queda en el borde si está lejos. Las escaleras conectan 5 ↔ 4 ↔ 3; los ascensores de 3 y 4 están fuera de servicio.");
             view.Options("AYUDA DEL OBJETIVO", detail ? hints.Item2 : hints.Item1, actions, index =>
             {
                 if (!detail && index == 0) ShowObjectiveHelp(true);

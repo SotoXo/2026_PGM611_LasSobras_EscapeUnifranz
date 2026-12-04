@@ -30,7 +30,7 @@ namespace EscapeUNIFRANZ.Tests.EditMode
                     session.State.AdvanceWorldTime(2.98f);wall.RefreshVisuals();Assert.That(wall.EyeVisible,Is.False);
                     session.RestoreState(JsonUtility.FromJson<GameState>(JsonUtility.ToJson(session.State)));wall.Initialize(context);Assert.That(wall.IsOpen,Is.True);Assert.That(wall.EyeVisible,Is.False);
                     session.State.AdvanceWorldTime(.02f);wall.RefreshVisuals();Assert.That(wall.EyeVisible,Is.True);Assert.That(wall.eyeVisual.sprite,Is.EqualTo(wall.eyeFrames[0]));
-                    session.State.AdvanceWorldTime(30);wall.RefreshVisuals();Assert.That(wall.eyeVisual.sprite,Is.EqualTo(wall.eyeFrames.Last()));
+                    session.State.AdvanceWorldTime(30);wall.RefreshVisuals();Assert.That(wall.eyeVisual.sprite,Is.EqualTo(wall.eyeFrames[20]));
                     bool PassageBlocked(){Physics2D.SyncTransforms();return Physics2D.BoxCastAll(new Vector2(33.625f,10.5f),new Vector2(.38f,.38f),0,Vector2.up,1.7f).Any(h=>!h.collider.isTrigger);}
                 }
             }

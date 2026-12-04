@@ -44,6 +44,8 @@ namespace EscapeUNIFRANZ.Hazards
         private readonly List<Renderer> renderers = new List<Renderer>();
         private Behaviour[] visualEffects;
         private SpriteRenderer[] bodyVisuals;
+        private readonly Dictionary<SpriteRenderer,float> bodyAlpha = new Dictionary<SpriteRenderer,float>();
+        public const float DarkBodyOpacity = .3f;
         private bool beamVisible = true;
         private float visibleUntil = float.NegativeInfinity;
         internal const float FlashlightMemorySeconds = 1.5f;
@@ -106,6 +108,7 @@ namespace EscapeUNIFRANZ.Hazards
             bodyVisuals = GetComponentsInChildren<SpriteRenderer>(true)
                 .Where(renderer => renderer.enabled || (HasCarArt && renderer == carVisual))
                 .ToArray();
+            foreach(var body in bodyVisuals)if(!bodyAlpha.ContainsKey(body))bodyAlpha.Add(body,body.color.a);
             GetComponentsInChildren(true, renderers);
             visualEffects = GetComponentsInChildren<Light2D>(true).Cast<Behaviour>()
                 .Concat(GetComponentsInChildren<ShadowCaster2D>(true))
@@ -160,12 +163,22 @@ namespace EscapeUNIFRANZ.Hazards
 
         private void SetBeamVisibility(bool visible)
         {
-            if (beamVisible == visible || visualEffects == null) return;
             beamVisible = visible;
             foreach (var renderer in renderers)
-                if (renderer != null) renderer.forceRenderingOff = !visible;
+                if (renderer != null && !(renderer is SpriteRenderer sprite && bodyAlpha.ContainsKey(sprite))) renderer.forceRenderingOff = !visible;
+            ApplyBodyOpacity();
+            if(visualEffects==null)return;
             foreach (var effect in visualEffects)
                 if (effect != null) effect.enabled = visible;
+        }
+        private void ApplyBodyOpacity()
+        {
+            foreach(var pair in bodyAlpha)
+            {
+                if(pair.Key==null)continue;
+                var color=pair.Key.color;color.a=pair.Value*(beamVisible?1f:DarkBodyOpacity);pair.Key.color=color;
+                // forceRenderingOff belongs to scene/stair hiding; never clear it for a faint body.
+            }
         }
 
         public MobileThreatState State { get; private set; }=MobileThreatState.Patrol;
@@ -210,6 +223,7 @@ namespace EscapeUNIFRANZ.Hazards
 
         private void LateUpdate()
         {
+            ApplyBodyOpacity();
             if (!HasCarArt || mode == null || !mode.AllowsMovement)
                 return;
             directionalArtTime += Time.deltaTime;

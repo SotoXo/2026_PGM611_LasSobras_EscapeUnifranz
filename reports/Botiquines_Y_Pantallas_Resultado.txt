@@ -1,0 +1,15 @@
+BOTIQUINES Y PANTALLAS DE RESULTADO — 4 de diciembre de 2026
+
+Los botiquines murales de planta baja, piso 4 y piso 5 se ajustaron a escala 0,6, buscando un tramo accesible sin muebles que los tapen y dibujándolos por delante del muro. Su interacción, animación de apertura, curación de cinco vidas y uso único se mantienen.
+Las pantallas de resultado usan perdiste.png y victoria.png de Art/UI/Perdiste_Victoria/Pantallas_victoria_derrota, con filtrado Point y sin compresión.
+Se conserva el diseño nativo de 640x360 y su proporción. En otras proporciones aparecen bandas negras, sin estirar el dibujo.
+Los cuatro botones mantienen las acciones originales: Reintentar, Salir al menú, Créditos y Volver al menú. Tienen sprites normales, resaltados y presionados, navegación con teclado y respuesta a puntero/tacto.
+Los paneles anteriores quedan ocultos y el HUD de vidas ya no se muestra sobre la pantalla de derrota. La espera de dos segundos antes de mostrar Perdiste y la cinemática antes de Victoria se conservan.
+Los overlays de alarma y cinemática se desactivan completamente cuando no se usan, con transparencia inicial explícita para la alarma.
+
+VERIFICACIÓN
+32 pruebas finales relacionadas con resultado, botiquines, refuerzos, curación, salida y cinemática: todas correctas.
+La revisión general anterior al último ajuste de altura obtuvo 464 correctas de 465: solo permanece el fallo previo del PNG/escena del piso 4.
+Se generaron y revisaron capturas de las pantallas en 1280x720 y 1280x960, y acercamientos a los botiquines. Los acercamientos de escenario usan material sin iluminación para inspeccionar la posición y el orden de dibujo.
+Capturas disponibles en reports/OutcomePreview.
+Las escenas se exportaron verificando cambios concurrentes, referencias y coincidencia con la copia validada. No se reconstruyeron ejecutables ni se creó un commit.

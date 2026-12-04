@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="11" result="Passed" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-04 12:47:36Z" end-time="2026-12-04 12:47:41Z" duration="5,8085163">
+  <test-suite type="TestSuite" id="1000" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="455" result="Passed" start-time="2026-12-04 12:47:36Z" end-time="2026-12-04 12:47:41Z" duration="5.808516" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1589" name="EscapeUNIFRANZ.Tests.EditMode.dll" fullname="D:/Unity/EscapeGrupo/Builds/ElevatorSelectorProject/Library/ScriptAssemblies/EscapeUNIFRANZ.Tests.EditMode.dll" runstate="Runnable" testcasecount="455" result="Passed" start-time="2026-12-04 12:47:36Z" end-time="2026-12-04 12:47:41Z" duration="5.797460" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="2696" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1590" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="455" result="Passed" start-time="2026-12-04 12:47:36Z" end-time="2026-12-04 12:47:41Z" duration="5.793764" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1591" name="Tests" fullname="EscapeUNIFRANZ.Tests" runstate="Runnable" testcasecount="455" result="Passed" start-time="2026-12-04 12:47:36Z" end-time="2026-12-04 12:47:41Z" duration="5.790608" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1592" name="EditMode" fullname="EscapeUNIFRANZ.Tests.EditMode" runstate="Runnable" testcasecount="455" result="Passed" start-time="2026-12-04 12:47:36Z" end-time="2026-12-04 12:47:41Z" duration="5.787525" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1006" name="AlarmReinforcementsTests" fullname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests" classname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-04 12:47:36Z" end-time="2026-12-04 12:47:41Z" duration="5.777564" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1014" name="FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits" fullname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests.FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits" classname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-04 12:47:36Z" end-time="2026-12-04 12:47:39Z" duration="3.920565" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1007" name="FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits(&quot;Z00_Entrada&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests.FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits(&quot;Z00_Entrada&quot;)" methodname="FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits" classname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests" runstate="Runnable" seed="70876785" result="Passed" start-time="2026-12-04 12:47:36Z" end-time="2026-12-04 12:47:36Z" duration="0.905652" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1008" name="FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits(&quot;Z01_Hall&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests.FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits(&quot;Z01_Hall&quot;)" methodname="FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits" classname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests" runstate="Runnable" seed="545099738" result="Passed" start-time="2026-12-04 12:47:36Z" end-time="2026-12-04 12:47:37Z" duration="0.579511" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1009" name="FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits(&quot;Z02_ARCA&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests.FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits(&quot;Z02_ARCA&quot;)" methodname="FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits" classname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests" runstate="Runnable" seed="1167434827" result="Passed" start-time="2026-12-04 12:47:37Z" end-time="2026-12-04 12:47:38Z" duration="0.590446" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1010" name="FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits(&quot;Z07_Aula2&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests.FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits(&quot;Z07_Aula2&quot;)" methodname="FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits" classname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests" runstate="Runnable" seed="155312409" result="Passed" start-time="2026-12-04 12:47:38Z" end-time="2026-12-04 12:47:38Z" duration="0.264148" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1011" name="FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits(&quot;Z08_Piso3Aulas&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests.FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits(&quot;Z08_Piso3Aulas&quot;)" methodname="FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits" classname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests" runstate="Runnable" seed="1196359566" result="Passed" start-time="2026-12-04 12:47:38Z" end-time="2026-12-04 12:47:39Z" duration="0.787450" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1012" name="FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits(&quot;Z09_Piso4Aulas&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests.FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits(&quot;Z09_Piso4Aulas&quot;)" methodname="FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits" classname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests" runstate="Runnable" seed="1114785329" result="Passed" start-time="2026-12-04 12:47:39Z" end-time="2026-12-04 12:47:39Z" duration="0.429161" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1013" name="FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits(&quot;Z10_Piso5Aulas&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests.FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits(&quot;Z10_Piso5Aulas&quot;)" methodname="FiveSeparatedGuardsAppearOnlyDuringAlarmAndStayDefeatedAcrossVisits" classname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests" runstate="Runnable" seed="1623614033" result="Passed" start-time="2026-12-04 12:47:39Z" end-time="2026-12-04 12:47:39Z" duration="0.348478" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1019" name="WallCabinetRestoresAllFiveLivesAndDoesNotWasteFullHealthSupplies" fullname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests.WallCabinetRestoresAllFiveLivesAndDoesNotWasteFullHealthSupplies" classname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-04 12:47:39Z" end-time="2026-12-04 12:47:41Z" duration="1.852623" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1015" name="WallCabinetRestoresAllFiveLivesAndDoesNotWasteFullHealthSupplies(&quot;Z00_Entrada&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests.WallCabinetRestoresAllFiveLivesAndDoesNotWasteFullHealthSupplies(&quot;Z00_Entrada&quot;)" methodname="WallCabinetRestoresAllFiveLivesAndDoesNotWasteFullHealthSupplies" classname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests" runstate="Runnable" seed="856561043" result="Passed" start-time="2026-12-04 12:47:39Z" end-time="2026-12-04 12:47:40Z" duration="0.631087" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1016" name="WallCabinetRestoresAllFiveLivesAndDoesNotWasteFullHealthSupplies(&quot;Z01_Hall&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests.WallCabinetRestoresAllFiveLivesAndDoesNotWasteFullHealthSupplies(&quot;Z01_Hall&quot;)" methodname="WallCabinetRestoresAllFiveLivesAndDoesNotWasteFullHealthSupplies" classname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests" runstate="Runnable" seed="19016912" result="Passed" start-time="2026-12-04 12:47:40Z" end-time="2026-12-04 12:47:41Z" duration="0.563120" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1017" name="WallCabinetRestoresAllFiveLivesAndDoesNotWasteFullHealthSupplies(&quot;Z02_ARCA&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests.WallCabinetRestoresAllFiveLivesAndDoesNotWasteFullHealthSupplies(&quot;Z02_ARCA&quot;)" methodname="WallCabinetRestoresAllFiveLivesAndDoesNotWasteFullHealthSupplies" classname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests" runstate="Runnable" seed="993115212" result="Passed" start-time="2026-12-04 12:47:41Z" end-time="2026-12-04 12:47:41Z" duration="0.595924" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1018" name="WallCabinetRestoresAllFiveLivesAndDoesNotWasteFullHealthSupplies(&quot;Z09_Piso4Aulas&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests.WallCabinetRestoresAllFiveLivesAndDoesNotWasteFullHealthSupplies(&quot;Z09_Piso4Aulas&quot;)" methodname="WallCabinetRestoresAllFiveLivesAndDoesNotWasteFullHealthSupplies" classname="EscapeUNIFRANZ.Tests.EditMode.AlarmReinforcementsTests" runstate="Runnable" seed="477903743" result="Passed" start-time="2026-12-04 12:47:41Z" end-time="2026-12-04 12:47:41Z" duration="0.059367" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                  <output><![CDATA[Saving results to: C:/Users/victus/AppData/LocalLow/UNIFRANZ/EscapeUNIFRANZ\TestResults.xml
+]]></output>
+                </test-case>
+              </test-suite>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

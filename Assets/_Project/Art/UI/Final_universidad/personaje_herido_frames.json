@@ -1,0 +1,87 @@
+{ "frames": [
+   {
+    "filename": "personaje_herido 0.ase",
+    "frame": { "x": 0, "y": 0, "w": 23, "h": 27 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 23, "h": 27 },
+    "sourceSize": { "w": 23, "h": 27 },
+    "duration": 180
+   },
+   {
+    "filename": "personaje_herido 1.ase",
+    "frame": { "x": 23, "y": 0, "w": 23, "h": 27 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 23, "h": 27 },
+    "sourceSize": { "w": 23, "h": 27 },
+    "duration": 200
+   },
+   {
+    "filename": "personaje_herido 2.ase",
+    "frame": { "x": 46, "y": 0, "w": 23, "h": 27 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 23, "h": 27 },
+    "sourceSize": { "w": 23, "h": 27 },
+    "duration": 180
+   },
+   {
+    "filename": "personaje_herido 3.ase",
+    "frame": { "x": 69, "y": 0, "w": 23, "h": 27 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 23, "h": 27 },
+    "sourceSize": { "w": 23, "h": 27 },
+    "duration": 250
+   },
+   {
+    "filename": "personaje_herido 4.ase",
+    "frame": { "x": 92, "y": 0, "w": 23, "h": 27 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 23, "h": 27 },
+    "sourceSize": { "w": 23, "h": 27 },
+    "duration": 250
+   },
+   {
+    "filename": "personaje_herido 5.ase",
+    "frame": { "x": 115, "y": 0, "w": 23, "h": 27 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 23, "h": 27 },
+    "sourceSize": { "w": 23, "h": 27 },
+    "duration": 250
+   },
+   {
+    "filename": "personaje_herido 6.ase",
+    "frame": { "x": 138, "y": 0, "w": 23, "h": 27 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 23, "h": 27 },
+    "sourceSize": { "w": 23, "h": 27 },
+    "duration": 250
+   },
+   {
+    "filename": "personaje_herido 7.ase",
+    "frame": { "x": 161, "y": 0, "w": 23, "h": 27 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 23, "h": 27 },
+    "sourceSize": { "w": 23, "h": 27 },
+    "duration": 900
+   }
+ ],
+ "meta": {
+  "app": "https://github.com/LibreSprite/LibreSprite/",
+  "version": "1.1-dev",
+  "image": "C:\\Users\\victus\\Documents\\Codex\\2026-10-20\\di\\outputs\\Final_universidad\\personaje_herido_spritesheet.png",
+  "format": "RGBA8888",
+  "size": { "w": 184, "h": 27 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "Caminar herido", "from": 0, "to": 3, "direction": "forward" },
+   { "name": "Respirar", "from": 4, "to": 7, "direction": "forward" }
+  ]
+ }
+}

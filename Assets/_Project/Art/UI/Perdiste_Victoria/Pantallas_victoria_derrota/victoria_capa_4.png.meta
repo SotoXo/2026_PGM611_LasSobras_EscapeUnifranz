@@ -1,0 +1,676 @@
+fileFormatVersion: 2
+guid: 8581ce3bb7ec4034c86dace3e4722cb2
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5583368634279311838
+    second: victoria_capa_4_0
+  - first:
+      213: 618685901464727111
+    second: victoria_capa_4_1
+  - first:
+      213: 6230117118577496758
+    second: victoria_capa_4_2
+  - first:
+      213: -5413856003086252993
+    second: victoria_capa_4_3
+  - first:
+      213: -8274613407648528000
+    second: victoria_capa_4_4
+  - first:
+      213: -268278580487330799
+    second: victoria_capa_4_5
+  - first:
+      213: -3846129988678857705
+    second: victoria_capa_4_6
+  - first:
+      213: 7118777291300314706
+    second: victoria_capa_4_7
+  - first:
+      213: 7902556042356917908
+    second: victoria_capa_4_8
+  - first:
+      213: -1042746601234095937
+    second: victoria_capa_4_9
+  - first:
+      213: 2484066777101587679
+    second: victoria_capa_4_10
+  - first:
+      213: 5473929036291753454
+    second: victoria_capa_4_11
+  - first:
+      213: -7534098388145737561
+    second: victoria_capa_4_12
+  - first:
+      213: 3137427502048101361
+    second: victoria_capa_4_13
+  - first:
+      213: 8830423957836196964
+    second: victoria_capa_4_14
+  - first:
+      213: 4851684918333253329
+    second: victoria_capa_4_15
+  - first:
+      213: 1050232546836859156
+    second: victoria_capa_4_16
+  - first:
+      213: -8825224752587195907
+    second: victoria_capa_4_17
+  - first:
+      213: 6347116702691256197
+    second: victoria_capa_4_18
+  - first:
+      213: -2482129296865563537
+    second: victoria_capa_4_19
+  - first:
+      213: 5897266995664054128
+    second: victoria_capa_4_20
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: victoria_capa_4_0
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed9b640e03c1c7d40800000000000000
+      internalID: 5583368634279311838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_1
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74ee858ac83069800800000000000000
+      internalID: 618685901464727111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_2
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 52
+        width: 12
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b254e1c282d57650800000000000000
+      internalID: 6230117118577496758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_3
+      rect:
+        serializedVersion: 2
+        x: 188
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f348de626ae1ed4b0800000000000000
+      internalID: -5413856003086252993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_4
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 089cc6f42faaa2d80800000000000000
+      internalID: -8274613407648528000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_5
+      rect:
+        serializedVersion: 2
+        x: 212
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 114e43d6d02e64cf0800000000000000
+      internalID: -268278580487330799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_6
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71cc1d8272dcf9ac0800000000000000
+      internalID: -3846129988678857705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_7
+      rect:
+        serializedVersion: 2
+        x: 236
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25e9213ca3afac260800000000000000
+      internalID: 7118777291300314706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_8
+      rect:
+        serializedVersion: 2
+        x: 356
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4960d4ad9d48bad60800000000000000
+      internalID: 7902556042356917908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_9
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb022baad7b6781f0800000000000000
+      internalID: -1042746601234095937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_10
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd45d77929d297220800000000000000
+      internalID: 2484066777101587679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_11
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee5cdd5d47d47fb40800000000000000
+      internalID: 5473929036291753454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_12
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a0fabfee61817790800000000000000
+      internalID: -7534098388145737561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_13
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f34e18b0b16a8b20800000000000000
+      internalID: 3137427502048101361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_14
+      rect:
+        serializedVersion: 2
+        x: 440
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46cece6ddc7fb8a70800000000000000
+      internalID: 8830423957836196964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_15
+      rect:
+        serializedVersion: 2
+        x: 452
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d6af575ab5a45340800000000000000
+      internalID: 4851684918333253329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_16
+      rect:
+        serializedVersion: 2
+        x: 476
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 419c3cddfec239e00800000000000000
+      internalID: 1050232546836859156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_17
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df93e0778d0868580800000000000000
+      internalID: -8825224752587195907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_18
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5876cdb330d751850800000000000000
+      internalID: 6347116702691256197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_19
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 52
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6cecbd2e84bd8dd0800000000000000
+      internalID: -2482129296865563537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: victoria_capa_4_20
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 66
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 077e036661d47d150800000000000000
+      internalID: 5897266995664054128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      victoria_capa_4_0: 5583368634279311838
+      victoria_capa_4_1: 618685901464727111
+      victoria_capa_4_10: 2484066777101587679
+      victoria_capa_4_11: 5473929036291753454
+      victoria_capa_4_12: -7534098388145737561
+      victoria_capa_4_13: 3137427502048101361
+      victoria_capa_4_14: 8830423957836196964
+      victoria_capa_4_15: 4851684918333253329
+      victoria_capa_4_16: 1050232546836859156
+      victoria_capa_4_17: -8825224752587195907
+      victoria_capa_4_18: 6347116702691256197
+      victoria_capa_4_19: -2482129296865563537
+      victoria_capa_4_2: 6230117118577496758
+      victoria_capa_4_20: 5897266995664054128
+      victoria_capa_4_3: -5413856003086252993
+      victoria_capa_4_4: -8274613407648528000
+      victoria_capa_4_5: -268278580487330799
+      victoria_capa_4_6: -3846129988678857705
+      victoria_capa_4_7: 7118777291300314706
+      victoria_capa_4_8: 7902556042356917908
+      victoria_capa_4_9: -1042746601234095937
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

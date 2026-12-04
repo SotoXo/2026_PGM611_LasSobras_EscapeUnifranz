@@ -46,7 +46,8 @@ namespace EscapeUNIFRANZ.World
             ElevatorAccess.IsAuthorized(session?.State, index) && sceneFlow.CanLoadZone(ElevatorAccess.Floors[index].Zone);
         public string NextFloorRequirement => !ElevatorAccess.CircuitSolved(session?.State) ? "Repara el circuito de planta baja." :
             !ElevatorAccess.ExpressRepaired(session?.State) ? "Busca el kit del piso 2 e instálalo en su ascensor para subir al piso 5." : "Pisos 3 y 4 fuera de servicio. Piso 5 habilitado.";
-        public override bool CanInteract => sceneFlow?.IsTransitioning != true && base.CanInteract;
+        public bool IsOutOfServiceElevator => elevatorAnimation!=null&&(ElevatorAccess.FloorIndex(GetComponentInParent<ZoneContext>()?.ZoneId??session?.ActiveZone?.ZoneId)==2||ElevatorAccess.FloorIndex(GetComponentInParent<ZoneContext>()?.ZoneId??session?.ActiveZone?.ZoneId)==3);
+        public override bool CanInteract => !IsOutOfServiceElevator && sceneFlow?.IsTransitioning != true && base.CanInteract;
         private ElevatorCircuit circuit;
         private GameState circuitState;
         private bool HasCircuit => elevatorPanel != null;
@@ -78,6 +79,7 @@ namespace EscapeUNIFRANZ.World
         {
             get
             {
+                if(IsOutOfServiceElevator)return "Ascensor fuera de servicio · Usa las escaleras";
                 if (HasCircuit && !CircuitSolved) return "[E] Revisar circuito del ascensor";
                 if (elevatorAnimation != null)
                 {
@@ -95,8 +97,8 @@ namespace EscapeUNIFRANZ.World
                 return string.IsNullOrEmpty(accessLabel) ? "[E] Abrir" : "[E] Entrar a " + accessLabel;
             }
         }
-        public EscapeUNIFRANZ.Map.MinimapExitState MapExitState => IsUnlocked ? EscapeUNIFRANZ.Map.MinimapExitState.Available : Time.time<alarmLockUntil || lockState==DoorLockState.Locked || lockState==DoorLockState.DisabledByAI ? EscapeUNIFRANZ.Map.MinimapExitState.Blocked : EscapeUNIFRANZ.Map.MinimapExitState.Conditional;
-        public string MapStatus => IsUnlocked ? "Disponible" : Time.time<alarmLockUntil ? "Alarma temporal" : "Requiere condición";
+        public EscapeUNIFRANZ.Map.MinimapExitState MapExitState => IsOutOfServiceElevator?EscapeUNIFRANZ.Map.MinimapExitState.Blocked:IsUnlocked ? EscapeUNIFRANZ.Map.MinimapExitState.Available : Time.time<alarmLockUntil || lockState==DoorLockState.Locked || lockState==DoorLockState.DisabledByAI ? EscapeUNIFRANZ.Map.MinimapExitState.Blocked : EscapeUNIFRANZ.Map.MinimapExitState.Conditional;
+        public string MapStatus => IsOutOfServiceElevator?"Fuera de servicio · usa las escaleras":IsUnlocked ? "Disponible" : Time.time<alarmLockUntil ? "Alarma temporal" : "Requiere condición";
 
         public GameFlagId RequiredFlag => requiredFlag;
         public string TargetZoneId => targetZoneId;
@@ -106,7 +108,7 @@ namespace EscapeUNIFRANZ.World
         public void ResetEncounter() { alarmLockUntil = 0f; }
         private void OnRespawnFinished(bool success) { if(success) ResetEncounter(); }
         private void OnDestroy() { if(sceneFlow!=null) sceneFlow.RespawnFinished-=OnRespawnFinished; }
-        public bool IsUnlocked => Time.time>=alarmLockUntil && lockState != DoorLockState.Locked && RequirementsMet &&
+        public bool IsUnlocked => !IsOutOfServiceElevator && Time.time>=alarmLockUntil && lockState != DoorLockState.Locked && RequirementsMet &&
             (HasCircuit ? CircuitSolved : Meets(requiredFlag)) &&
             (elevatorAnimation != null || ElevatorAccess.CanEnter(session?.State, targetZoneId));
         private bool Meets(GameFlagId flag)=>flag==GameFlagId.None || session?.State.HasFlag(flag)==true;

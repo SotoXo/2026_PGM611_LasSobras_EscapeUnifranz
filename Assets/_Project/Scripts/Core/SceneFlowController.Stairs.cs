@@ -15,6 +15,8 @@ namespace EscapeUNIFRANZ.Core
             if (session.State.CurrentZoneId != source ||
                 ((Vector2)stairs.transform.position - playerBody.position).sqrMagnitude > 9f) return false;
             string target = "piso" + (stairs.floor + (descending ? -1 : 1)) + "_aulas";
+            if(target=="piso3_aulas"&&!session.State.CanEnterCampaignThirdFloor)
+            {session.ShowMessage("Apaga la fábrica del piso 4 y encuentra la llave del piso 3 antes de bajar.");return false;}
             if (zoneCatalog == null || !zoneCatalog.TryResolveScene(target, out string path, out _)) return false;
             if (!zoneCatalog.TryResolveScene(source, out stairDepartureScene, out _)) return false;
             stairDepartureZone = source;

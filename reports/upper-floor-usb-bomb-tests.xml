@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="20" result="Passed" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-03 20:28:35Z" end-time="2026-12-03 20:28:38Z" duration="2,8205813">
+  <test-suite type="TestSuite" id="1000" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="436" result="Passed" start-time="2026-12-03 20:28:35Z" end-time="2026-12-03 20:28:38Z" duration="2.820581" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1565" name="EscapeUNIFRANZ.Tests.EditMode.dll" fullname="D:/Unity/EscapeGrupo/Library/ScriptAssemblies/EscapeUNIFRANZ.Tests.EditMode.dll" runstate="Runnable" testcasecount="436" result="Passed" start-time="2026-12-03 20:28:35Z" end-time="2026-12-03 20:28:38Z" duration="2.724945" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="17808" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1566" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="436" result="Passed" start-time="2026-12-03 20:28:35Z" end-time="2026-12-03 20:28:38Z" duration="2.638310" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1567" name="Tests" fullname="EscapeUNIFRANZ.Tests" runstate="Runnable" testcasecount="436" result="Passed" start-time="2026-12-03 20:28:35Z" end-time="2026-12-03 20:28:38Z" duration="2.535325" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1568" name="EditMode" fullname="EscapeUNIFRANZ.Tests.EditMode" runstate="Runnable" testcasecount="436" result="Passed" start-time="2026-12-03 20:28:35Z" end-time="2026-12-03 20:28:38Z" duration="2.438283" total="20" passed="20" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1024" name="BombArtTests" fullname="EscapeUNIFRANZ.Tests.EditMode.BombArtTests" classname="EscapeUNIFRANZ.Tests.EditMode.BombArtTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 20:28:35Z" end-time="2026-12-03 20:28:36Z" duration="0.881420" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1026" name="AttachedBombSequenceKeepsTheScrapPositionAndTheAuthoredTiming" fullname="EscapeUNIFRANZ.Tests.EditMode.BombArtTests.AttachedBombSequenceKeepsTheScrapPositionAndTheAuthoredTiming" methodname="AttachedBombSequenceKeepsTheScrapPositionAndTheAuthoredTiming" classname="EscapeUNIFRANZ.Tests.EditMode.BombArtTests" runstate="Runnable" seed="645323133" result="Passed" start-time="2026-12-03 20:28:35Z" end-time="2026-12-03 20:28:36Z" duration="0.321625" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1025" name="InventoryUsesTheProvidedEightPixelBombAndTheWallUsesItsAnimation" fullname="EscapeUNIFRANZ.Tests.EditMode.BombArtTests.InventoryUsesTheProvidedEightPixelBombAndTheWallUsesItsAnimation" methodname="InventoryUsesTheProvidedEightPixelBombAndTheWallUsesItsAnimation" classname="EscapeUNIFRANZ.Tests.EditMode.BombArtTests" runstate="Runnable" seed="1469721640" result="Passed" start-time="2026-12-03 20:28:36Z" end-time="2026-12-03 20:28:36Z" duration="0.442894" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1027" name="BombInteractionDamageTests" fullname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests" classname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 20:28:36Z" end-time="2026-12-03 20:28:36Z" duration="0.175032" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1030" name="EPlacesThroughOwnDebrisAndBlastDealsFourHeartsOnlyOnce" fullname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests.EPlacesThroughOwnDebrisAndBlastDealsFourHeartsOnlyOnce" classname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 20:28:36Z" end-time="2026-12-03 20:28:36Z" duration="0.148771" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1028" name="EPlacesThroughOwnDebrisAndBlastDealsFourHeartsOnlyOnce(0.9f,1)" fullname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests.EPlacesThroughOwnDebrisAndBlastDealsFourHeartsOnlyOnce(0.9f,1)" methodname="EPlacesThroughOwnDebrisAndBlastDealsFourHeartsOnlyOnce" classname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests" runstate="Runnable" seed="1476747025" result="Passed" start-time="2026-12-03 20:28:36Z" end-time="2026-12-03 20:28:36Z" duration="0.089023" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1029" name="EPlacesThroughOwnDebrisAndBlastDealsFourHeartsOnlyOnce(2.1f,5)" fullname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests.EPlacesThroughOwnDebrisAndBlastDealsFourHeartsOnlyOnce(2.1f,5)" methodname="EPlacesThroughOwnDebrisAndBlastDealsFourHeartsOnlyOnce" classname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests" runstate="Runnable" seed="989612950" result="Passed" start-time="2026-12-03 20:28:36Z" end-time="2026-12-03 20:28:36Z" duration="0.052521" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1031" name="MultiHeartDamageClampsAtZeroAndUpdatesHudOnce" fullname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests.MultiHeartDamageClampsAtZeroAndUpdatesHudOnce" methodname="MultiHeartDamageClampsAtZeroAndUpdatesHudOnce" classname="EscapeUNIFRANZ.Tests.EditMode.BombInteractionDamageTests" runstate="Runnable" seed="569200994" result="Passed" start-time="2026-12-03 20:28:36Z" end-time="2026-12-03 20:28:36Z" duration="0.001059" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1032" name="BombMineSeparationTests" fullname="EscapeUNIFRANZ.Tests.EditMode.BombMineSeparationTests" classname="EscapeUNIFRANZ.Tests.EditMode.BombMineSeparationTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-03 20:28:36Z" end-time="2026-12-03 20:28:37Z" duration="0.451465" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1036" name="CatalogHasSeparateBombAndMineWithoutReusingTheMineIconForTheBomb" fullname="EscapeUNIFRANZ.Tests.EditMode.BombMineSeparationTests.CatalogHasSeparateBombAndMineWithoutReusingTheMineIconForTheBomb" methodname="CatalogHasSeparateBombAndMineWithoutReusingTheMineIconForTheBomb" classname="EscapeUNIFRANZ.Tests.EditMode.BombMineSeparationTests" runstate="Runnable" seed="1794176943" result="Passed" start-time="2026-12-03 20:28:36Z" end-time="2026-12-03 20:28:36Z" duration="0.004957" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1035" name="FifthFloorBombClearsOnlyScrapAndRemainsOpenAfterReload" fullname="EscapeUNIFRANZ.Tests.EditMode.BombMineSeparationTests.FifthFloorBombClearsOnlyScrapAndRemainsOpenAfterReload" methodname="FifthFloorBombClearsOnlyScrapAndRemainsOpenAfterReload" classname="EscapeUNIFRANZ.Tests.EditMode.BombMineSeparationTests" runstate="Runnable" seed="67168899" result="Passed" start-time="2026-12-03 20:28:36Z" end-time="2026-12-03 20:28:36Z" duration="0.119775" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1037" name="FourthFloorHasASpareButtonForTheSeparateThirdFloorBomb" fullname="EscapeUNIFRANZ.Tests.EditMode.BombMineSeparationTests.FourthFloorHasASpareButtonForTheSeparateThirdFloorBomb" methodname="FourthFloorHasASpareButtonForTheSeparateThirdFloorBomb" classname="EscapeUNIFRANZ.Tests.EditMode.BombMineSeparationTests" runstate="Runnable" seed="296081658" result="Passed" start-time="2026-12-03 20:28:36Z" end-time="2026-12-03 20:28:37Z" duration="0.292099" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1034" name="MineCannotReplaceDemolitionBombOrLoseItselfOnAttempt" fullname="EscapeUNIFRANZ.Tests.EditMode.BombMineSeparationTests.MineCannotReplaceDemolitionBombOrLoseItselfOnAttempt" methodname="MineCannotReplaceDemolitionBombOrLoseItselfOnAttempt" classname="EscapeUNIFRANZ.Tests.EditMode.BombMineSeparationTests" runstate="Runnable" seed="1441164924" result="Passed" start-time="2026-12-03 20:28:37Z" end-time="2026-12-03 20:28:37Z" duration="0.002192" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1033" name="TwoRecipesProduceDistinctItemsAndSurviveSaving" fullname="EscapeUNIFRANZ.Tests.EditMode.BombMineSeparationTests.TwoRecipesProduceDistinctItemsAndSurviveSaving" methodname="TwoRecipesProduceDistinctItemsAndSurviveSaving" classname="EscapeUNIFRANZ.Tests.EditMode.BombMineSeparationTests" runstate="Runnable" seed="1164966517" result="Passed" start-time="2026-12-03 20:28:37Z" end-time="2026-12-03 20:28:37Z" duration="0.005215" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+            </test-suite>
+            <test-suite type="TestFixture" id="1313" name="MetalFactoryTests" fullname="EscapeUNIFRANZ.Tests.EditMode.MetalFactoryTests" classname="EscapeUNIFRANZ.Tests.EditMode.MetalFactoryTests" runstate="Runnable" testcasecount="3" result="Passed" start-time="2026-12-03 20:28:37Z" end-time="2026-12-03 20:28:37Z" duration="0.605023" total="3" passed="3" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1314" name="CarsCanNavigateThroughTheDoorWhileItStillBlocksThePlayer" fullname="EscapeUNIFRANZ.Tests.EditMode.MetalFactoryTests.CarsCanNavigateThroughTheDoorWhileItStillBlocksThePlayer" methodname="CarsCanNavigateThroughTheDoorWhileItStillBlocksThePlayer" classname="EscapeUNIFRANZ.Tests.EditMode.MetalFactoryTests" runstate="Runnable" seed="1257567759" result="Passed" start-time="2026-12-03 20:28:37Z" end-time="2026-12-03 20:28:37Z" duration="0.009916" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1317" name="ProductionWaitsFortySecondsStopsAtSixAndDoesNotResumeAfterKills" fullname="EscapeUNIFRANZ.Tests.EditMode.MetalFactoryTests.ProductionWaitsFortySecondsStopsAtSixAndDoesNotResumeAfterKills" classname="EscapeUNIFRANZ.Tests.EditMode.MetalFactoryTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-03 20:28:37Z" end-time="2026-12-03 20:28:37Z" duration="0.576571" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1315" name="ProductionWaitsFortySecondsStopsAtSixAndDoesNotResumeAfterKills(4,&quot;Z09_Piso4Aulas&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.MetalFactoryTests.ProductionWaitsFortySecondsStopsAtSixAndDoesNotResumeAfterKills(4,&quot;Z09_Piso4Aulas&quot;)" methodname="ProductionWaitsFortySecondsStopsAtSixAndDoesNotResumeAfterKills" classname="EscapeUNIFRANZ.Tests.EditMode.MetalFactoryTests" runstate="Runnable" seed="870450310" result="Passed" start-time="2026-12-03 20:28:37Z" end-time="2026-12-03 20:28:37Z" duration="0.314264" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1316" name="ProductionWaitsFortySecondsStopsAtSixAndDoesNotResumeAfterKills(5,&quot;Z10_Piso5Aulas&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.MetalFactoryTests.ProductionWaitsFortySecondsStopsAtSixAndDoesNotResumeAfterKills(5,&quot;Z10_Piso5Aulas&quot;)" methodname="ProductionWaitsFortySecondsStopsAtSixAndDoesNotResumeAfterKills" classname="EscapeUNIFRANZ.Tests.EditMode.MetalFactoryTests" runstate="Runnable" seed="279246464" result="Passed" start-time="2026-12-03 20:28:37Z" end-time="2026-12-03 20:28:37Z" duration="0.257161" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1542" name="WorkshopUsbBombTests" fullname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests" classname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests" runstate="Runnable" testcasecount="7" result="Passed" start-time="2026-12-03 20:28:37Z" end-time="2026-12-03 20:28:38Z" duration="0.226809" total="7" passed="7" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1550" name="CountdownUsesMinutesAndSeconds" fullname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests.CountdownUsesMinutesAndSeconds" classname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-03 20:28:37Z" end-time="2026-12-03 20:28:37Z" duration="0.015985" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1546" name="CountdownUsesMinutesAndSeconds(300.0f,&quot;05:00&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests.CountdownUsesMinutesAndSeconds(300.0f,&quot;05:00&quot;)" methodname="CountdownUsesMinutesAndSeconds" classname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests" runstate="Runnable" seed="134486901" result="Passed" start-time="2026-12-03 20:28:37Z" end-time="2026-12-03 20:28:37Z" duration="0.001627" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1547" name="CountdownUsesMinutesAndSeconds(61.0f,&quot;01:01&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests.CountdownUsesMinutesAndSeconds(61.0f,&quot;01:01&quot;)" methodname="CountdownUsesMinutesAndSeconds" classname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests" runstate="Runnable" seed="579759786" result="Passed" start-time="2026-12-03 20:28:37Z" end-time="2026-12-03 20:28:37Z" duration="0.000182" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1548" name="CountdownUsesMinutesAndSeconds(0.01f,&quot;00:01&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests.CountdownUsesMinutesAndSeconds(0.01f,&quot;00:01&quot;)" methodname="CountdownUsesMinutesAndSeconds" classname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests" runstate="Runnable" seed="89435479" result="Passed" start-time="2026-12-03 20:28:37Z" end-time="2026-12-03 20:28:37Z" duration="0.000084" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1549" name="CountdownUsesMinutesAndSeconds(0.0f,&quot;00:00&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests.CountdownUsesMinutesAndSeconds(0.0f,&quot;00:00&quot;)" methodname="CountdownUsesMinutesAndSeconds" classname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests" runstate="Runnable" seed="685808092" result="Passed" start-time="2026-12-03 20:28:37Z" end-time="2026-12-03 20:28:37Z" duration="0.000197" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1545" name="FifthFloorBombWaitsFiveMinutesAcrossSaveReloadAndDetonatesOnce" fullname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests.FifthFloorBombWaitsFiveMinutesAcrossSaveReloadAndDetonatesOnce" methodname="FifthFloorBombWaitsFiveMinutesAcrossSaveReloadAndDetonatesOnce" classname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests" runstate="Runnable" seed="971936196" result="Passed" start-time="2026-12-03 20:28:37Z" end-time="2026-12-03 20:28:37Z" duration="0.063611" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1544" name="RealInteractionSensorFindsServerFromInFrontOfTheRack" fullname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests.RealInteractionSensorFindsServerFromInFrontOfTheRack" methodname="RealInteractionSensorFindsServerFromInFrontOfTheRack" classname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests" runstate="Runnable" seed="1256334297" result="Passed" start-time="2026-12-03 20:28:37Z" end-time="2026-12-03 20:28:38Z" duration="0.047242" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1543" name="USBRequiresCorrectItemStopsBothMachinesAndPersistsAfterReload" fullname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests.USBRequiresCorrectItemStopsBothMachinesAndPersistsAfterReload" methodname="USBRequiresCorrectItemStopsBothMachinesAndPersistsAfterReload" classname="EscapeUNIFRANZ.Tests.EditMode.WorkshopUsbBombTests" runstate="Runnable" seed="1587057175" result="Passed" start-time="2026-12-03 20:28:38Z" end-time="2026-12-03 20:28:38Z" duration="0.052237" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: D:\Unity\EscapeGrupo\reports\upper-floor-usb-bomb-tests.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -23,6 +23,8 @@ namespace EscapeUNIFRANZ.Map
         private readonly RawImage drawing;
         private readonly Image player;
         private readonly TMP_Text floorLabel, sectorLabel;
+        private Image guidance;
+        private TMP_Text guidanceLabel;
         private ExploredMapSector displayed;
         private int markerRevision = -1;
         private Rect safeArea;
@@ -106,6 +108,12 @@ namespace EscapeUNIFRANZ.Map
                 Mathf.Clamp(-point.y, -travel.y, travel.y));
             player.rectTransform.anchoredPosition = point;
             player.rectTransform.localRotation = Quaternion.Euler(0, 0, rotation);
+            var goal=sector.FindMarker("campaign:guide");
+            if(guidance==null)
+            {guidance=EvacuationStyle.Icon(window,MapSymbol.Objective);EvacuationStyle.Place(guidance.rectTransform,Center,Vector2.zero,Vector2.one*18);guidance.raycastTarget=false;guidanceLabel=EvacuationStyle.Text(window,"Guía del objetivo","OBJ",11,TextAlignmentOptions.Center);EvacuationStyle.Place(guidanceLabel.rectTransform,Center,Vector2.zero,new Vector2(45,16));guidanceLabel.raycastTarget=false;}
+            guidance.gameObject.SetActive(goal!=null);guidanceLabel.gameObject.SetActive(goal!=null);
+            if(goal!=null)
+            {var target=Project(sector,goal.position)+map.anchoredPosition;var half=window.rect.size*.5f-Vector2.one*16;var pin=new Vector2(Mathf.Clamp(target.x,-half.x,half.x),Mathf.Clamp(target.y,-half.y,half.y));guidance.rectTransform.anchoredPosition=pin;guidance.color=EvacuationMapPalette.Icon(MapSymbol.Objective,false);guidanceLabel.rectTransform.anchoredPosition=pin+Vector2.down*12;guidance.transform.SetAsLastSibling();guidanceLabel.transform.SetAsLastSibling();}
         }
 
         public void Release() => texture.Release();
