@@ -32,6 +32,7 @@ namespace EscapeUNIFRANZ.World
         private BoxCollider2D threshold;
         private ShadowCaster2D thresholdShadow;
         private int originalOrder;
+        private SpriteRenderer passengerRenderer;
 
         private void Awake()
         {
@@ -196,6 +197,7 @@ namespace EscapeUNIFRANZ.World
                 assessedPlayer = player;
                 playerFootprint = player.GetComponent<CapsuleCollider2D>();
                 if (playerFootprint == null) playerFootprint = player.GetComponent<Collider2D>();
+                passengerRenderer=player.GetComponentInChildren<SpriteRenderer>(true);
             }
             // Arrival clearance uses the solid body. Sprite frames can contain transparent
             // margins larger than a compact cabin and must not cancel a valid trip.
@@ -220,9 +222,18 @@ namespace EscapeUNIFRANZ.World
             if (thresholdShadow != null) thresholdShadow.enabled = closed;
             if (doorRenderer != null)
             {
-                // The closed faces cover the cabin body. The open frame uses its authored depth.
-                doorRenderer.sortingOrder = closed ? Mathf.Max(originalOrder, WorldYSort2D.Order(cabinBounds.yMin - .10f)) : originalOrder;
+                UpdatePassengerDepth();
             }
+        }
+
+        private void LateUpdate()=>UpdatePassengerDepth();
+        private void UpdatePassengerDepth()
+        {
+            if(doorRenderer==null)return;
+            int order=originalOrder;
+            if(passengerRenderer!=null&&assessedPlayer!=null&&IsOccupied(assessedPlayer)&&doorRenderer.sortingLayerID==passengerRenderer.sortingLayerID)
+                order=Mathf.Min(order,passengerRenderer.sortingOrder-1);
+            if(doorRenderer.sortingOrder!=order)doorRenderer.sortingOrder=order;
         }
 
         private float EntranceY => entranceAtTop ? cabinBounds.yMax + .05f : cabinBounds.yMin - .05f;

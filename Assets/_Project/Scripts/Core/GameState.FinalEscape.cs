@@ -4,7 +4,7 @@ namespace EscapeUNIFRANZ.Core
     public sealed partial class GameState
     {
         public const string FinalUsbSequenceId="hacker_final_usb";
-        public const float FinalAlertSeconds=1.2f,FinalEscapeSeconds=60f;
+        public const float FinalAlertSeconds=1.2f,FinalEscapeSeconds=80f;
         [SerializeField] bool finalServersRed,finalAlarmStarted,finalEscapeExpired,finalEscapeWon;
         [SerializeField] float finalAlertElapsed,finalEscapeRemaining=FinalEscapeSeconds;
         public bool FinalServersRed=>finalServersRed;
@@ -19,6 +19,7 @@ namespace EscapeUNIFRANZ.Core
         public void AdvanceFinalEscape(float seconds)
         {
             if(!finalServersRed||finalEscapeExpired||finalEscapeWon||seconds<=0||float.IsNaN(seconds)||float.IsInfinity(seconds))return;
+            if(francisEncounterEnabled&&!francisLastWordsDone)return;
             if(!finalAlarmStarted)
             {
                 float take=Mathf.Min(seconds,Mathf.Max(0,FinalAlertSeconds-finalAlertElapsed));finalAlertElapsed+=take;seconds-=take;

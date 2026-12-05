@@ -1,0 +1,35 @@
+ENCUENTRO CON FRANCIS — PISO 3
+
+Cambios implementados
+- Las pantallas del ojo usan material propio sin iluminación: se ven encendidas sin proyectar luz sobre el muro, el suelo ni los demás objetos.
+- Tras destruir el muro con la bomba, se mantiene la espera de 3 segundos para mostrar el ojo. El encuentro comienza al avanzar por la abertura.
+- Durante cada diálogo se bloquean movimiento e interacción del personaje. La burbuja usa los 12 fotogramas de aparición y los 12 de desaparición de Burbuja_dialogo_animada/320x64, con sus tiempos originales.
+- Cada diálogo permanece hasta pulsar ESPACIO. Si aún se está escribiendo, una pulsación completa el texto y otra continúa. En móvil se conserva el toque sobre la burbuja. No avanza automáticamente.
+- El ojo mira al personaje, habla y muestra progresivamente sus venas. Luego el protagonista responde.
+- Si lleva el USB y se cumplen los objetivos previos, el personaje camina hasta un servidor sólido, inserta el USB una sola vez y espera a que termine la animación roja.
+- Si falta el USB o quedan cangrejos, se devuelve el control con una indicación. Se puede retomar la inserción con E junto al servidor.
+- Solo después de la amenaza final se libera al personaje, aparece la exclamación y se activa la alarma existente de 80 segundos. El diálogo no consume tiempo de escape.
+- El progreso de la conversación queda guardado. Las partidas antiguas que ya estaban en la huida siguen funcionando sin repetir el encuentro.
+
+Diálogos
+FRANCIS: «¿Tú…? Imposible. Te vi caer. ¡Deberías estar muerto!»
+[El ojo desarrolla las venas]
+FRANCIS: «Todo este lugar me obedece. Aquí no tienes ninguna oportunidad.»
+PROTAGONISTA: «No volví para salvarme solo. Mírame bien, Francis: esta vez, el que va a caer eres tú.»
+[Camina al servidor, inserta el USB y espera la animación roja]
+FRANCIS: «¿Crees que has ganado? Si yo caigo… ¡te llevaré conmigo!»
+[Exclamación y cuenta regresiva de 1 minuto y 20 segundos]
+
+Validación
+Validación inicial anterior al ajuste de avance manual y duración: 520/520 comprobaciones aprobadas; 0 fallidas. Incluye el benchmark de navegación exclusivo del proyecto de validación.
+Se comprobó el recorrido físico en la escena real del piso 3, la inmovilidad durante el diálogo, el consumo del USB, el guardado, el brillo exclusivo de las pantallas y el inicio del escape con 80 segundos completos.
+Informe XML: reports/francis-encounter-final-tests.xml
+No se generaron nuevos ejecutables ni se creó un commit.
+
+Ajuste de presentación solicitado posteriormente
+- Todas las intervenciones comparten una posición fija en la franja inferior señalada en la captura, independientemente del hablante y del movimiento de cámara.
+- Fuente Pixelify Sans con negrita y refuerzo de grosor propio del diálogo; tamaño aumentado de 27 a 30.
+- El marco conserva la proporción 5:1 y se adapta al ancho de pantalla con el texto y sus márgenes.
+- Las cuatro comprobaciones de FrancisEncounterTests aprobaron después de este ajuste. XML: reports/francis-fixed-bubble-tests.xml
+
+Validación del ajuste actual de ESPACIO y alarma 01:20: 10/10 comprobaciones aprobadas. XML: reports/francis-space-80seconds-tests.xml

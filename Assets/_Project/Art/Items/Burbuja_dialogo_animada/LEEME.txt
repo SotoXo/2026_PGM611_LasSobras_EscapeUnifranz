@@ -1,0 +1,8 @@
+BURBUJA DE DIALOGO: APARICION Y DESAPARICION
+Dos tamaños: 240x48 y 320x64. Despliegue desde el centro, marco grueso sin suavizado.
+12 fotogramas por animación, 615 ms cada una. Tamaño de lienzo y centro fijos durante toda la animación.
+PNG individuales con alfa, spritesheets, metadatos JSON y ASE con dos capas.
+La aparición empieza transparente y termina en la burbuja original. La desaparición termina transparente.
+En Unity: reproducir cada clip una vez y mantener el último frame, sin Loop. Mostrar el texto cuando termine la aparición; ocultarlo antes de desaparecer.
+El GIF es una vista previa con una pausa entre aparición y desaparición.
+Filtro Point/Nearest, sin compresión. Los archivos anteriores no se han modificado.

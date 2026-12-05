@@ -13,6 +13,7 @@ namespace EscapeUNIFRANZ.Hazards
         private CircleCollider2D sensor;
         private GameplayModeController gameplayMode;
         private PatrolMover2D owner;
+        private Transform visionOwner;
         private Transform visionPlayer;
         private PlayerVisionController playerVision;
         private float nextSenseAt;
@@ -36,6 +37,13 @@ namespace EscapeUNIFRANZ.Hazards
             ResolveVision(CurrentTarget)?.IlluminatesPoint(transform.position, OwnerTransform) == true;
         public event Action<Transform> TargetDetected;
         public event Action TargetLost;
+        public void ConfigureCameraView(Transform cameraOwner,float worldRange,float angle)
+        {
+            visionOwner=cameraOwner;directional=true;fieldOfView=Mathf.Clamp(angle,1f,179f);
+            if(sensor==null)sensor=GetComponent<CircleCollider2D>();
+            sensor.radius=worldRange/Mathf.Max(.001f,Mathf.Max(Mathf.Abs(transform.lossyScale.x),Mathf.Abs(transform.lossyScale.y)));
+            sensor.offset=Vector2.zero;
+        }
         public void Face(Vector2 direction)
         { if (directional && direction.sqrMagnitude>0.001f) transform.rotation=Quaternion.Euler(0f,0f,Vector2.SignedAngle(Vector2.up,direction)); }
         public static bool HasLineOfSight(Vector2 origin,Vector2 target,LayerMask layers,Transform ignoredOwner=null,Transform ignoredTarget=null,List<RaycastHit2D> buffer=null)
@@ -120,7 +128,7 @@ namespace EscapeUNIFRANZ.Hazards
             if (player.TryGetComponent<PlayerMovement2D>(out var movement) && movement.IsConcealed &&
                 !exposedByBeam && !IsWithinRange(transform.position, player.position, 1.05f))
                 return false;
-            return HasLineOfSight(transform.position,player.position,obstacleLayers,owner!=null ? owner.transform : transform,player,hits);
+            return HasLineOfSight(transform.position,player.position,obstacleLayers,visionOwner!=null?visionOwner:owner!=null ? owner.transform : transform,player,hits);
         }
 
         private PlayerVisionController ResolveVision(Transform player)

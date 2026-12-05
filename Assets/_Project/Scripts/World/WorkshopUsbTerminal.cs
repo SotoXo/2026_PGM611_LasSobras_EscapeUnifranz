@@ -28,6 +28,11 @@ namespace EscapeUNIFRANZ.World
                 state.CheckContextItem(UsbItemId) != ContextItemResult.Ready) return false;
             if(hackerWall!=null&&hackerWall.CurrentEyeFrame<20)return false;
             if(IsFinal&&state.CampaignProgressionEnabled&&!state.CampaignCrabsCleared)return false;
+            if(IsFinal&&hackerWall!=null)
+            {
+                var encounter=hackerWall.GetComponent<FrancisConfrontation>();
+                if(encounter!=null&&state.FrancisEncounterEnabled&&!state.FrancisLastWordsDone)return encounter.StartEncounter();
+            }
             if (!state.TryUseItem(UsbItemId)) return false;
             if (shutdown!=null ? shutdown.TryBegin(this) : factory.DisableProduction()) return true;
             state.AddItem(UsbItemId);
@@ -38,6 +43,7 @@ namespace EscapeUNIFRANZ.World
         {
             if (TryInsertUsb())
             {
+                if(hackerWall!=null&&hackerWall.GetComponent<FrancisConfrontation>()?.IsPlaying==true)return;
                 ProjectAudioHooks.Emit(AudioCue.ObjectUsed);
                 InteractionFx.Use(transform.position, "Memoria USB");
                 BoundSession.ShowMessage(shutdown!=null?"USB insertado. Espera a que los servidores queden en rojo.":"USB insertado. Las máquinas del piso 4 están desactivadas y dejarán de fabricar robots.");

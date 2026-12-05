@@ -26,12 +26,31 @@ namespace EscapeUNIFRANZ.Hazards
         private float remoteRotation;
         public bool notifyNearestRobot;
         public bool animationDrivenSweep;
+        private UpperFloorActor cameraActor;
+        // Optical centre measured in pixels from the actual 32x32 camera frames.
+        private static readonly Vector2[] LensPixels={
+            new Vector2(21.5f,11.278f),new Vector2(20.944f,10.944f),new Vector2(20.167f,10.611f),new Vector2(19.2f,10.4f),new Vector2(17.167f,9.833f),
+            new Vector2(16.167f,9.833f),new Vector2(15.167f,9.833f),new Vector2(13.167f,10.278f),new Vector2(12.3f,10.8f),new Vector2(11.1f,11.4f),
+            new Vector2(10.833f,11.611f),new Vector2(11.1f,11.4f),new Vector2(12.3f,10.8f),new Vector2(13.167f,10.278f),new Vector2(15.167f,9.833f),
+            new Vector2(16.167f,9.833f),new Vector2(17.167f,9.833f),new Vector2(19.2f,10.4f),new Vector2(20.167f,10.611f),new Vector2(20.944f,10.944f)};
+        private void AlignLens(int frame)
+        {
+            if(cameraActor==null)cameraActor=GetComponent<UpperFloorActor>();
+            if(cameraActor==null||cameraActor.role!=UpperActorRole.Camera||cameraActor.visual==null)return;
+            var visual=cameraActor.visual;var sprite=visual.sprite;
+            if(sprite==null||sprite.rect.width!=32||sprite.rect.height!=32||cameraActor.frames==null||cameraActor.frames.Length!=28)return;
+            Vector2 local=(LensPixels[frame>=20?5:Mathf.Clamp(frame,0,19)]-sprite.pivot)/sprite.pixelsPerUnit;
+            if(visual.flipX)local.x=-local.x;if(visual.flipY)local.y=-local.y;
+            Vector3 lens=visual.transform.TransformPoint(local);sensor.transform.position=lens;
+            if(fieldLight!=null)fieldLight.transform.position=lens;
+        }
         public void SetAnimationPose(int frame)
         {
             animationDrivenSweep=true;
+            AlignLens(frame);
             float angle=baseAngle+(frame<20?Mathf.Cos(frame*Mathf.PI/10f)*sweepDegrees:0)+(Time.time<rotatedUntil?remoteRotation:0);
             sensor.transform.localRotation=Quaternion.Euler(0,0,angle);
-            if(fieldLight!=null)fieldLight.transform.localRotation=sensor.transform.localRotation;
+            if(fieldLight!=null)fieldLight.transform.rotation=sensor.transform.rotation;
         }
         private IReadOnlyList<MiniAutoController> robots;
         private float nextReport;
@@ -48,6 +67,12 @@ namespace EscapeUNIFRANZ.Hazards
         {
             session=context.Session; mode=context.GameplayMode; director=context.Zone.GetComponentInChildren<Narrative.WorldHorrorDirector>(true);
             robots=context.Zone.GetComponentsInChildren<MiniAutoController>(true);
+            if(fieldLight!=null)
+            {
+                fieldLight.pointLightInnerRadius=0;
+                float scale=Mathf.Max(Mathf.Abs(fieldLight.transform.lossyScale.x),Mathf.Abs(fieldLight.transform.lossyScale.y));
+                sensor.ConfigureCameraView(transform,fieldLight.pointLightOuterRadius*scale,fieldLight.pointLightOuterAngle);
+            }
             sensor.TargetDetected+=Detected; sensor.TargetLost+=Lost; session.State.FlagChanged+=FlagChanged; ApplyState();
         }
         private void Update()

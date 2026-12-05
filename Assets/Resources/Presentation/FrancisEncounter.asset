@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef4e7fb2a89fb794cac0382fb6b9552a, type: 3}
+  m_Name: FrancisEncounter
+  m_EditorClassIdentifier: EscapeUNIFRANZ.Runtime::EscapeUNIFRANZ.Narrative.FrancisEncounterData
+  appear:
+  - {fileID: 21300000, guid: 3ee828936ab11c247ad927a551965a43, type: 2}
+  - {fileID: 21300000, guid: 8ae73962d265a7f46aec3a38cb11eab5, type: 2}
+  - {fileID: 21300000, guid: 7121c612ac792ea43b3e502370b43de8, type: 2}
+  - {fileID: 21300000, guid: 47c74066c19c0c34aa040a94a0b26bf9, type: 2}
+  - {fileID: 21300000, guid: 39e0d738d53f2184bb04ddd2e87a4132, type: 2}
+  - {fileID: 21300000, guid: 150bf61aba50f8949a1fe234bf74d24a, type: 2}
+  - {fileID: 21300000, guid: 1da5dc9b9dd39bc48a106da0dffeb65d, type: 2}
+  - {fileID: 21300000, guid: 9379bbaba4ed99d4384e8b50205bf0c4, type: 2}
+  - {fileID: 21300000, guid: 2d2b1910dd7f93045bcc46fbe8b34c9a, type: 2}
+  - {fileID: 21300000, guid: d7c43b6bd8ab58949ae7dd3233377eed, type: 2}
+  - {fileID: 21300000, guid: f281ef453fa58324f9124f5257d42739, type: 2}
+  - {fileID: 21300000, guid: 80cf25e4869d2f24fac76bbbbdc8869f, type: 2}
+  disappear:
+  - {fileID: 21300000, guid: 0b5bc2c8fda231b4f824c0066b9b54e3, type: 2}
+  - {fileID: 21300000, guid: 83e2a001d3e25da46afdf4e935a1c29e, type: 2}
+  - {fileID: 21300000, guid: f67e0d938faa72445b1b79100ac9a2c0, type: 2}
+  - {fileID: 21300000, guid: cb968000f8ebd974d8833c5acb21b833, type: 2}
+  - {fileID: 21300000, guid: 7c3d6a7bd3d99b848b6584fba5b00d5c, type: 2}
+  - {fileID: 21300000, guid: 1ffa30f82e801de48af3fc5f97d5dab9, type: 2}
+  - {fileID: 21300000, guid: 1f8004c16308c7c4cb744f1c370f7a43, type: 2}
+  - {fileID: 21300000, guid: a050a4ae81b965d4fb0be4f099c86c56, type: 2}
+  - {fileID: 21300000, guid: 43c817bcc4a036440991811506380cea, type: 2}
+  - {fileID: 21300000, guid: ca59cae302980b6488a90f4586dd8222, type: 2}
+  - {fileID: 21300000, guid: e9b7cf4ba46afb34fa3cd233049bdb36, type: 2}
+  - {fileID: 21300000, guid: e1d7e71145e2d544098dba6059cb7505, type: 2}
+  appearSeconds:
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.12
+  disappearSeconds:
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.045
+  - 0.12
+  recognition: "\xBFT\xFA\u2026? Imposible. Te vi caer. \xA1Deber\xEDas estar muerto!"
+  challenge: "Todo este lugar me obedece. Aqu\xED no tienes ninguna oportunidad."
+  reply: "No volv\xED para salvarme solo. M\xEDrame bien, Francis: esta vez, el que
+    va a caer eres t\xFA."
+  threat: "\xBFCrees que has ganado? Si yo caigo\u2026 \xA1te llevar\xE9 conmigo!"

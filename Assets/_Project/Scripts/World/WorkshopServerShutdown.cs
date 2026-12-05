@@ -55,7 +55,7 @@ namespace EscapeUNIFRANZ.World
                 if(bank.visual!=null&&bank.frames!=null&&bank.frames.Length==13)bank.visual.sprite=bank.frames[CurrentFrame];
             // Paint the final red frame first; only then stop both assembly stations.
             if(CurrentFrame==12&&!disabled&&IsStarted&&startsFinalEscape)
-            {state.MarkFinalServersRed();runtime.Session.ShowMessage("Núcleo desactivado. ¡Prepárate para volver a la salida de planta baja!");}
+            {state.MarkFinalServersRed();if(!state.FrancisEncounterEnabled||state.FrancisLastWordsDone)runtime.Session.ShowMessage("Núcleo desactivado. ¡Prepárate para volver a la salida de planta baja!");}
             else if(CurrentFrame==12&&!disabled&&IsStarted&&factory.DisableProduction())
             {
                 ProjectAudioHooks.EmitAt(AudioCue.RobotOff,banks!=null&&banks.Length>0&&banks[0].visual!=null?banks[0].visual.transform.position:transform.position);

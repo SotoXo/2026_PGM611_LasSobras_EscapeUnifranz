@@ -79,6 +79,10 @@ namespace EscapeUNIFRANZ.Player
         private float actionStartedAt = -10f;
         private float actionStrengthNow;
         private bool punchApplied;
+        private bool cinematicPose,cinematicWalking;
+        private Vector2 cinematicFacing;
+        public void SetCinematicPose(bool active,Vector2 facing,bool walking=false)
+        {cinematicPose=active;cinematicFacing=facing;cinematicWalking=walking;}
 
         /// <summary>Instancia activa del jugador, para que objetos y efectos le pidan reacciones.</summary>
         public static PlayerVisualController Active { get; private set; }
@@ -127,10 +131,10 @@ namespace EscapeUNIFRANZ.Player
 
         private void Update()
         {
-            Vector2 input = movement != null ? movement.MovementInput : Vector2.zero;
+            Vector2 input = cinematicPose ? cinematicFacing : movement != null ? movement.MovementInput : Vector2.zero;
             CurrentDirection = ResolveDirection(input, CurrentDirection);
             UpdateHorizontalFacing(CurrentDirection);
-            ApplyAnimatorState(movement != null && movement.IsMoving);
+            ApplyAnimatorState(cinematicPose ? cinematicWalking : movement != null && movement.IsMoving);
         }
 
         private void LateUpdate()

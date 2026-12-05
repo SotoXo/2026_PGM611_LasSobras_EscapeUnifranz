@@ -10,13 +10,13 @@ namespace EscapeUNIFRANZ.Tests.EditMode
 {
     public sealed class FinalEscapeTests
     {
-        [Test]public void AlertThenOneMinutePersistsAndTimeoutCannotWinAndCanRetry()
+        [Test]public void AlertThenEightySecondsPersistsAndTimeoutCannotWinAndCanRetry()
         {
             var state=new GameState();state.MarkFinalServersRed();state.AdvanceFinalEscape(.6f);Assert.That(state.FinalAlarmStarted,Is.False);
-            state.AdvanceFinalEscape(.6f);Assert.That(state.FinalAlarmStarted,Is.True);Assert.That(state.FinalEscapeRemaining,Is.EqualTo(60).Within(.001f));
-            state.AdvanceFinalEscape(10);state=JsonUtility.FromJson<GameState>(JsonUtility.ToJson(state));Assert.That(state.FinalEscapeRemaining,Is.EqualTo(50).Within(.001f));
-            Assert.That(state.TryFinishFinalEscape("piso3_aulas"),Is.False);state.AdvanceFinalEscape(50);Assert.That(state.FinalEscapeExpired,Is.True);Assert.That(state.TryFinishFinalEscape("entrada"),Is.False);
-            state.LoseLives(GameState.MaximumLives);state.RestoreLives();Assert.That(state.FinalEscapeExpired,Is.False);Assert.That(state.FinalEscapeRemaining,Is.EqualTo(60));
+            state.AdvanceFinalEscape(.6f);Assert.That(state.FinalAlarmStarted,Is.True);Assert.That(state.FinalEscapeRemaining,Is.EqualTo(80).Within(.001f));
+            state.AdvanceFinalEscape(10);state=JsonUtility.FromJson<GameState>(JsonUtility.ToJson(state));Assert.That(state.FinalEscapeRemaining,Is.EqualTo(70).Within(.001f));
+            Assert.That(state.TryFinishFinalEscape("piso3_aulas"),Is.False);state.AdvanceFinalEscape(70);Assert.That(state.FinalEscapeExpired,Is.True);Assert.That(state.TryFinishFinalEscape("entrada"),Is.False);
+            state.LoseLives(GameState.MaximumLives);state.RestoreLives();Assert.That(state.FinalEscapeExpired,Is.False);Assert.That(state.FinalEscapeRemaining,Is.EqualTo(80));
             Assert.That(FinalEscapeController.CountsTime(GameplayMode.Transition),Is.True);Assert.That(FinalEscapeController.CountsTime(GameplayMode.Pause),Is.False);Assert.That(FinalEscapeController.CountsTime(GameplayMode.Inventory),Is.False);
         }
         [TestCase("Z00_Entrada")][TestCase("Z01_Hall")][TestCase("Z02_ARCA")]
@@ -67,7 +67,7 @@ namespace EscapeUNIFRANZ.Tests.EditMode
                     session.State.AdvanceWorldTime(WorkshopServerShutdown.InsertionSeconds);shutdown.Refresh();Assert.That(Vector3.Distance(insertionStart,shutdown.usbVisual.transform.position),Is.GreaterThan(.1f));
                     session.State.AdvanceWorldTime(WorkshopServerShutdown.SequenceSeconds-.01f);shutdown.Refresh();wall.RefreshVisuals();Assert.That(session.State.FinalServersRed,Is.False);Assert.That(wall.CurrentEyeFrame,Is.EqualTo(20));
                     session.State.AdvanceWorldTime(.03f);shutdown.Refresh();Assert.That(shutdown.CurrentFrame,Is.EqualTo(12));Assert.That(session.State.FinalServersRed,Is.True);Assert.That(session.State.FinalAlarmStarted,Is.False);
-                    wall.RefreshVisuals();Assert.That(wall.CurrentEyeFrame,Is.EqualTo(21));session.State.AdvanceFinalEscape(1.2f);wall.RefreshVisuals();Assert.That(wall.CurrentEyeFrame,Is.EqualTo(23));Assert.That(session.State.FinalEscapeRemaining,Is.EqualTo(60).Within(.001f));
+                    wall.RefreshVisuals();Assert.That(wall.CurrentEyeFrame,Is.EqualTo(21));session.State.AdvanceFinalEscape(1.2f);wall.RefreshVisuals();Assert.That(wall.CurrentEyeFrame,Is.EqualTo(23));Assert.That(session.State.FinalEscapeRemaining,Is.EqualTo(80).Within(.001f));
                 }
             }
             finally{Object.DestroyImmediate(sensorObject);Object.DestroyImmediate(actor);Object.DestroyImmediate(root);}

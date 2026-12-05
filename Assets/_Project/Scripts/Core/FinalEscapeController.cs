@@ -43,7 +43,7 @@ namespace EscapeUNIFRANZ.Core
             {state.LoseLives(GameState.MaximumLives);defeatSent=session.RequestDefeat(null,"Se agotó el minuto para llegar a la salida de planta baja.");}
             bool visible=gameplay&&state.FinalEscapeActive;if(canvas!=null){if(canvas.enabled!=visible)canvas.enabled=visible;if(canvas.gameObject.activeSelf!=visible)canvas.gameObject.SetActive(visible);}
             if(!visible)return;
-            if(!alarmNotified){alarmNotified=true;session.ShowMessage("¡Alarma! Tienes un minuto: vuelve por las escaleras y el ascensor del piso 5 a la salida de planta baja.");}
+            if(!alarmNotified){alarmNotified=true;session.ShowMessage("¡Alarma! Tienes 1 minuto y 20 segundos: vuelve por las escaleras y el ascensor del piso 5 a la salida de planta baja.");}
             int seconds=Mathf.CeilToInt(state.FinalEscapeRemaining);
             if(displayedSecond!=seconds){displayedSecond=seconds;countdown.text="¡ALARMA! · SALIDA DE PLANTA BAJA · "+$"{seconds/60:00}:{seconds%60:00}";}
             if(flash.color.a==0)flash.color=Color.red;

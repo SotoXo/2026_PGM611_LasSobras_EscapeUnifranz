@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="23" result="Passed" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-05 16:01:07Z" end-time="2026-12-05 16:01:08Z" duration="0,9639835">
+  <test-suite type="TestSuite" id="1000" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="526" result="Passed" start-time="2026-12-05 16:01:07Z" end-time="2026-12-05 16:01:08Z" duration="0.963984" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1683" name="EscapeUNIFRANZ.Tests.EditMode.dll" fullname="D:/Unity/EscapeGrupo/Builds/ElevatorSelectorProject/Library/ScriptAssemblies/EscapeUNIFRANZ.Tests.EditMode.dll" runstate="Runnable" testcasecount="526" result="Passed" start-time="2026-12-05 16:01:07Z" end-time="2026-12-05 16:01:08Z" duration="0.948307" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="16900" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1684" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="526" result="Passed" start-time="2026-12-05 16:01:07Z" end-time="2026-12-05 16:01:08Z" duration="0.942783" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1685" name="Tests" fullname="EscapeUNIFRANZ.Tests" runstate="Runnable" testcasecount="526" result="Passed" start-time="2026-12-05 16:01:07Z" end-time="2026-12-05 16:01:08Z" duration="0.937422" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1686" name="EditMode" fullname="EscapeUNIFRANZ.Tests.EditMode" runstate="Runnable" testcasecount="526" result="Passed" start-time="2026-12-05 16:01:07Z" end-time="2026-12-05 16:01:08Z" duration="0.932573" total="23" passed="23" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1065" name="CameraPursuitTests" fullname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" classname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" runstate="Runnable" testcasecount="12" result="Passed" start-time="2026-12-05 16:01:07Z" end-time="2026-12-05 16:01:08Z" duration="0.886537" total="12" passed="12" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1073" name="CameraDetectsNearItsLensButStillRespectsWalls" fullname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests.CameraDetectsNearItsLensButStillRespectsWalls" classname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-05 16:01:07Z" end-time="2026-12-05 16:01:07Z" duration="0.047571" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1069" name="CameraDetectsNearItsLensButStillRespectsWalls(0.06f)" fullname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests.CameraDetectsNearItsLensButStillRespectsWalls(0.06f)" methodname="CameraDetectsNearItsLensButStillRespectsWalls" classname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" runstate="Runnable" seed="1941142813" result="Passed" start-time="2026-12-05 16:01:07Z" end-time="2026-12-05 16:01:07Z" duration="0.035074" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1070" name="CameraDetectsNearItsLensButStillRespectsWalls(0.2f)" fullname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests.CameraDetectsNearItsLensButStillRespectsWalls(0.2f)" methodname="CameraDetectsNearItsLensButStillRespectsWalls" classname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" runstate="Runnable" seed="1671639242" result="Passed" start-time="2026-12-05 16:01:07Z" end-time="2026-12-05 16:01:07Z" duration="0.001200" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1071" name="CameraDetectsNearItsLensButStillRespectsWalls(1.0f)" fullname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests.CameraDetectsNearItsLensButStillRespectsWalls(1.0f)" methodname="CameraDetectsNearItsLensButStillRespectsWalls" classname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" runstate="Runnable" seed="986734624" result="Passed" start-time="2026-12-05 16:01:07Z" end-time="2026-12-05 16:01:07Z" duration="0.000730" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1072" name="CameraDetectsNearItsLensButStillRespectsWalls(3.8f)" fullname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests.CameraDetectsNearItsLensButStillRespectsWalls(3.8f)" methodname="CameraDetectsNearItsLensButStillRespectsWalls" classname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" runstate="Runnable" seed="607671479" result="Passed" start-time="2026-12-05 16:01:07Z" end-time="2026-12-05 16:01:07Z" duration="0.000702" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-suite type="ParameterizedMethod" id="1068" name="EveryCameraFrameEmitsItsViewFromTheActualLens" fullname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests.EveryCameraFrameEmitsItsViewFromTheActualLens" classname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" runstate="Runnable" testcasecount="2" result="Passed" start-time="2026-12-05 16:01:07Z" end-time="2026-12-05 16:01:08Z" duration="0.813112" total="2" passed="2" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1066" name="EveryCameraFrameEmitsItsViewFromTheActualLens(&quot;Z08_Piso3Aulas&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests.EveryCameraFrameEmitsItsViewFromTheActualLens(&quot;Z08_Piso3Aulas&quot;)" methodname="EveryCameraFrameEmitsItsViewFromTheActualLens" classname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" runstate="Runnable" seed="1776290839" result="Passed" start-time="2026-12-05 16:01:07Z" end-time="2026-12-05 16:01:07Z" duration="0.521642" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1067" name="EveryCameraFrameEmitsItsViewFromTheActualLens(&quot;Z10_Piso5Aulas&quot;)" fullname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests.EveryCameraFrameEmitsItsViewFromTheActualLens(&quot;Z10_Piso5Aulas&quot;)" methodname="EveryCameraFrameEmitsItsViewFromTheActualLens" classname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" runstate="Runnable" seed="1445384525" result="Passed" start-time="2026-12-05 16:01:07Z" end-time="2026-12-05 16:01:08Z" duration="0.290149" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1080" name="ReportedPlayerDoesNotMakeTheNavigationGoalUnreachable" fullname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests.ReportedPlayerDoesNotMakeTheNavigationGoalUnreachable" methodname="ReportedPlayerDoesNotMakeTheNavigationGoalUnreachable" classname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" runstate="Runnable" seed="1564831812" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.006234" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1079" name="SensorAndLightFollowTheSameSpritePose" fullname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests.SensorAndLightFollowTheSameSpritePose" classname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" runstate="Runnable" testcasecount="5" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.008724" total="5" passed="5" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1074" name="SensorAndLightFollowTheSameSpritePose(0,212)" fullname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests.SensorAndLightFollowTheSameSpritePose(0,212)" methodname="SensorAndLightFollowTheSameSpritePose" classname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" runstate="Runnable" seed="510116570" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.003960" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1075" name="SensorAndLightFollowTheSameSpritePose(5,180)" fullname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests.SensorAndLightFollowTheSameSpritePose(5,180)" methodname="SensorAndLightFollowTheSameSpritePose" classname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" runstate="Runnable" seed="1541034767" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.000455" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1076" name="SensorAndLightFollowTheSameSpritePose(10,148)" fullname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests.SensorAndLightFollowTheSameSpritePose(10,148)" methodname="SensorAndLightFollowTheSameSpritePose" classname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" runstate="Runnable" seed="1061206320" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.000367" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1077" name="SensorAndLightFollowTheSameSpritePose(15,180)" fullname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests.SensorAndLightFollowTheSameSpritePose(15,180)" methodname="SensorAndLightFollowTheSameSpritePose" classname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" runstate="Runnable" seed="1138794958" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.000405" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1078" name="SensorAndLightFollowTheSameSpritePose(20,180)" fullname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests.SensorAndLightFollowTheSameSpritePose(20,180)" methodname="SensorAndLightFollowTheSameSpritePose" classname="EscapeUNIFRANZ.Tests.EditMode.CameraPursuitTests" runstate="Runnable" seed="1429078548" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.000419" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+            </test-suite>
+            <test-suite type="TestFixture" id="1490" name="PlayerVisionDirectionTests" fullname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests" classname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests" runstate="Runnable" testcasecount="11" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.016352" total="11" passed="11" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-suite type="ParameterizedMethod" id="1503" name="ConePositiveYAxis_AlignsWithSpriteFacing" fullname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests.ConePositiveYAxis_AlignsWithSpriteFacing" classname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.002620" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1499" name="ConePositiveYAxis_AlignsWithSpriteFacing(Front,0.0f,-1.0f)" fullname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests.ConePositiveYAxis_AlignsWithSpriteFacing(Front,0.0f,-1.0f)" methodname="ConePositiveYAxis_AlignsWithSpriteFacing" classname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests" runstate="Runnable" seed="1433453861" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.001038" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1500" name="ConePositiveYAxis_AlignsWithSpriteFacing(Back,0.0f,1.0f)" fullname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests.ConePositiveYAxis_AlignsWithSpriteFacing(Back,0.0f,1.0f)" methodname="ConePositiveYAxis_AlignsWithSpriteFacing" classname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests" runstate="Runnable" seed="264369053" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.000160" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1501" name="ConePositiveYAxis_AlignsWithSpriteFacing(Left,-1.0f,0.0f)" fullname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests.ConePositiveYAxis_AlignsWithSpriteFacing(Left,-1.0f,0.0f)" methodname="ConePositiveYAxis_AlignsWithSpriteFacing" classname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests" runstate="Runnable" seed="1134524876" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.000089" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1502" name="ConePositiveYAxis_AlignsWithSpriteFacing(Right,1.0f,0.0f)" fullname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests.ConePositiveYAxis_AlignsWithSpriteFacing(Right,1.0f,0.0f)" methodname="ConePositiveYAxis_AlignsWithSpriteFacing" classname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests" runstate="Runnable" seed="96987836" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.000080" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1491" name="FlashlightCannotTurnOnBeforePickup" fullname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests.FlashlightCannotTurnOnBeforePickup" methodname="FlashlightCannotTurnOnBeforePickup" classname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests" runstate="Runnable" seed="1552682541" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.001196" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-case id="1492" name="FlashlightRevealsForwardTargetButNeverThroughWallsOrWhenOff" fullname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests.FlashlightRevealsForwardTargetButNeverThroughWallsOrWhenOff" methodname="FlashlightRevealsForwardTargetButNeverThroughWallsOrWhenOff" classname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests" runstate="Runnable" seed="1347925501" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.007486" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+              </test-case>
+              <test-suite type="ParameterizedMethod" id="1497" name="VisionRotation_UsesPlayerVisualDirection" fullname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests.VisionRotation_UsesPlayerVisualDirection" classname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.002016" total="4" passed="4" failed="0" inconclusive="0" skipped="0" asserts="0">
+                <properties />
+                <test-case id="1493" name="VisionRotation_UsesPlayerVisualDirection(Front,180.0f)" fullname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests.VisionRotation_UsesPlayerVisualDirection(Front,180.0f)" methodname="VisionRotation_UsesPlayerVisualDirection" classname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests" runstate="Runnable" seed="632923254" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.000313" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1494" name="VisionRotation_UsesPlayerVisualDirection(Back,0.0f)" fullname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests.VisionRotation_UsesPlayerVisualDirection(Back,0.0f)" methodname="VisionRotation_UsesPlayerVisualDirection" classname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests" runstate="Runnable" seed="211627419" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.000097" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1495" name="VisionRotation_UsesPlayerVisualDirection(Left,90.0f)" fullname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests.VisionRotation_UsesPlayerVisualDirection(Left,90.0f)" methodname="VisionRotation_UsesPlayerVisualDirection" classname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests" runstate="Runnable" seed="893988378" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.000074" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+                <test-case id="1496" name="VisionRotation_UsesPlayerVisualDirection(Right,-90.0f)" fullname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests.VisionRotation_UsesPlayerVisualDirection(Right,-90.0f)" methodname="VisionRotation_UsesPlayerVisualDirection" classname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests" runstate="Runnable" seed="778741881" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.000065" asserts="0">
+                  <properties>
+                    <property name="retryIteration" value="0" />
+                    <property name="repeatIteration" value="0" />
+                  </properties>
+                </test-case>
+              </test-suite>
+              <test-case id="1498" name="ZeroMovement_KeepsLastDirectionAndVisionRotation" fullname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests.ZeroMovement_KeepsLastDirectionAndVisionRotation" methodname="ZeroMovement_KeepsLastDirectionAndVisionRotation" classname="EscapeUNIFRANZ.Tests.EditMode.PlayerVisionDirectionTests" runstate="Runnable" seed="1556098553" result="Passed" start-time="2026-12-05 16:01:08Z" end-time="2026-12-05 16:01:08Z" duration="0.000670" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/victus/AppData/LocalLow/UNIFRANZ/EscapeUNIFRANZ\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

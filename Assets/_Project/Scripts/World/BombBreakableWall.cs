@@ -4,6 +4,7 @@ using EscapeUNIFRANZ.Interaction;
 using EscapeUNIFRANZ.Narrative;
 using UnityEngine;
 using TMPro;
+using UnityEngine.Rendering.Universal;
 
 namespace EscapeUNIFRANZ.World
 {
@@ -21,6 +22,10 @@ namespace EscapeUNIFRANZ.World
         public const float EyeDelaySeconds = 3f;
         private ZoneRuntimeContext runtime;
         private bool opened;
+        private Light2D screenGlow;
+        private int encounterEyeFrame=-1;
+        public void SetEncounterEyeFrame(int frame){encounterEyeFrame=frame;RefreshVisuals();}
+        public Light2D ScreenGlow=>screenGlow;
         public float BlastAge => fuseSeconds + wallSeconds.Take(4).Sum();
         public bool IsOpen => opened;
         public bool EyeVisible => eyeVisual != null && eyeVisual.enabled;
@@ -30,7 +35,13 @@ namespace EscapeUNIFRANZ.World
 
         public void Initialize(ZoneRuntimeContext context)
         {
-            runtime = context; BindSession(context.Session); RefreshVisuals(false);
+            runtime = context; BindSession(context.Session); EnsureScreenGlow(); RefreshVisuals(false);
+            if(context.SceneFlow!=null&&context.SceneFlow.PlayerBody!=null)
+            {
+                var encounter=GetComponent<FrancisConfrontation>();
+                if(encounter==null)encounter=gameObject.AddComponent<FrancisConfrontation>();
+                encounter.Initialize(context,this);
+            }
         }
         protected override void PerformInteraction()
         {
@@ -60,12 +71,21 @@ namespace EscapeUNIFRANZ.World
             if(chargeLabel!=null){chargeLabel.gameObject.SetActive(state.HackerBombPlanted&&!opened);chargeLabel.text="BOMBA\n"+Mathf.Max(0,BlastAge-age).ToString("F1");}
             wallVisual.sprite = wallFrames[state.HackerBombPlanted ? FrameAt(age - fuseSeconds, wallSeconds) : 0];
             eyeVisual.enabled = opened && age >= BlastAge + EyeDelaySeconds;
+            if(screenGlow!=null)screenGlow.enabled=false;
             CurrentEyeFrame=-1;
             if (eyeVisual.enabled)
             {
-                CurrentEyeFrame=state.FinalServersRed?FrameAt(state.FinalAlertElapsed,eyeSeconds,21,eyeFrames.Length-1):FrameAt(age-BlastAge-EyeDelaySeconds,eyeSeconds,0,Mathf.Min(20,eyeFrames.Length-1));
+                CurrentEyeFrame=encounterEyeFrame>=0?Mathf.Clamp(encounterEyeFrame,0,eyeFrames.Length-1):state.FinalServersRed?FrameAt(state.FinalAlertElapsed,eyeSeconds,21,eyeFrames.Length-1):FrameAt(age-BlastAge-EyeDelaySeconds,eyeSeconds,0,Mathf.Min(20,eyeFrames.Length-1));
                 eyeVisual.sprite=eyeFrames[CurrentEyeFrame];
             }
+        }
+        private void EnsureScreenGlow()
+        {
+            if(eyeVisual==null)return;
+            var old=eyeVisual.transform.Find("Luz_Pantallas_Ojo");
+            if(old!=null){screenGlow=old.GetComponent<Light2D>();if(screenGlow!=null)screenGlow.enabled=false;}
+            var material=Resources.Load<Material>("Presentation/FrancisScreensUnlit");
+            if(material!=null)eyeVisual.sharedMaterial=material;
         }
         static int FrameAt(float time, float[] seconds,int start=0,int end=-1)
         {

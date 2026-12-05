@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<test-run id="2" testcasecount="1" result="Passed" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0" engine-version="3.5.0.0" clr-version="4.0.30319.42000" start-time="2026-12-05 15:11:06Z" end-time="2026-12-05 15:11:07Z" duration="0,6136699">
+  <test-suite type="TestSuite" id="1000" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="520" result="Passed" start-time="2026-12-05 15:11:06Z" end-time="2026-12-05 15:11:07Z" duration="0.613670" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+    <properties>
+      <property name="platform" value="EditMode" />
+    </properties>
+    <test-suite type="Assembly" id="1675" name="EscapeUNIFRANZ.Tests.EditMode.dll" fullname="D:/Unity/EscapeGrupo/Builds/ElevatorSelectorProject/Library/ScriptAssemblies/EscapeUNIFRANZ.Tests.EditMode.dll" runstate="Runnable" testcasecount="520" result="Passed" start-time="2026-12-05 15:11:06Z" end-time="2026-12-05 15:11:07Z" duration="0.580037" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+      <properties>
+        <property name="_PID" value="24132" />
+        <property name="_APPDOMAIN" value="Unity Child Domain" />
+        <property name="platform" value="EditMode" />
+        <property name="EditorOnly" value="True" />
+      </properties>
+      <test-suite type="TestSuite" id="1676" name="EscapeUNIFRANZ" fullname="EscapeUNIFRANZ" runstate="Runnable" testcasecount="520" result="Passed" start-time="2026-12-05 15:11:06Z" end-time="2026-12-05 15:11:07Z" duration="0.568976" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+        <properties />
+        <test-suite type="TestSuite" id="1677" name="Tests" fullname="EscapeUNIFRANZ.Tests" runstate="Runnable" testcasecount="520" result="Passed" start-time="2026-12-05 15:11:06Z" end-time="2026-12-05 15:11:07Z" duration="0.560148" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+          <properties />
+          <test-suite type="TestSuite" id="1678" name="EditMode" fullname="EscapeUNIFRANZ.Tests.EditMode" runstate="Runnable" testcasecount="520" result="Passed" start-time="2026-12-05 15:11:06Z" end-time="2026-12-05 15:11:07Z" duration="0.552558" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+            <properties />
+            <test-suite type="TestFixture" id="1294" name="FrancisEncounterTests" fullname="EscapeUNIFRANZ.Tests.EditMode.FrancisEncounterTests" classname="EscapeUNIFRANZ.Tests.EditMode.FrancisEncounterTests" runstate="Runnable" testcasecount="4" result="Passed" start-time="2026-12-05 15:11:06Z" end-time="2026-12-05 15:11:07Z" duration="0.541962" total="1" passed="1" failed="0" inconclusive="0" skipped="0" asserts="0">
+              <properties />
+              <test-case id="1298" name="RealRoomSequenceWalksToSolidServerConsumesOneUsbAndReleasesControlAfterThreat" fullname="EscapeUNIFRANZ.Tests.EditMode.FrancisEncounterTests.RealRoomSequenceWalksToSolidServerConsumesOneUsbAndReleasesControlAfterThreat" methodname="RealRoomSequenceWalksToSolidServerConsumesOneUsbAndReleasesControlAfterThreat" classname="EscapeUNIFRANZ.Tests.EditMode.FrancisEncounterTests" runstate="Runnable" seed="387088119" result="Passed" start-time="2026-12-05 15:11:06Z" end-time="2026-12-05 15:11:06Z" duration="0.526432" asserts="0">
+                <properties>
+                  <property name="retryIteration" value="0" />
+                  <property name="repeatIteration" value="0" />
+                </properties>
+                <output><![CDATA[Saving results to: C:/Users/victus/AppData/LocalLow/UNIFRANZ/EscapeUNIFRANZ\TestResults.xml
+]]></output>
+              </test-case>
+            </test-suite>
+          </test-suite>
+        </test-suite>
+      </test-suite>
+    </test-suite>
+  </test-suite>
+</test-run>

@@ -1,0 +1,14 @@
+ASCENSOR, PANTALLAS DEL OJO Y MINAS — 5 de diciembre de 2026
+
+El cierre del ascensor ya no adelanta la animación por encima del personaje. La profundidad de las puertas se mantiene detrás del sprite del pasajero mientras está en la cabina, incluyendo cambios del orden de dibujo. No se alteran el punto de embarque, los permisos ni las animaciones.
+
+Las pantallas del ojo del piso 3 emiten una luz roja local Freeform que cubre su área y un halo corto. La luz afecta explícitamente a la capa de las pantallas y al suelo cercano. Se enciende al aparecer el ojo, después del retraso existente, se restaura al cargar la partida y se apaga cuando el mapa está oculto. No incorpora sombras adicionales ni iluminación global.
+
+Se corrigió la creación del cuerpo físico de la mina: la comprobación usa la comparación de objetos Unity en lugar de la coalescencia de referencias CLR. El prefab también incluye ahora el Rigidbody2D, sin gravedad, inmóvil y sin suspensión automática. El collider conserva su función de trigger.
+Tras un segundo de armado se comprueban los contactos con consultas reutilizables, además de los eventos de trigger. Esto permite detectar robots que ya estaban encima cuando la mina se armó. No la activan el jugador ni los sensores de detección de los enemigos.
+El robot o cangrejo que pisa la mina recibe el impacto directamente. Los demás enemigos cercanos se comprueban dentro del radio y con línea de visión. Se reproduce la animación desde su primer fotograma de explosión. Bombas de demolición y minas siguen siendo objetos distintos.
+
+VERIFICACIÓN
+La revisión general previa al último arreglo obtuvo 513 pruebas correctas de 516; los tres fallos identificaron la ausencia del Rigidbody2D de la mina y se corrigieron en el código y el prefab.
+La revisión final relacionada con estos cambios pasó completa, incluyendo cierre y llegada de ascensores, pantallas, minas, bombas, enemigos y límites de trabajo de la alarma. Resultado exacto en reports/elevator-eye-mine-final-tests.xml.
+El código y el prefab del proyecto coinciden con los validados. No se modificaron mapas ni escenas; no se generaron ejecutables ni se creó un commit.

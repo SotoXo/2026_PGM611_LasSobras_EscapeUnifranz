@@ -1,0 +1,16 @@
+VISIÓN DE CÁMARAS ALINEADA CON EL SPRITE
+
+El cono amarillo y el sensor nacían 0,3 unidades por debajo del objeto de la cámara, en vez de salir de la lente. Eso dejaba al jugador justo delante del sprite pero detrás del origen de detección.
+
+Cambios
+- Origen del sensor y de la luz colocado en el centro de la lente real, medido en cada fotograma del barrido.
+- En la animación de alerta ambos permanecen en la lente frontal roja.
+- Luz y detección comparten origen, orientación, alcance y apertura.
+- Se elimina el radio interior de la luz para que el cono llegue hasta su origen.
+- La cámara ignora su propia carcasa al comprobar visibilidad. Los muros y obstáculos externos siguen bloqueándola.
+- Se conserva el aviso al robot más cercano.
+- Calibración automática al cargar las cámaras; no se modificaron los mapas ni los PNG originales.
+
+Validación
+23/23 comprobaciones aprobadas. Se inspeccionaron los 28 fotogramas de cada cámara de los pisos 3 y 5 contra los píxeles de la lente, la alineación de la luz y el espacio inmediato delante de ella. También se verificó detección a 0,06 / 0,2 / 1 / 3,8 unidades y el bloqueo por muros.
+Resultado: reports/camera-lens-tests-final.xml
