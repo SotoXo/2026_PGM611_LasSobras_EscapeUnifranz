@@ -1,0 +1,110 @@
+{ "frames": [
+   {
+    "filename": "abrir_raw 0.ase",
+    "frame": { "x": 0, "y": 0, "w": 36, "h": 43 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 36, "h": 43 },
+    "sourceSize": { "w": 36, "h": 43 },
+    "duration": 160
+   },
+   {
+    "filename": "abrir_raw 1.ase",
+    "frame": { "x": 36, "y": 0, "w": 36, "h": 43 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 36, "h": 43 },
+    "sourceSize": { "w": 36, "h": 43 },
+    "duration": 80
+   },
+   {
+    "filename": "abrir_raw 2.ase",
+    "frame": { "x": 72, "y": 0, "w": 36, "h": 43 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 36, "h": 43 },
+    "sourceSize": { "w": 36, "h": 43 },
+    "duration": 80
+   },
+   {
+    "filename": "abrir_raw 3.ase",
+    "frame": { "x": 108, "y": 0, "w": 36, "h": 43 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 36, "h": 43 },
+    "sourceSize": { "w": 36, "h": 43 },
+    "duration": 80
+   },
+   {
+    "filename": "abrir_raw 4.ase",
+    "frame": { "x": 144, "y": 0, "w": 36, "h": 43 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 36, "h": 43 },
+    "sourceSize": { "w": 36, "h": 43 },
+    "duration": 80
+   },
+   {
+    "filename": "abrir_raw 5.ase",
+    "frame": { "x": 180, "y": 0, "w": 36, "h": 43 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 36, "h": 43 },
+    "sourceSize": { "w": 36, "h": 43 },
+    "duration": 80
+   },
+   {
+    "filename": "abrir_raw 6.ase",
+    "frame": { "x": 216, "y": 0, "w": 36, "h": 43 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 36, "h": 43 },
+    "sourceSize": { "w": 36, "h": 43 },
+    "duration": 80
+   },
+   {
+    "filename": "abrir_raw 7.ase",
+    "frame": { "x": 252, "y": 0, "w": 36, "h": 43 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 36, "h": 43 },
+    "sourceSize": { "w": 36, "h": 43 },
+    "duration": 80
+   },
+   {
+    "filename": "abrir_raw 8.ase",
+    "frame": { "x": 288, "y": 0, "w": 36, "h": 43 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 36, "h": 43 },
+    "sourceSize": { "w": 36, "h": 43 },
+    "duration": 80
+   },
+   {
+    "filename": "abrir_raw 9.ase",
+    "frame": { "x": 324, "y": 0, "w": 36, "h": 43 },
+    "rotated": false,
+    "trimmed": false,
+    "spriteSourceSize": { "x": 0, "y": 0, "w": 36, "h": 43 },
+    "sourceSize": { "w": 36, "h": 43 },
+    "duration": 600
+   }
+ ],
+ "meta": {
+  "app": "https://github.com/LibreSprite/LibreSprite/",
+  "version": "1.1-dev",
+  "image": "C:\\Users\\victus\\Documents\\Codex\\2026-10-20\\di\\outputs\\Ascensor_cabina_pisos_3_4\\Ascensor piso 2\\Exportados_transparentes\\Recortado_36x43\\abrir_spritesheet.png",
+  "format": "RGBA8888",
+  "size": { "w": 360, "h": 43 },
+  "scale": "1",
+  "frameTags": [
+   { "name": "Abrir", "from": 0, "to": 9, "direction": "forward" }
+  ],
+  "layers": [
+   { "name": "Hueco transparente", "opacity": 255, "blendMode": "normal" },
+   { "name": "Piso y punto originales", "opacity": 255, "blendMode": "normal" },
+   { "name": "Puertas deslizantes", "opacity": 255, "blendMode": "normal" },
+   { "name": "Marco original", "opacity": 255, "blendMode": "normal" }
+  ]
+ }
+}

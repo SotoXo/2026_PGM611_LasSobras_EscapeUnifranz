@@ -1,0 +1,25 @@
+OPTIMIZACIÓN DE ALARMA Y PISO 5 — 4 de diciembre de 2026
+
+NAVEGACIÓN
+Se reemplazó la búsqueda completa de rejilla en una sola llamada por A* incremental. Cada robot expande como máximo 16 nodos por actualización y, durante el juego, comparte un límite de 128 expansiones por fotograma con los demás robots. Las actualizaciones físicas adicionales del mismo fotograma no vuelven a ejecutar el trabajo de búsqueda de ese robot.
+Se reutilizan los arreglos de búsqueda, una cola de prioridad y los resultados de ocupación por búsqueda. Los destinos ocupados se rechazan antes de explorar toda la rejilla. Se mantienen las comprobaciones de colisión de los tramos y del movimiento del cuerpo, las puertas especiales de fábrica y la prioridad de persecución/ruido.
+
+CONTROL DE ALARMA
+Los robots, cuerpos físicos, escaleras y claves de persistencia se registran una vez al inicializar el piso. El control deja de recorrer toda la jerarquía y de generar claves y arreglos LINQ en cada fotograma. Se revisa diez veces por segundo. Los puntos de aparición usan consultas físicas sin arreglos temporales; las bajas se guardan una sola vez.
+Se conserva el máximo de cinco enemigos en el piso 5, su distribución, la pausa de la fábrica, la protección de llegadas y las bajas persistentes.
+
+INTERFAZ
+El texto de la cuenta atrás se actualiza cuando cambia el segundo. El parpadeo rojo usa la opacidad de CanvasRenderer para evitar invalidar la geometría gráfica en cada fotograma. El tiempo de alarma, los sonidos y el aspecto se conservan.
+
+COMPARACIÓN DE CPU CON CINCO ROBOTS EN EL MAPA REAL DEL PISO 5
+Consultas físicas de la primera iteración: 2.095 antes, 247 después (88,2% menos).
+Consultas para completar las búsquedas: 2.095 antes, 993 después (52,6% menos), repartidas entre actualizaciones.
+Tiempo acumulado de la primera iteración de los cinco robots en esta ejecución: 14,1061 ms antes, 5,5353 ms después.
+Tiempo acumulado para completar todas las búsquedas optimizadas: 14,4786 ms, distribuido entre iteraciones. La prioridad de este cambio es reducir el pico por fotograma.
+Memoria temporal del control de alarma estabilizado: 0 bytes en 200 repeticiones.
+La comparación se ejecutó en Unity sin renderizado: mide la carga de CPU de navegación, no FPS ni rendimiento de GPU.
+Datos de la comparación: reports/alarm-navigation-benchmark.json.
+
+VALIDACIÓN
+511 comprobaciones correctas en la copia de validación: 510 pruebas del proyecto más una comparación temporal con el algoritmo anterior, utilizada únicamente para validar. Incluyen persecución, obstáculos, cámaras, entrega de fábricas, cinco enemigos durante la alarma, persistencia de bajas, recorridos y límites de trabajo.
+El código del proyecto coincide con el código validado. No se modificaron escenas ni mapas; no se reconstruyeron ejecutables ni se creó un commit.

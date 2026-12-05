@@ -23,7 +23,7 @@ namespace EscapeUNIFRANZ.Tests.EditMode
         [Test]public void SecondFloorContainsAnElevatorKitInsteadOfAnAccessCard()
         {
             using(var scene=SceneInspection.Open("Assets/_Project/Scenes/Zones/Z07_Aula2.unity"))
-            {var pickups=scene.Scene.GetRootGameObjects().SelectMany(o=>o.GetComponentsInChildren<ItemPickupInteractable>()).ToArray();Assert.That(pickups.Any(p=>p.ItemId==ElevatorAccess.Card),Is.False);var kit=pickups.Single(p=>p.ItemId==ElevatorAccess.RepairKit);Assert.That(kit.item.category,Is.EqualTo(ItemCategory.KeyItem));Assert.That(kit.item.consumable,Is.False);}
+            {var pickups=scene.Scene.GetRootGameObjects().SelectMany(o=>o.GetComponentsInChildren<ItemPickupInteractable>()).ToArray();Assert.That(pickups.Any(p=>p.ItemId==ElevatorAccess.Card),Is.False);var kit=pickups.Single(p=>p.ItemId==ElevatorAccess.RepairKit);Assert.That(kit.item.category,Is.EqualTo(ItemCategory.KeyItem));Assert.That(kit.item.consumable,Is.True);}
         }
         [Test]public void SecurityFloorMovedToFiveAndThirdFloorHasItsOwnSupplies()
         {

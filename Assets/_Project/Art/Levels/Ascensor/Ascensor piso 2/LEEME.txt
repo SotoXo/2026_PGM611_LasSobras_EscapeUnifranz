@@ -1,0 +1,7 @@
+ASCENSOR PISO 2
+Fuente: ascensorpiso2.png. Conserva el marco, piso, punto y colores del PNG. Las puertas se deslizan y dejan un hueco transparente, sin relleno, para mostrar el escenario que quede detrás. La franja inferior se retira con las hojas.
+Lienzo 64 x 80 px, ascensor visible 36 x 43 px en (13,15). Se incluye versión recortada 36 x 43.
+10 PNG al abrir y 10 al cerrar, spritesheets horizontales, tiempos JSON y archivos ASE con 4 capas.
+Capas: 0 hueco transparente, 1 piso/punto originales, 2 puertas, 3 marco original.
+Reproducir abrir/cerrar una vez y mantener el último frame. Vista previa en bucle.
+Importar con Point/Nearest, sin compresión. El PNG de referencia no se ha modificado.

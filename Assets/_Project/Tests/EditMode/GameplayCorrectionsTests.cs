@@ -31,7 +31,8 @@ namespace EscapeUNIFRANZ.Tests.EditMode
                     Assert.That(valid.HasValue,Is.True,camera.name+" cannot see a walkable target");Vector2 goal=valid.Value;
                     var cart=SecurityCamera2D.NearestRobot(carts,goal);var body=cart.GetComponent<Rigidbody2D>();var collider=cart.GetComponentsInChildren<Collider2D>().First(c=>!c.isTrigger&&c.attachedRigidbody==body);Vector2 start=collider.bounds.center;Vector2 offset=start-(Vector2)cart.transform.position;
                     var type=typeof(PatrolMover2D).Assembly.GetType("EscapeUNIFRANZ.Hazards.ObstacleRoute2D");var nav=Activator.CreateInstance(type,true);
-                    var next=(Vector2)type.GetMethod("Next").Invoke(nav,new object[]{start,goal+offset,(Vector2)collider.bounds.size+Vector2.one*.02f,cart.transform,null,.4f,1f});
+                    Vector2 next=start;
+                    for(int tick=0;tick<120&&Vector2.Distance(start,next)<.001f;tick++)next=(Vector2)type.GetMethod("Next").Invoke(nav,new object[]{start,goal+offset,(Vector2)collider.bounds.size+Vector2.one*.02f,cart.transform,null,.4f,1f+tick/60f});
                     Assert.That(Vector2.Distance(start,next),Is.GreaterThan(.001f),camera.name+" / "+cart.name+" start="+start+" goal="+goal);
                 }
             }

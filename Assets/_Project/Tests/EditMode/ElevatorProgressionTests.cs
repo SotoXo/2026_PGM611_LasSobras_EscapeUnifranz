@@ -56,7 +56,7 @@ namespace EscapeUNIFRANZ.Tests.EditMode
 
         [TestCase(1, ElevatorAccess.RepairKit)]
         [TestCase(3, GameState.ThirdFloorKey)]
-        public void MissionPickupsHaveReachablePositionsAndUseDurableKeyItems(int floor, string itemId)
+        public void MissionPickupsHaveReachablePositionsAndCorrectConsumptionRules(int floor, string itemId)
         {
             var catalog = AssetDatabase.LoadAssetAtPath<ZoneCatalog>("Assets/_Project/Data/Zones/ZoneCatalog.asset");
             Assert.That(catalog.TryResolveScene(ElevatorAccess.Floors[floor].Zone, out string path, out _), Is.True);
@@ -64,7 +64,7 @@ namespace EscapeUNIFRANZ.Tests.EditMode
             var zone = inspection.Scene.GetRootGameObjects().SelectMany(o => o.GetComponentsInChildren<ZoneContext>()).Single();
             var pickup = zone.GetComponentsInChildren<ItemPickupInteractable>().Single(item => item.ItemId == itemId);
             Assert.That(pickup.item.category, Is.EqualTo(ItemCategory.KeyItem));
-            Assert.That(pickup.item.consumable, Is.False);
+            Assert.That(pickup.item.consumable, Is.EqualTo(itemId==ElevatorAccess.RepairKit));
             Assert.That(pickup.item.icon, Is.Not.Null);
             var marker = pickup.GetComponent<EscapeUNIFRANZ.Map.MinimapTrackable2D>();
             Assert.That(marker.IsDiscovered, Is.False);

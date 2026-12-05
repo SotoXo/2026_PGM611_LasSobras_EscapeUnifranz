@@ -17,6 +17,7 @@ namespace EscapeUNIFRANZ.Core
         bool defeatSent;
         bool alarmNotified;
         int lastBeep=-1;
+        int displayedSecond=-1;
         public static bool CountsTime(GameplayMode value)=>value==GameplayMode.Explore||value==GameplayMode.Encounter||value==GameplayMode.Transition;
         void Awake()
         {
@@ -34,18 +35,19 @@ namespace EscapeUNIFRANZ.Core
         void Update()
         {
             var state=session!=null?session.State:null;if(state==null)return;
-            if(observed!=state){observed=state;defeatSent=false;alarmNotified=false;lastBeep=-1;}
+            if(observed!=state){observed=state;defeatSent=false;alarmNotified=false;lastBeep=-1;displayedSecond=-1;}
             if(!state.FinalEscapeExpired)defeatSent=false;
             bool gameplay=flow!=null&&flow.CurrentScreen==PresentationScreen.Gameplay&&!flow.IsDefeatPending;
             if(gameplay&&mode!=null&&CountsTime(mode.CurrentMode))state.AdvanceFinalEscape(Time.unscaledDeltaTime);
             if(gameplay&&state.FinalEscapeExpired&&!defeatSent)
             {state.LoseLives(GameState.MaximumLives);defeatSent=session.RequestDefeat(null,"Se agotó el minuto para llegar a la salida de planta baja.");}
-            bool visible=gameplay&&state.FinalEscapeActive;if(canvas!=null){canvas.enabled=visible;canvas.gameObject.SetActive(visible);}
+            bool visible=gameplay&&state.FinalEscapeActive;if(canvas!=null){if(canvas.enabled!=visible)canvas.enabled=visible;if(canvas.gameObject.activeSelf!=visible)canvas.gameObject.SetActive(visible);}
             if(!visible)return;
             if(!alarmNotified){alarmNotified=true;session.ShowMessage("¡Alarma! Tienes un minuto: vuelve por las escaleras y el ascensor del piso 5 a la salida de planta baja.");}
             int seconds=Mathf.CeilToInt(state.FinalEscapeRemaining);
-            countdown.text="¡ALARMA! · SALIDA DE PLANTA BAJA · "+$"{seconds/60:00}:{seconds%60:00}";
-            flash.color=new Color(1,0,0,.07f+.1f*(.5f+.5f*Mathf.Sin(Time.unscaledTime*Mathf.PI*2)));
+            if(displayedSecond!=seconds){displayedSecond=seconds;countdown.text="¡ALARMA! · SALIDA DE PLANTA BAJA · "+$"{seconds/60:00}:{seconds%60:00}";}
+            if(flash.color.a==0)flash.color=Color.red;
+            flash.canvasRenderer.SetAlpha(.07f+.1f*(.5f+.5f*Mathf.Sin(Time.unscaledTime*Mathf.PI*2)));
             if(lastBeep!=seconds){lastBeep=seconds;if(seconds%2==0)ProjectAudioHooks.Emit(AudioCue.RedAlarm);}
         }
     }

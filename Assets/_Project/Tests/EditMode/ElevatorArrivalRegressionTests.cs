@@ -31,7 +31,7 @@ namespace EscapeUNIFRANZ.Tests.EditMode
                     Assert.That(visual.VisualBounds.size.y,Is.GreaterThan(door.cabinBounds.height));
                     var arrival=door.ArrivalPivot(body);
                     Assert.That(door.FitsAt(body,arrival),Is.True,"Sprite margins and capsule offsets must not send the passenger back to planta baja.");
-                    Assert.That(Vector2.Distance(arrival,door.cabinBounds.center),Is.LessThan(.1f));
+                    Assert.That(Vector2.Distance(arrival,door.requireBoardingMarker?door.cabinCenter:door.cabinBounds.center),Is.LessThan(.1f));
                 }
                 finally{Object.DestroyImmediate(actor);if(sprite!=null)Object.DestroyImmediate(sprite);if(texture!=null)Object.DestroyImmediate(texture);}
             }

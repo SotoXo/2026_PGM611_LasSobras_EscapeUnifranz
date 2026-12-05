@@ -15,11 +15,11 @@ MonoBehaviour:
   id: elevator_repair_kit
   displayName: "Kit de electr\xF3nica del ascensor"
   description: Repara el control del ascensor para habilitar el piso 5.
-  examineText: "Entra al centro del ascensor del piso 2 para instalarlo. Los pisos
-    3 y 4 est\xE1n fuera de servicio. Esta pieza no se consume al fabricar minas."
+  examineText: "Se instala y consume en el ascensor del piso 2. Los pisos 3 y 4
+    est\xE1n fuera de servicio. No sirve para fabricar bombas ni minas."
   icon: {fileID: 21300000, guid: 3e57497535b6e2749b8463d5207860fd, type: 2}
   fallbackIcon: 
-  consumable: 0
+  consumable: 1
   stackable: 0
   placeholderIcon: 0
   category: 0

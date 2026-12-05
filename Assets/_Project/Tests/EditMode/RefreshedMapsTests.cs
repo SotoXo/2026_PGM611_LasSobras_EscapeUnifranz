@@ -13,10 +13,13 @@ namespace EscapeUNIFRANZ.Tests.EditMode
         {
             using(var scene=SceneInspection.Open("Assets/_Project/Scenes/Zones/Z"+(floor+5).ToString("D2")+"_Piso"+floor+"Aulas.unity"))
             {
-                string folder="Assets/_Project/Art/Levels/Piso_"+floor+"_Aulas/Mapa/";var texture=AssetDatabase.LoadAssetAtPath<Texture2D>(folder+"objetos.png");var furniture=(System.Collections.ICollection)typeof(Aula2MapBuilder).GetMethod("Furniture",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic).Invoke(null,new object[]{texture});
+                string folder="Assets/_Project/Art/Levels/Piso_"+floor+"_Aulas/Mapa/";var texture=AssetDatabase.LoadAssetAtPath<Texture2D>(folder+"objetos.png");var runtime=AssetDatabase.LoadAssetAtPath<Texture2D>(folder+"AscensorIntegrado/ObjetosActualizados.asset");var furniture=(System.Collections.ICollection)typeof(Aula2MapBuilder).GetMethod("Furniture",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic).Invoke(null,new object[]{runtime});
                 var art=scene.Scene.GetRootGameObjects().SelectMany(o=>o.GetComponentsInChildren<ZoneContext>()).Single().transform.Find("GroupLevelArt");var renderers=art.GetComponentsInChildren<SpriteRenderer>().Where(r=>r.name.StartsWith("Objeto_")).ToArray();Assert.That(renderers.Length,Is.EqualTo(furniture.Count));
-                var renderedTexture=floor==4?AssetDatabase.LoadAssetAtPath<Texture2D>(folder+"TallerGenerado/ObjetosSinMaquinas.asset"):texture;
+                var renderedTexture=runtime;
                 foreach(var sr in renderers)Assert.That(sr.sprite.texture,Is.EqualTo(renderedTexture));
+                var source=texture.GetPixels32();var live=runtime.GetPixels32();int visible=0;
+                for(int i=0;i<live.Length;i++)if(live[i].a>128){visible++;Assert.That(live[i],Is.EqualTo(source[i]),"Static artwork must match the edited PNG");}
+                Assert.That(visible,Is.GreaterThan(10000));
             }
         }
         [TestCase("Z00_Entrada")][TestCase("Z01_Hall")][TestCase("Z02_ARCA")]

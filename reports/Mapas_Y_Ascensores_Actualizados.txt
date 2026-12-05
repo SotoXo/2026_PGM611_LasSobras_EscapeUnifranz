@@ -1,0 +1,27 @@
+MAPAS Y ASCENSORES ACTUALIZADOS — 4 de diciembre de 2026
+
+Se actualizaron los cinco mapas y sus siete escenas: Entrada/Hall/ARCA comparten planta baja; Aula 2 corresponde al piso 2, y los mapas independientes de pisos 3, 4 y 5 conservan sus escenas y mecánicas.
+Se regeneraron las vistas MapaCompleto.png y se registraron en MapaDelPiso.asset.
+
+ANIMACIONES
+Planta baja: Ascensor_plantabaja/Recortado_24x33.
+Piso 2: Ascensor piso 2/Recortado_36x43.
+Pisos 3, 4 y 5: Ascensor piso 3_4_5/Recortado_50x69.
+Cada ascensor tiene diez fotogramas de apertura y diez de cierre, con los tiempos de los JSON. El suelo/punto permanece en la capa Ground y las puertas/marco en World, para evitar que el suelo tape al personaje. La composición de las capas conserva exactamente los cien fotogramas originales.
+La capa ascensor.png del piso 4 se integró en su posición exacta, un píxel más abajo que en los pisos 3 y 5.
+
+EMBARQUE Y LLEGADA
+Se detectó el píxel luminoso del punto central de cada sprite. El selector se activa cuando el personaje está sobre ese punto, con tolerancia de 0,12 unidades y el cuerpo completo dentro de la cabina.
+Al elegir piso, el personaje queda alineado al punto, se cierran las puertas, se ejecuta el viaje y las puertas de destino se abren. La llegada usa el punto correspondiente y no vuelve a activar el viaje hasta salir y volver a entrar.
+Marcadores en coordenadas del mundo: planta baja (14.385,4.107), piso 2 (13.266,4.422), pisos 3 y 5 (17.328,6.000), piso 4 (17.328,5.969).
+Se conservan el puzzle inicial, la reparación del piso 2, los destinos autorizados y los ascensores fuera de servicio de pisos 3 y 4.
+
+COMPATIBILIDAD DE LOS MAPAS
+Las copias de arte usadas en ejecución eliminan únicamente elementos estáticos reemplazados por animaciones. Los PNG y ASE de edición se conservan. Se mantienen escaleras, monitores, servidores, máquinas de fabricación, objetos y demás componentes interactivos.
+Se actualizaron las colisiones a partir de las diferencias de los PNG conservando los cortes existentes de escaleras y puertas. Los recorridos de entrega de las fábricas conservan espacio para que los robots salgan a través de sus puertas.
+
+VERIFICACIÓN
+500 pruebas EditMode correctas, incluyendo embarque, llegada, acceso al marcador, progreso, checkpoints, escaleras y enemigos.
+100 fotogramas comparados píxel por píxel con los originales: sin diferencias visibles al componer suelo y frente.
+Se comprobaron las referencias nuevas y la coincidencia de las escenas exportadas con la copia validada.
+No se generaron ejecutables ni se creó un commit.

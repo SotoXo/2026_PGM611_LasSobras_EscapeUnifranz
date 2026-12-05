@@ -1,0 +1,9 @@
+ASCENSOR PEQUEÑO PARA PLANTA BAJA
+Referencia: Planta_baja.png. Fuente de animación: ascensor_abrir.ase corregido por el usuario.
+24 x 33 píxeles visibles, reducción por vecino más cercano sin suavizado.
+Lienzo_64x80: mantiene el lienzo de la referencia y sitúa el ascensor en (20,24).
+Recortado_24x33: mismo sprite sin margen transparente.
+Ambas versiones: PNG individuales (abrir/cerrar), spritesheets, JSON, .ase con cuatro capas y ciclo completo.
+10 frames abrir y 10 cerrar en orden inverso, con tiempos originales.
+Usar sprites a escala 1x, filtro Point y sin compresión. Vista previa ampliada solo para revisar.
+No se han modificado la referencia ni el .ase original.

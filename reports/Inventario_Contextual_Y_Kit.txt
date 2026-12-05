@@ -1,0 +1,16 @@
+INVENTARIO CONTEXTUAL Y CONSUMO DEL KIT — 4 de diciembre de 2026
+
+El kit específico del ascensor del piso 2 se consume al instalarse. La reparación y el permiso del piso 5 quedan guardados aunque el kit ya no esté en el inventario. Al cargar una partida anterior con el ascensor reparado, se retira el kit que hubiera quedado por el comportamiento anterior. La selección se limpia si correspondía al kit consumido.
+
+Las acciones del inventario corresponden al objeto resaltado:
+- Linterna: RECARGAR. El botón queda deshabilitado si la carga está completa o falta una batería disponible.
+- Botón de fabricación: HACER BOMBA.
+- Kit de electrónica para fabricación (electronics_box): HACER BOMBA y HACER MINA.
+- Kit específico del ascensor: instrucciones de instalación, sin botones de fabricación.
+- Baterías, credenciales y otros objetos: no muestran recarga ni fabricación.
+Las recetas se muestran únicamente para los materiales correspondientes. Las acciones de fabricación quedan deshabilitadas cuando faltan ingredientes. Se mantienen las acciones de colocar minas y beber café.
+
+VERIFICACIÓN
+84 pruebas EditMode correctas, incluidas ocho nuevas pruebas de consumo, persistencia, limpieza de partidas antiguas y acciones contextuales de la interfaz real del inventario.
+La reparación del ascensor no consume el kit de fabricación y la receta de explosivos no admite el kit específico del ascensor.
+No se modificaron escenas, mapas ni ejecutables; no se creó un commit.

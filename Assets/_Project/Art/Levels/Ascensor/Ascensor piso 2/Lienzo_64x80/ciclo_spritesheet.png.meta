@@ -1,0 +1,624 @@
+fileFormatVersion: 2
+guid: 78922ac3419996146947a05d626dd4a8
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -7807197736905760874
+    second: ciclo_spritesheet_0
+  - first:
+      213: -5161560936745526287
+    second: ciclo_spritesheet_1
+  - first:
+      213: -5478988296503204710
+    second: ciclo_spritesheet_2
+  - first:
+      213: -1465441750573405666
+    second: ciclo_spritesheet_3
+  - first:
+      213: -2056175571438536571
+    second: ciclo_spritesheet_4
+  - first:
+      213: 3384051333908576244
+    second: ciclo_spritesheet_5
+  - first:
+      213: 1049234782975543477
+    second: ciclo_spritesheet_6
+  - first:
+      213: -847200833354116637
+    second: ciclo_spritesheet_7
+  - first:
+      213: 9066321033875630033
+    second: ciclo_spritesheet_8
+  - first:
+      213: 1895697434734376024
+    second: ciclo_spritesheet_9
+  - first:
+      213: -5283992191250324668
+    second: ciclo_spritesheet_10
+  - first:
+      213: -6588593142854922619
+    second: ciclo_spritesheet_11
+  - first:
+      213: 2345091956172000783
+    second: ciclo_spritesheet_12
+  - first:
+      213: -5579073076186748938
+    second: ciclo_spritesheet_13
+  - first:
+      213: 9168843215892764404
+    second: ciclo_spritesheet_14
+  - first:
+      213: 4781218313503810504
+    second: ciclo_spritesheet_15
+  - first:
+      213: -918061830428945235
+    second: ciclo_spritesheet_16
+  - first:
+      213: 5246638144164174577
+    second: ciclo_spritesheet_17
+  - first:
+      213: 8805180915602669742
+    second: ciclo_spritesheet_18
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ciclo_spritesheet_0
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f9f78c50347a390800000000000000
+      internalID: -7807197736905760874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_1
+      rect:
+        serializedVersion: 2
+        x: 76
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fb10c6dca37e58b0800000000000000
+      internalID: -5161560936745526287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_2
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a94676a5c29b6f3b0800000000000000
+      internalID: -5478988296503204710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_3
+      rect:
+        serializedVersion: 2
+        x: 204
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1aab0afd74b9abe0800000000000000
+      internalID: -1465441750573405666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_4
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 588f19c363ff673e0800000000000000
+      internalID: -2056175571438536571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_5
+      rect:
+        serializedVersion: 2
+        x: 332
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f7be4b32c096fe20800000000000000
+      internalID: 3384051333908576244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_6
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b8cd3dd971af8e00800000000000000
+      internalID: 1049234782975543477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_7
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e1538aa4532e34f0800000000000000
+      internalID: -847200833354116637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_8
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d72fc3e1fa02dd70800000000000000
+      internalID: 9066321033875630033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_9
+      rect:
+        serializedVersion: 2
+        x: 588
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85436f6e5cede4a10800000000000000
+      internalID: 1895697434734376024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_10
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 443269c091d7ba6b0800000000000000
+      internalID: -5283992191250324668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_11
+      rect:
+        serializedVersion: 2
+        x: 716
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58ece86c17d9094a0800000000000000
+      internalID: -6588593142854922619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_12
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0e024595b07b8020800000000000000
+      internalID: 2345091956172000783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_13
+      rect:
+        serializedVersion: 2
+        x: 844
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f761fda8962392b0800000000000000
+      internalID: -5579073076186748938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_14
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f6d98483564e3f70800000000000000
+      internalID: 9168843215892764404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_15
+      rect:
+        serializedVersion: 2
+        x: 972
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c3acf169bc4a5240800000000000000
+      internalID: 4781218313503810504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_16
+      rect:
+        serializedVersion: 2
+        x: 1036
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da4107b11a36243f0800000000000000
+      internalID: -918061830428945235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_17
+      rect:
+        serializedVersion: 2
+        x: 1100
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fa9bef189dcfc840800000000000000
+      internalID: 5246638144164174577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ciclo_spritesheet_18
+      rect:
+        serializedVersion: 2
+        x: 1164
+        y: 21
+        width: 38
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea0cb811469423a70800000000000000
+      internalID: 8805180915602669742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ciclo_spritesheet_0: -7807197736905760874
+      ciclo_spritesheet_1: -5161560936745526287
+      ciclo_spritesheet_10: -5283992191250324668
+      ciclo_spritesheet_11: -6588593142854922619
+      ciclo_spritesheet_12: 2345091956172000783
+      ciclo_spritesheet_13: -5579073076186748938
+      ciclo_spritesheet_14: 9168843215892764404
+      ciclo_spritesheet_15: 4781218313503810504
+      ciclo_spritesheet_16: -918061830428945235
+      ciclo_spritesheet_17: 5246638144164174577
+      ciclo_spritesheet_18: 8805180915602669742
+      ciclo_spritesheet_2: -5478988296503204710
+      ciclo_spritesheet_3: -1465441750573405666
+      ciclo_spritesheet_4: -2056175571438536571
+      ciclo_spritesheet_5: 3384051333908576244
+      ciclo_spritesheet_6: 1049234782975543477
+      ciclo_spritesheet_7: -847200833354116637
+      ciclo_spritesheet_8: 9066321033875630033
+      ciclo_spritesheet_9: 1895697434734376024
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

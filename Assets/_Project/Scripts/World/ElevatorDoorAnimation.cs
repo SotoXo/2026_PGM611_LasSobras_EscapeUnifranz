@@ -13,8 +13,12 @@ namespace EscapeUNIFRANZ.World
         public SpriteRenderer doorRenderer;
         public Sprite[] frames;
         public float[] frameSeconds;
+        public Sprite[] closingFrames;
+        public float[] closingFrameSeconds;
         public Rect cabinBounds;
         public Vector2 cabinCenter;
+        public bool requireBoardingMarker;
+        [Min(.02f)] public float boardingMarkerRadius = .12f;
         [Min(0f)] public float boardingDepth = .12f;
         public bool entranceAtTop = true;
         public ElevatorState State { get; private set; }
@@ -89,8 +93,12 @@ namespace EscapeUNIFRANZ.World
             return armed && available && State == ElevatorState.AwaitingPassenger && !flow.IsTransitioning &&
                 flow.ModeController?.AllowsPlayerInput == true &&
                 IsDeepInside(cabinBounds, GetFootprint(flow.PlayerBody), boardingDepth, entranceAtTop) &&
-                Vector2.Distance(flow.PlayerBody.position,cabinBounds.center)<=Mathf.Min(cabinBounds.width,cabinBounds.height)*.2f;
+                IsAtBoardingPoint(flow.PlayerBody);
         }
+
+        public bool IsAtBoardingPoint(Rigidbody2D player) => player != null &&
+            Vector2.Distance(player.position, requireBoardingMarker ? cabinCenter : cabinBounds.center) <=
+            (requireBoardingMarker ? boardingMarkerRadius : Mathf.Min(cabinBounds.width,cabinBounds.height)*.2f);
 
         public static bool IsFullyInside(Rect cabin, Bounds footprint, float margin = .015f) =>
             footprint.min.x >= cabin.xMin + margin && footprint.max.x <= cabin.xMax - margin &&
@@ -114,13 +122,21 @@ namespace EscapeUNIFRANZ.World
             Vector2 low=cabinBounds.min+Vector2.one*.025f-((Vector2)hull.min-player.position);
             Vector2 high=cabinBounds.max-Vector2.one*.025f-((Vector2)hull.max-player.position);
             if(low.x>high.x||low.y>high.y)return cabinBounds.center-((Vector2)hull.center-player.position);
-            return new Vector2(Mathf.Clamp(cabinBounds.center.x,low.x,high.x),Mathf.Clamp(cabinBounds.center.y,low.y,high.y));
+            Vector2 target=requireBoardingMarker?cabinCenter:cabinBounds.center;
+            return new Vector2(Mathf.Clamp(target.x,low.x,high.x),Mathf.Clamp(target.y,low.y,high.y));
         }
 
         public IEnumerator PrepareTravel(Rigidbody2D player)
         {
             if (!armed || !available || State != ElevatorState.AwaitingPassenger || player == null ||
-                !IsDeepInside(cabinBounds, GetFootprint(player), boardingDepth, entranceAtTop)) yield break;
+                !IsDeepInside(cabinBounds, GetFootprint(player), boardingDepth, entranceAtTop) ||
+                requireBoardingMarker && !IsAtBoardingPoint(player)) yield break;
+            if(requireBoardingMarker)
+            {
+                if(!FitsAt(player,cabinCenter))yield break;
+                player.position=cabinCenter;
+                Physics2D.SyncTransforms();
+            }
             State = ElevatorState.Closing;
             armed = false;
             player.linearVelocity = Vector2.zero;
@@ -214,11 +230,14 @@ namespace EscapeUNIFRANZ.World
         private IEnumerator Play(bool open)
         {
             if (frames == null || frames.Length == 0 || doorRenderer == null) yield break;
-            for (int step = 0; step < frames.Length; step++)
+            bool authoredClose=!open&&closingFrames!=null&&closingFrames.Length>0;
+            var sequence=authoredClose?closingFrames:frames;
+            var timing=authoredClose?closingFrameSeconds:frameSeconds;
+            for (int step = 0; step < sequence.Length; step++)
             {
-                int index = open ? step : frames.Length - 1 - step;
-                Show(index);
-                float seconds = frameSeconds != null && index < frameSeconds.Length ? frameSeconds[index] : .07f;
+                int index = open||authoredClose ? step : sequence.Length - 1 - step;
+                doorRenderer.sprite=sequence[index];
+                float seconds = timing != null && index < timing.Length ? timing[index] : .07f;
                 yield return new WaitForSecondsRealtime(Mathf.Max(.01f, seconds));
             }
         }

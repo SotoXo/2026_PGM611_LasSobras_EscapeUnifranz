@@ -32,7 +32,7 @@ namespace EscapeUNIFRANZ.World
         public static bool ExpressRepaired(GameState state)=>state?.IsWorldItemDiscovered("elevator","express_repaired")==true;
         public static bool TryRepairExpress(GameState state)
         {
-            if(state==null||ExpressRepaired(state)||!CircuitSolved(state)||!state.HasItem(RepairKit))return false;
+            if(state==null||ExpressRepaired(state)||!CircuitSolved(state)||!state.TryUseItem(RepairKit))return false;
             state.DiscoverWorldItem("elevator","express_repaired");state.SetFlag(GameFlagId.ElevatorFloor5Authorized);return true;
         }
         public const string Card = "elevator_access_card";
@@ -108,6 +108,8 @@ namespace EscapeUNIFRANZ.World
         // Permissions, item discovery and checkpoints all live in the existing save.
         internal static void Refresh(GameState state)
         {
+            // Remove the installed kit from saves created before repair consumed it.
+            if(ExpressRepaired(state))while(state.HasItem(RepairKit))state.TryUseItem(RepairKit);
             for (int index = 1; index < Floors.Count; index++)
                 if(IsAuthorized(state,index))state.SetFlag(Floors[index].Permission);
             if (IsAuthorized(state, Floors.Count - 1) && HasCredential(state, CoreClearance))
